@@ -82,12 +82,16 @@
     "publisher": { "@type": "Organization", "name": "NEXT SETTSU ALLIANCE", "url": "https://nsa-settsu.jp/" }
   }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Shippori+Mincho+B1:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
-  :root{--blue:#0756A6;--blue-deep:#06478a;--ink:#14181d;--body:#333b45;--line:#d9dfe6;--orange:#F05A24;--paper:#f3f5f7;--tint:#e8f0f8;
-    --sans:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif}
+  :root{--blue:#0756A6;--blue-deep:#06478a;--ink:#10151c;--head:#10151c;--body:#2b323b;--line:#d5dae0;--orange:#F05A24;--paper:#f2f3f5;--band:6,40,84;
+    --fh:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;--wh:900;--wb:500;--wm:700;--ls:.02em}
+  html[data-look=b]{--head:#0756A6;--fh:"LINE Seed JP","Hiragino Kaku Gothic ProN",sans-serif;--fb:"LINE Seed JP","Hiragino Kaku Gothic ProN",sans-serif;--wh:800;--wb:400;--wm:700;--ls:.01em;--band:7,86,166}
+  html[data-look=c]{--head:#0c2747;--ink:#14202e;--fh:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--fb:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;--wh:700;--wb:500;--wm:700;--ls:.04em;--band:10,30,56}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:var(--fb);font-weight:var(--wb);color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   ul{list-style:none}
@@ -97,7 +101,8 @@
   .wrap{max-width:1180px;margin:0 auto}
   .sec{padding:104px 20px}
   .paper{background:var(--paper)}
-  .h{font-size:clamp(28px,3.1vw,40px);font-weight:700;color:var(--blue);line-height:1.35;letter-spacing:.03em}
+  h1,h2,h3,.vis b,.doors b,.nums b{font-family:var(--fh);font-weight:var(--wh);letter-spacing:var(--ls)}
+  .h{font-size:clamp(32px,3.7vw,48px);color:var(--head);line-height:1.3}
   .lead{margin-top:14px;font-size:16px;font-weight:600;color:var(--body)}
 
   /* ヘッダー */
@@ -109,46 +114,66 @@
 
   /* ボタンは1種類 */
   .more{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:208px;min-height:54px;padding:12px 28px;border:2px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;line-height:1.4;transition:background .2s,color .2s}
-  .more::after,.arr::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+  .more::after,.arr::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--orange);border-right:2px solid var(--orange);transform:rotate(45deg)}
   .more:hover{background:var(--blue);color:#fff}
+  .on-blue .more::after,.more:hover::after{border-color:currentColor}
   .on-blue .more{border-color:#fff;background:transparent;color:#fff}
   .on-blue .more:hover{background:#fff;color:var(--blue)}
 
-  /* 最初の画面 */
-  .fv{position:relative;padding-top:64px}
-  .fv::before{content:"";position:absolute;inset:64px 0 132px 0;background:var(--tint)}
-  .fv-in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;max-width:1440px;margin:0 auto;padding:56px 0 0 max(20px,calc((100% - 1180px)/2))}
-  .fv h1{font-size:clamp(32px,4vw,54px);font-weight:700;color:var(--blue);line-height:1.4;letter-spacing:.04em}
-  .fv-txt p{margin-top:26px;font-size:clamp(16px,1.35vw,18px);font-weight:600;line-height:2;color:var(--ink)}
-  .fv-show{position:relative}
-  .fv-stage{position:relative;height:min(560px,64vh);min-height:430px;border-radius:14px 0 0 0;overflow:hidden;background:var(--tint)}
-  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
-  .slide.on{opacity:1;visibility:visible;transition:opacity .8s}
-  .slide img{width:100%;height:100%;object-fit:cover}
-  .slide-l{position:absolute;left:0;bottom:0;width:min(430px,86%);min-height:112px;padding:20px 26px;background:#fff;border-radius:0 14px 0 0;color:var(--blue)}
-  .slide-l b{display:block;font-size:24px;line-height:1.4;letter-spacing:.04em}
-  .slide-l span{display:block;font-size:15px;font-weight:600;color:var(--body);line-height:1.7;margin-top:4px}
-  .slide:hover .slide-l b{text-decoration:underline;text-underline-offset:5px}
-  .slide-n{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;font-size:12px}
-  .fv-ctl{display:flex;align-items:center;gap:12px;margin-top:14px}
-  .fv-ctl button{border:0;background:none;cursor:pointer;font:inherit;color:inherit}
-  .fv-pause{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center}
-  .fv-pause i{width:28px;height:28px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
-  .fv-pause svg{width:12px;height:12px;fill:#fff}
-  .fv-pause .play{display:none}
-  .fv-show.stop .fv-pause .play{display:block}.fv-show.stop .fv-pause .pause{display:none}
-  .fv-dot{width:84px;height:44px;display:flex;align-items:center}
-  .fv-dot span{display:block;width:100%;height:4px;border-radius:2px;background:#c8d1db;overflow:hidden}
-  .fv-dot i{display:block;height:100%;width:0;background:var(--blue)}
-  .fv-dot.on i{width:100%}
-  .fv-show.auto .fv-dot.on i{animation:bar 6s linear both}
-  @keyframes bar{from{width:0}to{width:100%}}
+  /* 最初の画面: 現場の動画3本。スクロールすると完成イメージに変わる */
+  .fv{position:relative;height:210vh;height:210svh}
+  .fv-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0a1626;color:#fff}
+  .pns,.fins,.caps{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+  .pns{isolation:isolate}
+  .caps{z-index:1;align-content:start;padding-top:82px;pointer-events:none}
+  .caps time{transition:opacity .25s}
+  .pn{position:relative;overflow:hidden;clip-path:inset(100% 0 0 0);animation:rise 1.1s cubic-bezier(.2,.75,.2,1) forwards}
+  .pn:nth-child(1){animation-delay:.1s}.pn:nth-child(2){animation-delay:.35s}.pn:nth-child(3){animation-delay:.6s}
+  @keyframes rise{to{clip-path:inset(0)}}
+  .pn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:near 18s ease-in-out infinite alternate}
+  .pn:nth-child(2) video{animation-direction:alternate-reverse}
+  @keyframes near{from{transform:scale(1)}to{transform:scale(1.09)}}
+  .caps time,.fv-fin{font-size:16px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+  .caps time{padding-left:24px}
+  .fv-fin{position:absolute;z-index:1}
+  .fins{pointer-events:none}
+  .fins i{display:block;background:url(assets/hisuchi-shu.webp) no-repeat;background-size:300% auto;clip-path:inset(calc((1 - var(--q,0))*100%) 0 0 0)}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,34,.55) 0,rgba(4,16,34,0) 26%),linear-gradient(0deg,rgba(4,16,34,.82) 0,rgba(4,16,34,.5) 38%,rgba(4,16,34,0) 74%)}
+  .fv-txt{position:absolute;z-index:2;left:max(24px,calc((100% - 1180px)/2));right:24px;bottom:max(56px,8vh)}
+  .fv h1{font-size:clamp(40px,7.2vw,104px);line-height:1.18;text-shadow:0 2px 24px rgba(0,0,0,.28)}
+  .fv h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+  .fv h1 span>i{display:block;font-style:normal;transform:translateY(108%);animation:lift 1s cubic-bezier(.2,.75,.2,1) .9s forwards}
+  .fv h1 span+span>i{animation-delay:1.05s}
+  @keyframes lift{to{transform:none}}
+  .fv-txt p{max-width:39em;margin-top:22px;font-size:clamp(16px,1.35vw,19px);font-weight:var(--wm);line-height:1.9;opacity:0;animation:fade 1s 1.5s forwards}
+  @keyframes fade{to{opacity:1}}
+  .fv-fin{right:24px;top:86px;opacity:var(--t,0)}
+  .fv-pause{position:absolute;z-index:3;right:20px;bottom:24px;width:48px;height:48px;border:2px solid #fff;border-radius:50%;background:rgba(4,16,34,.4);display:grid;place-items:center;cursor:pointer}
+  .fv-pause svg{width:14px;height:14px;fill:#fff}
+  .fv-pause .play{display:none}.fv.stop .fv-pause .play{display:block}.fv.stop .fv-pause .pause{display:none}
+  .fv.stop .pn video{animation-play-state:paused}
+  @media (max-width:700px){
+    .pns,.fins{display:block}
+    .pn{position:absolute;inset:0;clip-path:inset(100% 0 0 0);animation:none;z-index:0}
+    .pn.was{clip-path:inset(0);z-index:1}
+    .pn.on{z-index:2;animation:rise 1.1s cubic-bezier(.2,.75,.2,1) forwards}
+    .caps{display:block;padding-top:80px}
+    .caps time{display:none;padding-left:20px}
+    .caps time.on{display:block}
+    .fins i{position:absolute;inset:0;background-image:url(assets/hisuchi-shu-1100.webp);background-size:cover;background-position:56% 50%!important}
+    .fins i+i{display:none}
+    .fv-fin{right:auto;left:20px;top:80px}
+    .fv-txt{left:20px;right:20px;bottom:92px}
+    .fv h1{font-size:clamp(30px,10.5vw,64px);white-space:nowrap}
+  }
+  .rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.75,.2,1)}
+  .rv.in{opacity:1;transform:none}
 
   /* 目指すこと */
-  .vision{background:var(--blue);color:#fff;margin-top:72px}
+  .vision{background:linear-gradient(90deg,rgba(var(--band),.95) 0%,rgba(var(--band),.86) 60%,rgba(var(--band),.72) 100%),url(assets/torikai-depot-wide.webp) center 62%/cover no-repeat;color:#fff}
   .vision .h{color:#fff}
   .vis{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:44px}
-  .vis b{display:block;font-size:21px;line-height:1.5}
+  .vis b{display:block;font-size:23px;line-height:1.45}
   .vis p{margin-top:10px;font-size:16px;line-height:1.95}
   .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:52px}
 
@@ -159,7 +184,7 @@
   .biz4 img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .biz4 div{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
   .biz4 small{font-size:14px;font-weight:600;color:var(--body);line-height:1.6}
-  .biz4 h3{font-size:22px;color:var(--blue);line-height:1.45;margin-top:4px}
+  .biz4 h3{font-size:24px;color:var(--head);line-height:1.4;margin-top:4px}
   .biz4 p{margin-top:12px;font-size:15px;line-height:1.85;color:var(--body);flex:1}
   .arr{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;font-weight:700;color:var(--blue)}
 
@@ -170,20 +195,20 @@
   .wk img{width:100%;object-fit:cover}
   .wk div{padding:20px 24px 24px}
   .wk small{font-size:14px;font-weight:700;color:var(--blue)}
-  .wk h3{font-size:18px;line-height:1.6;margin-top:4px}
+  .wk h3{font-size:19px;line-height:1.5;margin-top:4px}
   .wk.big{grid-column:span 7;grid-row:span 2}
   .wk.big img{flex:1;min-height:0;height:0}
-  .wk.big h3{font-size:26px}
+  .wk.big h3{font-size:28px}
   .wk.half{grid-column:span 5}
   .wk.third{grid-column:span 4}
   .wk.third img{aspect-ratio:16/10}
-  .wk.num{background:var(--blue);color:#fff;justify-content:center;padding:34px 36px}
+  .wk.num{background:rgb(var(--band));color:#fff;justify-content:center;padding:34px 36px}
   .wk.num small{color:#fff}
   .wk.num h3{font-size:21px}
   .nums{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:18px}
   .nums p{font-size:16px;font-weight:700;line-height:1.3}
   .nums span{display:block;font-size:14px;margin-bottom:2px}
-  .nums b{font-size:44px;letter-spacing:-.01em;margin-right:4px}
+  .nums b{font-size:48px;line-height:1.1;margin-right:4px}
   .nb{display:inline-block}
   .wk.half.row{flex-direction:row}
   .wk.half.row img{width:44%;height:100%;min-height:210px}
@@ -193,25 +218,26 @@
   .news{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px}
   .tabs{display:flex;border-bottom:2px solid var(--line)}
   .tabs button{flex:1;min-height:54px;border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--body);cursor:pointer;margin-bottom:-2px;border-bottom:3px solid transparent}
-  .tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
+  .tabs button[aria-selected=true]{color:var(--head);border-bottom-color:var(--orange)}
   .list li{border-bottom:1px solid var(--line)}
   .list .r{display:grid;grid-template-columns:112px 104px minmax(0,1fr) 20px;gap:18px;align-items:center;padding:24px 4px;font-size:16px;font-weight:600;line-height:1.7}
   .list a.r:hover{color:var(--blue)}
   .list time{font-weight:400;font-variant-numeric:tabular-nums}
   .tag{justify-self:start;padding:2px 12px;border:1px solid var(--blue);border-radius:4px;color:var(--blue);font-size:13px;font-weight:700;white-space:nowrap}
-  .list a.r::after{content:"";justify-self:end;width:8px;height:8px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
+  .list a.r::after{content:"";justify-self:end;width:8px;height:8px;border-top:2px solid var(--orange);border-right:2px solid var(--orange);transform:rotate(45deg)}
   .news .more{margin-top:28px}
 
   /* 入口 */
   .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .doors a{display:block;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:32px 32px 34px;transition:background .2s,color .2s}
-  .doors b{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;line-height:1.45;color:var(--blue)}
-  .doors b::after{content:"";flex:none;width:10px;height:10px;margin-right:5px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg)}
+  .doors a{display:block;background:#fff;border:2px solid var(--head);border-radius:12px;padding:32px 32px 34px;transition:background .2s,color .2s}
+  .doors b{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:24px;line-height:1.4;color:var(--head)}
+  .doors b::after{content:"";flex:none;width:10px;height:10px;margin-right:5px;border-top:3px solid var(--orange);border-right:3px solid var(--orange);transform:rotate(45deg)}
+  .doors a:hover b::after{border-color:#fff}
   .doors span{display:block;margin-top:10px;font-size:16px;line-height:1.85;color:var(--body)}
-  .doors a:hover{background:var(--blue)}
+  .doors a:hover{background:var(--blue);border-color:var(--blue)}
   .doors a:hover b,.doors a:hover span{color:#fff}
 
-  .contact{background:var(--blue);color:#fff;padding:76px 20px}
+  .contact{background:rgb(var(--band));color:#fff;padding:76px 20px}
   .contact .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
   .contact h2{font-size:clamp(26px,2.8vw,36px);line-height:1.4}
   .contact p{margin-top:6px;font-size:16px;font-weight:600}
@@ -231,8 +257,6 @@
 
   @media (min-width:1001px) and (max-width:1200px){.biz4 small{min-height:3.2em;display:flex;align-items:flex-end}}
   @media (max-width:1000px){
-    .fv-in{grid-template-columns:minmax(0,1fr);gap:36px;padding:44px 0 0 20px}
-    .fv-txt{padding-right:20px}
     .biz4{grid-template-columns:repeat(2,1fr)}
     .works{grid-template-rows:none}
     .wk.big,.wk.half{grid-column:1/-1;grid-row:auto}
@@ -245,12 +269,6 @@
   @media (max-width:700px){
     .sec{padding:76px 20px}
     .hd{padding:0 16px}
-    .fv-in{padding-top:36px}
-    .fv-stage{height:400px;min-height:0}
-    .slide-l{min-height:116px;padding:16px 20px}
-    .slide-l b{font-size:21px}
-    .fv-dot{flex:1;min-width:0;max-width:56px}
-    .vision{margin-top:52px}
     .vis,.doors{grid-template-columns:1fr;gap:32px}
     .doors{gap:16px}
     .doors a{padding:26px 24px}
@@ -279,7 +297,12 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .slide,.slide.on,.more,.doors a{transition:none}
+    .more,.doors a{transition:none}
+    .fv{height:100vh;height:100svh}
+    .pn,.pn video,.fv h1 span>i,.fv-txt p{animation:none!important}
+    .pn{clip-path:none}.fv h1 span>i{transform:none}.fv-txt p{opacity:1}
+    .rv{opacity:1;transform:none;transition:none}
+    .fins,.fv-fin{display:none}
   }
 </style>
 <style id="gnav-css">html{scroll-padding-top:72px}
@@ -366,20 +389,21 @@
 
 <main>
 <section class="fv" id="top" aria-label="NEXT SETTSU ALLIANCE">
-  <div class="fv-in">
+  <div class="fv-stage">
+    <div class="pns" aria-hidden="true">
+      <div class="pn on"><video src="assets/hero/field-06.mp4" poster="assets/hero/field-06.webp" autoplay muted loop playsinline></video></div>
+      <div class="pn"><video src="assets/hero/site-07.mp4" poster="assets/hero/site-07.webp" autoplay muted loop playsinline></video></div>
+      <div class="pn"><video src="assets/hero/enkai-10.mp4" poster="assets/hero/enkai-10.webp" autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="fins" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="shade"></div>
+    <div class="caps" aria-hidden="true"><time class="on" datetime="2026-06">2026年6月</time><time datetime="2026-07">2026年7月</time><time datetime="2026-10">2026年10月 縁会</time></div>
+    <p class="fv-fin">2027年7月完成予定（完成イメージ）</p>
     <div class="fv-txt">
-      <h1>摂津に、<br>まだない景色を。</h1>
+      <h1><span><i>摂津に、</i></span><span><i>まだない景色を。</i></span></h1>
       <p>NEXT SETTSU ALLIANCE（NSA）は、企業・学生・大学・地域の人が手を組んだ、大阪府摂津市の連合体です。サウナのある居場所をつくりながら、お祭りを開き、服をつくり、動画で発信しています。</p>
     </div>
-    <div class="fv-show" id="show">
-      <div class="fv-stage">
-        <a class="slide on" data-track="hub_slide_1" href="story/#enkai"><img src="assets/ir/enkai-crowd.webp" alt="キッチンカーやテントが並び、人でにぎわう縁会の会場" style="object-position:50% 62%" fetchpriority="high"><div class="slide-l"><b>縁会</b><span>人がより仲を深めるためのお祭り</span></div></a>
-        <a class="slide" data-track="hub_slide_2" href="story/#place"><img src="assets/hisuchi-shu-1100.webp" alt="避ス地の完成イメージの絵" style="object-position:50% 60%" loading="lazy"><span class="slide-n">完成イメージ</span><div class="slide-l"><b>避ス地</b><span>人が集まり繋がるための居場所。2027年7月完成予定</span></div></a>
-        <a class="slide" data-track="hub_slide_3" href="sauna/"><img src="assets/hakocetera-inside.webp" alt="国産杉のサウナの室内とストーブ" style="object-position:50% 50%" loading="lazy"><div class="slide-l"><b>サウナブランディング</b><span>摂津がサウナの街と言われるために</span></div></a>
-        <a class="slide" data-track="hub_slide_4" href="students/"><img src="assets/ir/ts-amazing.webp" alt="NSAのTシャツを着た学生2人" style="object-position:50% 35%" loading="lazy"><div class="slide-l"><b>ユースの活動</b><span>学生が主体となって、服や動画をつくる</span></div></a>
-      </div>
-      <div class="fv-ctl"><button class="fv-pause" type="button" aria-label="自動の切り替えを止める"><i><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></i></button><button class="fv-dot on" type="button" aria-label="縁会を表示"><span><i></i></span></button><button class="fv-dot" type="button" aria-label="避ス地を表示"><span><i></i></span></button><button class="fv-dot" type="button" aria-label="サウナブランディングを表示"><span><i></i></span></button><button class="fv-dot" type="button" aria-label="ユースの活動を表示"><span><i></i></span></button></div>
-    </div>
+    <button class="fv-pause" type="button" aria-label="背景の動きを止める"><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
   </div>
 </section>
 
@@ -465,24 +489,34 @@
 
 <script>
 (() => {
-  // 最初の画面の切り替え
-  const box = document.getElementById('show'), slides = [...box.querySelectorAll('.slide')], dots = [...box.querySelectorAll('.fv-dot')], pause = box.querySelector('.fv-pause');
-  let cur = 0, timer, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const show = i => {
-    cur = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
-    dots.forEach((d, k) => { d.classList.remove('on'); if (k === cur) { void d.offsetWidth; d.classList.add('on'); } });
-  };
+  const look = new URLSearchParams(location.search).get('look'); if (look) document.documentElement.dataset.look = look;
+  // 最初の画面: 動画、スクロールで完成イメージへ、スマホは1枚ずつ
+  const fv = document.querySelector('.fv'), stage = fv.querySelector('.fv-stage'), pns = [...fv.querySelectorAll('.pn')], vids = pns.map(p => p.querySelector('video')), fins = [...fv.querySelectorAll('.fins i')], caps = [...fv.querySelectorAll('.caps time')], pause = fv.querySelector('.fv-pause');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => innerWidth <= 700;
+  let stopped = reduce, cur = 0, timer;
+  const turn = () => { const prev = cur; cur = (cur + 1) % pns.length; pns.forEach((p, i) => { p.classList.toggle('was', i === prev); p.classList.toggle('on', i === cur); caps[i].classList.toggle('on', i === cur); }); };
   const run = () => {
-    clearInterval(timer);
-    box.classList.toggle('stop', stopped); box.classList.toggle('auto', !stopped);
-    pause.setAttribute('aria-label', stopped ? '自動の切り替えを始める' : '自動の切り替えを止める');
-    if (!stopped) timer = setInterval(() => show(cur + 1), 6000);
+    clearInterval(timer); fv.classList.toggle('stop', stopped);
+    pause.setAttribute('aria-label', stopped ? '背景の動きを始める' : '背景の動きを止める');
+    vids.forEach(v => stopped ? v.pause() : v.play().catch(() => {}));
+    if (!stopped && small()) timer = setInterval(turn, 4500);
   };
-  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); run(); }));
-  pause.addEventListener('click', () => { stopped = !stopped; show(cur); run(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else { show(cur); run(); } });
-  run();
+  pause.addEventListener('click', () => { stopped = !stopped; run(); });
+  const IW = 2200, IH = 1776;
+  const fit = () => { if (small()) return; const w = stage.clientWidth, h = stage.clientHeight, k = Math.max(w / IW, h / IH), iw = IW * k, ih = IH * k;
+    fins.forEach((f, i) => { f.style.backgroundSize = iw + 'px ' + ih + 'px'; f.style.backgroundPosition = (-(iw - w) / 2 - i * w / 3) + 'px ' + (-(ih - h) * .5) + 'px'; }); };
+  const tick = () => {
+    const p = Math.min(1, Math.max(0, -fv.getBoundingClientRect().top / ((fv.offsetHeight - innerHeight) * .86)));
+    fins.forEach((f, i) => { const q = Math.min(1, Math.max(0, (p - (small() ? 0 : i * .2)) / (small() ? 1 : .6))); const e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; f.style.setProperty('--q', e.toFixed(4)); if (small()) caps.forEach(c => c.style.opacity = i ? c.style.opacity : Math.max(0, 1 - e * 1.6)); else caps[i].style.opacity = e > .8 ? 0 : 1; });
+    stage.style.setProperty('--t', Math.min(1, Math.max(0, (p - .7) / .2)).toFixed(3));
+  };
+  if (!reduce) { addEventListener('scroll', tick, { passive: true }); tick(); }
+  addEventListener('resize', () => { fit(); tick(); run(); }); fit(); run();
+  new IntersectionObserver(es => es.forEach(e => { if (stopped) return; vids.forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause()); })).observe(fv);
+  // 下の欄は見えたら出す
+  const els = document.querySelectorAll('.sec .h,.vis li,.biz4 li,.wk,.doors a,.tabs,.list');
+  if (!reduce) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    els.forEach((el, i) => { el.classList.add('rv'); const s = [...el.parentNode.children].indexOf(el); if (el.matches('li,.wk,.doors a')) el.style.transitionDelay = Math.min(s, 3) * .1 + 's'; io.observe(el); }); }
   // お知らせの切り替え
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
