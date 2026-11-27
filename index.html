@@ -327,7 +327,7 @@
   .merit .btns{justify-content:flex-start;margin-top:40px}
 
   /* これまでと場所 */
-  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;padding:36px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;padding:36px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
   .nums span{display:block;font-size:14px;font-weight:700;letter-spacing:.04em}
   .nums b{display:block;margin-top:4px;font-family:"Montserrat",sans-serif;font-weight:600;font-size:clamp(34px,3.6vw,52px);line-height:1.2;color:var(--main)}
   .nums small{font-size:.4em;margin-left:4px;font-family:var(--font);font-weight:700}
@@ -339,6 +339,11 @@
   .where .mp{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--bg)}
   .where iframe{display:block;width:100%;height:100%;border:0}
 
+  .aim-l{justify-content:flex-start;margin-top:48px}
+  .list.plan{margin-top:40px;border-top:1px solid var(--bd)}
+  .youth-l{margin-top:40px;font-weight:700}
+  .youth-l a{display:inline-flex;align-items:center;gap:8px;color:var(--main);border-bottom:1px solid currentColor}
+  .act .where{margin-top:88px}
   .rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
 
@@ -452,44 +457,32 @@
 
 <main>
 <section class="fv" id="top" aria-label="NEXT SETTSU ALLIANCE">
-  <div class="fv-bg" aria-hidden="true"><i class=on style="background-image:url(assets/hero/bg-sky.webp)"></i><i style="background-image:url(assets/hero/bg-green.webp)"></i><i style="background-image:url(assets/hero/bg-cloud.webp)"></i><i style="background-image:url(assets/hero/bg-wall.webp)"></i></div>
+  <div class="fv-bg" aria-hidden="true"><i class=on style="background-image:url(assets/hero/bg-sky.webp)"></i><i style="background-image:url(assets/hero/bg-green.webp)"></i><i style="background-image:url(assets/hero/bg-cloud.webp)"></i></div>
   <div class="fv-in">
     <div class="fv-txt">
-      <h1><span>みんなで摂津を、</span><span>オモロいものに。</span></h1>
+      <h1><span>摂津に、</span><span>まだない景色を。</span></h1>
       <p><span>NEXT SETTSU ALLIANCEは、</span><span>企業・学生・大学・地域の人が</span><span>手を組んだ、大阪府摂津市の</span><span>連合体です。</span></p>
     </div>
-    <div class="fv-pic"><div class="sl on first"><video src="assets/hero/w-train.mp4" poster="assets/hero/w-train.webp" muted loop playsinline preload="metadata"></video></div><div class="sl"><video src="assets/hero/w-enkai.mp4" poster="assets/hero/w-enkai.webp" muted loop playsinline preload="metadata"></video></div><div class="sl"><img src="assets/hakocetera-inside.webp" alt="国産杉のサウナの室内"></div><div class="sl"><img src="assets/ir/ts-amazing.webp" alt="NSAのTシャツを着た学生2人" style="object-position:50% 30%"></div></div>
-    <div class="fv-sv"><a class="sv on" data-track="hub_fv_1" href="story/#place"><b>避ス地</b><span>新幹線の車両基地のすぐそばに<br>つくる、人が集まる居場所</span></a><a class="sv" data-track="hub_fv_2" href="story/#enkai" tabindex=-1><b>縁会</b><span>人がより仲を深めるためのお祭り</span></a><a class="sv" data-track="hub_fv_3" href="sauna/" tabindex=-1><b>サウナブランディング</b><span>摂津がサウナの街と<br>言われるために</span></a><a class="sv" data-track="hub_fv_4" href="students/" tabindex=-1><b>ユースの活動</b><span>学生が主体となって動かす</span></a>
-      <div class="fv-nav"><button class="ps" type="button" aria-label="自動の切り替えを止める"><i><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></i></button><button class="dt on" type="button" aria-label="避ス地を表示"><span><i></i></span></button><button class="dt" type="button" aria-label="縁会を表示"><span><i></i></span></button><button class="dt" type="button" aria-label="サウナブランディングを表示"><span><i></i></span></button><button class="dt" type="button" aria-label="ユースの活動を表示"><span><i></i></span></button></div>
+    <div class="fv-pic"><div class="sl on first"><video src="assets/hero/w-train.mp4" poster="assets/hero/w-train.webp" muted loop playsinline preload="metadata"></video></div><div class="sl"><video src="assets/hero/w-enkai.mp4" poster="assets/hero/w-enkai.webp" muted loop playsinline preload="metadata"></video></div><div class="sl"><img src="assets/hakocetera-inside.webp" alt="国産杉のサウナの室内"></div></div>
+    <div class="fv-sv"><a class="sv on" data-track="hub_fv_1" href="story/#place"><b>避ス地</b><span>新幹線の車両基地のすぐそばに<br>つくる、人が集まる居場所</span></a><a class="sv" data-track="hub_fv_2" href="story/#enkai" tabindex=-1><b>縁会</b><span>人がより仲を深めるためのお祭り</span></a><a class="sv" data-track="hub_fv_3" href="sauna/" tabindex=-1><b>サウナブランディング</b><span>摂津がサウナの街と<br>言われるために</span></a>
+      <div class="fv-nav"><button class="ps" type="button" aria-label="自動の切り替えを止める"><i><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></i></button><button class="dt on" type="button" aria-label="避ス地を表示"><span><i></i></span></button><button class="dt" type="button" aria-label="縁会を表示"><span><i></i></span></button><button class="dt" type="button" aria-label="サウナブランディングを表示"><span><i></i></span></button></div>
     </div>
-  </div>
-</section>
-
-<section class="msg" id="message">
-  <svg class="stm" viewBox="300 100 620 570" aria-hidden="true"><path d="M495.31,549.36c4,15.67,5.67,29,5,40s-1.67,18.67-3,23-2.83,7-4.5,8-2.5-3.67-2.5-14-1.33-21.17-4-32.5-6.17-21.17-10.5-29.5-12.67-20.67-25-37c-12.33-16.33-21.33-29.33-27-39s-10.17-19.83-13.5-30.5-5.17-21.33-5.5-32,1.83-23.5,6.5-38.5,13.83-32,27.5-51,23.67-35.33,30-49c6.33-13.67,10.5-20.83,12.5-21.5s3.17,1.67,3.5,7c.33,5.33-.83,12.83-3.5,22.5s-10.33,26.83-23,51.5-19.83,44.67-21.5,60-.67,29.67,3,43,12.83,32.67,27.5,58c14.67,25.33,24,45.83,28,61.5Z"/><path d="M730.91,116.29c2.67,1.28,3.09,6.72-.1,13.89-5.05,8.03-8.25,12.18-12.91,18.51s-11.99,12.77-19.65,20.1-21.17,18.33-40.5,33-33.67,26.67-43,36-17.67,19.17-25,29.5-12.83,19.67-16.5,28-6.33,16.5-8,24.5-2.17,18-1.5,30,3.33,24.33,8,37,13.17,30.67,25.5,54,20,40.83,23,52.5,4.5,23.5,4.5,35.5-1,22-3,30-5.17,16.5-9.5,25.5-10.17,18.5-17.5,28.5-18.67,23.33-34,40-27,31.67-35,45-13.5,26.17-16.5,38.5-4.33,23-4,32,1.67,18.33,4,28,1.83,13.5-1.5,11.5c-3.33-2-7.33-7.33-12-16s-8-17.33-10-26-3-17.67-3-27,2-21.17,6-35.5,15.17-35.67,33.5-64c18.33-28.33,29.67-49.17,34-62.5s6.33-25.67,6-37-1.83-21.67-4.5-31c-2.67-9.33-11.17-27-25.5-53s-23-43.5-26-52.5-5-21-6-36,.5-30,4.5-45,10.17-29.5,18.5-43.5,19-27.83,32-41.5,25.67-24.83,38-33.5,28.85-18.03,52.53-34.54c25.31-17.65,32.55-21.83,40.4-27.27,7.23-5.02,19.68-8.94,31.07-17.19,8.26-7.19,11.91-9.34,13.67-8.5Z"/><path d="M859.81,256.86c2.33,0,2.83,6.83,1.5,20.5s-4.5,26.17-9.5,37.5-12.33,22.83-22,34.5-24.5,25-44.5,40-35,27.83-45,38.5-19.17,23.67-27.5,39-16.33,37.33-24,66c-7.67,28.67-13.33,46-17,52s-6,9-7,9-1.5-1.33-1.5-4,1.83-19.83,5.5-51.5c3.67-31.67,6.83-52.17,9.5-61.5s7-20.17,13-32.5,14.83-25.33,26.5-39,28.33-28.17,50-43.5,37-27.17,46-35.5,15.83-15.67,20.5-22,9.5-15.83,14.5-28.5,8.67-19,11-19Z"/></svg>
-  <div class="fl f1" aria-hidden="true"><img class="kb" src="assets/hero/enkai-wide.webp" alt="" loading="lazy"></div>
-  <div class="fl f2" aria-hidden="true"><video src="assets/hero/w-enkai.mp4" poster="assets/hero/w-enkai.webp" muted loop playsinline preload="metadata"></video></div>
-  <div class="fl f3" aria-hidden="true"><video src="assets/hero/w-site.mp4" poster="assets/hero/w-site.webp" muted loop playsinline preload="metadata"></video></div>
-  <div class="fl f4" aria-hidden="true"><img src="assets/ir/y-booth2.webp" alt="" style="object-position:50% 48%" loading="lazy"></div>
-  <div class="fl f5" aria-hidden="true"><img src="assets/ir/y-kitchen.webp" alt="" style="object-position:50% 40%" loading="lazy"></div>
-  <div class="msg-in">
-    <h2><span>摂津に、</span><span>まだない景色を。</span></h2>
-    <div class="btns"><a class="btn" data-track="hub_about" href="about/">組織概要<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn" data-track="hub_story" href="story/">NSAのストーリー<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn" data-track="hub_faq" href="story/#faq">よくあるご質問<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
 <section class="aim px" id="vision"><div class="wrap">
-  <h2 class="h">目指すこと</h2>
+  <h2 class="h">NSAが目指すこと</h2>
   <ul>
     <li><h3>人が集まる居場所をつくる</h3><p>サウナをきっかけに、日常から少し離れて人とつながれる居場所を、新幹線の車両基地のそばにつくります。</p></li>
     <li><h3>若者の「やってみたい」を形にする</h3><p>興味の近い仲間で小さく始め、企業や地域の人と一緒に企画を動かして、次の仲間を迎えます。</p></li>
     <li><h3>摂津から、全国へつなぐ</h3><p>摂津で生まれたつながりとやり方を、全国のサウナ施設や、同じ課題を抱える地域へ広げていきます。</p></li>
   </ul>
+  <div class="btns aim-l"><a class="btn" data-track="hub_about" href="about/">組織概要<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn" data-track="hub_story" href="story/">NSAのストーリー<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn" data-track="hub_faq" href="story/#faq">よくあるご質問<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div>
 </div></section>
 
 <section class="sv4" id="business">
   <div class="px"><div class="wrap"><h2 class="h">プロジェクト</h2><p class="ld">NSAで動いているプロジェクトです。それぞれのページで、中身と進み具合を紹介しています。</p></div></div>
-  <ul class="rail" id="rail" tabindex="0" aria-label="プロジェクト"><li><a data-track="hub_biz_place" href="story/#place"><div class="im"><img src="assets/hisuchi-shu-1100.webp" alt="避ス地の完成イメージの絵" loading="lazy"></div><div class="tx"><span>人が集まり繋がるための</span><b>避ス地</b></div></a></li><li><a data-track="hub_biz_enkai" href="story/#enkai"><div class="im"><img src="assets/ir/y-curry.webp" alt="縁会のカレーの出店で手を振る2人" style="object-position:50% 34%" loading="lazy"></div><div class="tx"><span>人がより仲を深めるための</span><b>縁会</b></div></a></li><li><a data-track="hub_biz_bousai" href="#schedule"><div class="im"><div class="soon"><b>2027年1月 予定</b><strong>準備中</strong></div></div><div class="tx"><span>地域で、もしもに備える</span><b>防災</b></div></a></li><li><a data-track="hub_biz_sauna" href="sauna/"><div class="im"><img src="assets/hakocetera-inside.webp" alt="国産杉のサウナの室内" loading="lazy"></div><div class="tx"><span>摂津がサウナの街と言われる</span><b>サウナブランディング</b></div></a></li><li><a data-track="hub_biz_youth" href="students/"><div class="im"><img src="assets/tshirt-wear-03-960.webp" alt="NSAのTシャツを着た学生2人" style="object-position:50% 38%" loading="lazy"></div><div class="tx"><span>学生・若者が主体の</span><b>NEXT SETTSU YOUTH</b></div></a></li></ul>
+  <ul class="rail" id="rail" tabindex="0" aria-label="プロジェクト"><li><a data-track="hub_biz_place" href="story/#place"><div class="im"><img src="assets/hisuchi-shu-1100.webp" alt="避ス地の完成イメージの絵" loading="lazy"></div><div class="tx"><span>人が集まり繋がるための</span><b>避ス地</b></div></a></li><li><a data-track="hub_biz_enkai" href="story/#enkai"><div class="im"><img src="assets/ir/y-curry.webp" alt="縁会のカレーの出店で手を振る2人" style="object-position:50% 34%" loading="lazy"></div><div class="tx"><span>人がより仲を深めるための</span><b>縁会</b></div></a></li><li><a data-track="hub_biz_bousai" href="#schedule"><div class="im"><div class="soon"><b>2027年1月 予定</b><strong>準備中</strong></div></div><div class="tx"><span>地域で、もしもに備える</span><b>防災</b></div></a></li><li><a data-track="hub_biz_sauna" href="sauna/"><div class="im"><img src="assets/hakocetera-inside.webp" alt="国産杉のサウナの室内" loading="lazy"></div><div class="tx"><span>摂津がサウナの街と言われる</span><b>サウナブランディング</b></div></a></li></ul>
   <div class="px"><div class="wrap">
     <div class="arrs"><button type="button" data-d="-1" aria-label="前のプロジェクト"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M8 1L2 7l6 6"/></svg></button><button type="button" data-d="1" aria-label="次のプロジェクト"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button></div>
   </div></div>
@@ -514,19 +507,15 @@
 
 <section class="act" id="works">
   <div class="px"><div class="wrap">
-    <h2 class="h">これまでと、いまの進み具合</h2>
+    <h2 class="h">いまの進み具合と、これからの予定</h2>
     <div class="nums">
       <div><span>クラウドファンディングの支援者</span><b>235<small>人</small></b></div>
       <div><span>支援総額</span><b>1,074<small>万円</small></b><i>目標1,000万円</i></div>
-      <div><span>避ス地の着工</span><b>2026.12</b><i>予定</i></div>
-      <div><span>避ス地の完成</span><b>2027.07</b><i>予定</i></div>
+      <div><span>縁会の準備期間</span><b>38<small>日</small></b><i>2026年10月12日 開催</i></div>
     </div>
+    <ul class="list plan" id="schedule"><li><div class="r"><time datetime="2026-12">2026.12</time><span class="tag">工事</span><span>避ス地 着工予定</span></div></li><li><div class="r"><time datetime="2027-01">2027.01</time><span class="tag">イベント</span><span>防災BBQ（詳しい日時と申し込みは、決まりしだいここでお知らせします）</span></div></li><li><div class="r"><time datetime="2027-07">2027.07</time><span class="tag">完成</span><span>避ス地 完成予定</span></div></li></ul>
+    <div class="ctr"><a class="btn" data-track="hub_activity" href="activity/">これまでの活動報告<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div>
   </div></div>
-  <div class="act-g three">
-    <a class="ac" data-track="hub_work_enkai" href="story/#enkai"><div class="im"><img src="assets/ir/y-stall.webp" alt="縁会の出店で買い物をする人たち" style="object-position:50% 16%" loading="lazy"></div><div class="tx"><span>縁会 2026.10.12</span><h3>呼びかけから38日で、地域の会社やお店が出店した</h3></div></a>
-    <a class="ac" data-track="hub_work_cf" href="story/#numbers"><div class="im"><img src="assets/ir/y-enkai-crowd.webp" alt="人でにぎわう縁会の会場" style="object-position:50% 48%" loading="lazy"></div><div class="tx"><span>クラウドファンディング 2026.07–10</span><h3>235人の支援で、目標の1,000万円を達成した</h3></div></a>
-    <a class="ac" data-track="hub_work_site" href="story/#timeline"><div class="im"><video src="assets/hero/w-site.mp4" poster="assets/hero/w-site.webp" muted loop playsinline preload="metadata"></video></div><div class="tx"><span>建設予定地</span><h3>2026年5月の空き地から、2027年7月の完成まで</h3></div></a>
-  </div>
   <div class="px"><div class="wrap where" id="access">
     <div>
       <h3 class="h">避ス地をつくる場所</h3>
@@ -540,23 +529,11 @@
   </div></div>
 </section>
 
-<section class="px" id="schedule"><div class="wrap">
-  <h2 class="h">これからの予定とお知らせ</h2>
-  <div class="tabs" role="tablist" aria-label="お知らせの種類"><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="true">これからの予定</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">活動報告</button></div>
-  <ul class="list" id="p2" role="tabpanel" aria-labelledby="t2"><li><div class="r"><time datetime="2026-12">2026.12</time><span class="tag">工事</span><span>避ス地 着工予定</span></div></li><li><div class="r"><time datetime="2027-01">2027.01</time><span class="tag">イベント</span><span>防災BBQ（詳しい日時と申し込みは、決まりしだいここでお知らせします）</span></div></li><li><div class="r"><time datetime="2027-07">2027.07</time><span class="tag">完成</span><span>避ス地 完成予定</span></div></li></ul>
-  <ul class="list" id="p1" role="tabpanel" aria-labelledby="t1" hidden><li><a class="r" data-track="hub_news" href="activity/"><time datetime="2026-10-15">2026.10.15</time><span class="tag">実績</span><span>クラウドファンディングで目標を達成</span><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></li><li><a class="r" data-track="hub_news" href="activity/"><time datetime="2026-10-12">2026.10.12</time><span class="tag">イベント</span><span>建設予定地で縁会を開催</span><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></li><li><a class="r" data-track="hub_news" href="activity/"><time datetime="2026-08-24">2026.08.24</time><span class="tag">ストア</span><span>NSA DRY Tシャツの予約販売を開始</span><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></li></ul>
-  <div class="ctr"><a class="btn" data-track="hub_activity" href="activity/">活動報告一覧<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div>
-  <div class="doors">
-    <a data-track="hub_door_biz" href="companies/"><b>企業・団体の方へ<i><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></i></b><p>関わり方、これまでの実績、相談の流れを紹介しています。</p></a>
-    <a data-track="hub_door_youth" href="students/"><b>学生・若者の方へ<i><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></i></b><p>NEXT SETTSU YOUTHのページで、メンバーの活動と登録の流れを紹介しています。</p></a>
-    <a data-track="hub_door_about" href="about/"><b>組織概要<i><svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></i></b><p>名称や運営会社、これまでの歩み、ロゴの意味を紹介しています。</p></a>
-  </div>
-</div></section>
-
 <section class="ask" id="contact"><span id="join"></span>
   <h2 class="h">参加の申し込み・お問い合わせ</h2>
   <p class="ld">参加の申し込み、協業・連携のご相談、取材、出店・協賛は、こちらから。</p>
   <div class="btns"><a class="btn" data-track="contact_join" href="companies/?kind=join#contact">参加を申し込む<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn" data-track="nsa_mail" href="mailto:nsa.settsu@gmail.com">メールで問い合わせる<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div>
+  <p class="youth-l"><a data-track="hub_door_youth" href="students/">学生・若者の方は、<span style="white-space:nowrap">NEXT SETTSU YOUTH</span>のページへ<svg class="ar" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></p>
 </section>
 </main>
 
@@ -603,7 +580,6 @@
   if (!reduce) { const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()), { threshold: .1 });
     document.querySelectorAll('.msg video,.ac video').forEach(v => vo.observe(v)); }
   const mo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); mo.unobserve(e.target); } }), { threshold: .18 });
-  mo.observe(document.querySelector('.msg'));
   if (!reduce) document.querySelectorAll('.h,.ld,.aim li,.rail li,.mw li,.flow,.nums,.where .mp,.ac,.tabs,.list,.doors a,.ask .btns').forEach(el => { el.classList.add('rv'); const s = [...el.parentNode.children].indexOf(el); if (el.matches('li,.doors a,.ac')) el.style.transitionDelay = Math.min(s, 4) * .12 + 's'; mo.observe(el); });
   // 事業の横送り
   const rail = document.getElementById('rail'), ab = [...document.querySelectorAll('.arrs button')];
