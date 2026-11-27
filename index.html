@@ -576,6 +576,23 @@
   .tl .ctr{text-align:center;margin-top:56px}
   .tl .btn{background:#fff;color:var(--blue);margin-top:0}
   .tl .btn:hover{background:#eaf1f8}
+  /* 申し込みまでの流れと、2つの入口 */
+  .biz .merit-who{margin-top:96px}
+  .biz .merit-who + .flow{margin-top:18px}
+  .flow4{grid-template-columns:repeat(4,1fr)}
+  .flow4 li:nth-child(4){background:#1a7dd4}
+  .flow-n{color:var(--body);font-size:14px;margin-top:18px}
+  .go{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
+  .go>div{background:var(--paper);border-radius:20px;padding:30px 32px;display:flex;flex-direction:column;align-items:flex-start}
+  .go-k{font-weight:700;font-size:16px;line-height:1.6}
+  .go .btn{margin-top:18px}
+  .go-more{margin-top:26px;font-size:15px}
+  .go-more a{color:var(--blue);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .tl-ig{margin-top:56px;text-align:center;font-size:15px}
+  .tl .ctr{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+  .tl .btn.line{background:transparent;color:#fff;border:2px solid #fff}
+  .tl .btn.line:hover{background:rgba(255,255,255,.12)}
+  .contact .mail a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   /* 避ス地をつくる場所 */
   .where{padding:120px 20px;background:var(--paper)}
   .where-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:44px}
@@ -589,6 +606,8 @@
   @media (max-width:1000px){
     .tl-list{grid-template-columns:1fr}
     .where-grid{grid-template-columns:1fr;gap:36px}
+    .flow4{grid-template-columns:1fr}
+    .go{grid-template-columns:1fr}
   }
   @media (max-width:600px){
     .where{padding:90px 16px}
@@ -698,7 +717,7 @@
       <article class="card">
         <div class="soon" aria-hidden="true"><b>2027年1月 予定</b><strong>準備中</strong></div>
         <div class="card-t"><p class="card-k">PROJECT</p><h3 class="card-h">地域で、<wbr>もしもに備える<br>防災</h3></div>
-        <div class="card-more"><b>防災BBQ（2027年1月 予定）</b>詳しい日時と申し込みは、決まりしだいこのページでお知らせします。<a data-track="hub_biz_bousai" href="#schedule">予定を見る <span aria-hidden="true">→</span></a></div>
+        <div class="card-more"><b>防災BBQ（2027年1月 予定）</b>詳しい日時と申し込みは、決まりしだいこのページとNSAのInstagramでお知らせします。<a data-track="hub_biz_bousai" href="https://www.instagram.com/nsa_from_settsu/">Instagramでお知らせを受け取る <span aria-hidden="true">→</span></a></div>
         <span class="card-plus" aria-hidden="true">+</span>
       </article>
       <article class="card">
@@ -718,7 +737,7 @@
       <div>
         <p class="why-k biz-k">企業・団体のみなさまへ</p>
         <h2 class="sec-h" style="margin-top:12px">NSAに参加すると、<br>できること</h2>
-        <p class="biz-lead">どれか1つからでも、組み合わせても大丈夫です。</p>
+        <p class="biz-lead">2026年10月の縁会には、農家さん、飲食店、キッチンカー、印刷屋さんなど、地域の会社やお店が出店しました。関わり方は、どれか1つからでも、組み合わせても大丈夫です。</p>
       </div>
     </div>
     <div class="sc-deco biz-deco" aria-hidden="true"><svg viewBox="0 -10 360 180"><rect x="0" y="166" width="360" height="3" rx="1.5"/><g class="pair"><g class=""><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M40 110v26" stroke-width="12"/><path d="M38 138l-5 28M42 138l5 28" stroke-width="7"/><path d="M40 112l12-14M40 114l14-6" stroke-width="6"/></g><circle cx="40" cy="98" r="8"/></g><g class=""><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M150 110v26" stroke-width="12"/><path d="M148 138l-5 28M152 138l5 28" stroke-width="7"/><path d="M150 112l-12-14M150 114l-14-6" stroke-width="6"/></g><circle cx="150" cy="98" r="8"/></g><rect x="30" y="92" width="132" height="8" rx="2"/></g><rect x="236" y="130" width="36" height="36" rx="2"/><rect x="276" y="130" width="36" height="36" rx="2"/><rect x="256" y="92" width="36" height="36" rx="2"/><g class="drop"><rect x="244" y="54" width="36" height="36" rx="2"/></g><g class="stacker"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M336 110v26" stroke-width="12"/><path d="M334 138l-5 28M338 138l5 28" stroke-width="7"/><path d="M336 112l-14-10l-6-14M336 114l-16-2" stroke-width="6"/></g><circle cx="336" cy="98" r="8"/></g></svg></div>
@@ -729,15 +748,19 @@
       <div><p class="n">03</p><p class="k">共創・事業</p><b>学生と一緒に、小さく試せる</b><p>商品の企画、イベント、取材と発信を、学生と一緒に小さく試します。</p></div>
     </div>
 
-    <ol class="flow">
-      <li><span>STEP 1</span>フォームかメールで申し込み・相談</li>
-      <li><span>STEP 2</span>オンラインか対面でお話し</li>
-      <li><span>STEP 3</span>一緒に小さく始める</li>
+    <p class="merit-who">申し込みから始めるまで</p>
+    <ol class="flow flow4">
+      <li><span>STEP 1</span>フォームで申し込み・相談</li>
+      <li><span>STEP 2</span>NSAからメールでご連絡</li>
+      <li><span>STEP 3</span>オンラインか対面でお話し</li>
+      <li><span>STEP 4</span>一緒に小さく始める</li>
     </ol>
-    <div class="biz-foot">
-      <p>費用や条件は、取り組む内容に合わせてご相談します。</p>
-      <div><a data-track="hub_join" class="btn" href="companies/?kind=join#contact">参加を申し込む</a> <a data-track="to_companies" class="btn ghost" href="companies/">企業の方へのページを見る</a></div>
+    <p class="flow-n">費用や条件は、取り組む内容に合わせてご相談します。</p>
+    <div class="go">
+      <div><p class="go-k">参加を決めている方</p><a data-track="hub_join" class="btn" href="companies/?kind=join#contact">参加を申し込む</a></div>
+      <div><p class="go-k">費用や関わり方を聞いてから決めたい方</p><a data-track="hub_talk" class="btn ghost" href="companies/?kind=talk#contact">まずは話を聞く</a></div>
     </div>
+    <p class="go-more"><a data-track="to_companies" href="companies/">関わり方や実績を、企業の方へのページで詳しく見る <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -762,7 +785,8 @@
       <li class="next"><p class="tl-d">2027.01</p><p class="tl-t">防災BBQ（詳しい日時と申し込みは、決まりしだいここでお知らせします）</p></li>
       <li class="next"><p class="tl-d">2027.07</p><p class="tl-t">避ス地 完成予定</p></li>
     </ol>
-    <div class="ctr"><a data-track="hub_activity" class="btn" href="activity/">これまでの活動報告 <span aria-hidden="true">→</span></a></div>
+    <p class="tl-ig">次の催しの日時と申し込みは、決まりしだいこのページとNSAのInstagramでお知らせします。</p>
+    <div class="ctr"><a data-track="hub_ig_follow" class="btn" href="https://www.instagram.com/nsa_from_settsu/" target="_blank" rel="noopener">Instagramでお知らせを受け取る</a><a data-track="hub_activity" class="btn line" href="activity/">これまでの活動報告 <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -784,9 +808,9 @@
   <div class="contact-bg" aria-hidden="true"></div>
   <div class="wrap">
     <h2>参加の申し込み・<wbr>お問い合わせ</h2>
-    <p>参加の申し込み、協業・連携のご相談、取材、出店・協賛は、こちらから。</p>
-    <a data-track="contact_join" class="btn" href="companies/?kind=join#contact">参加を申し込む</a><a data-track="nsa_mail" class="btn ghost" href="mailto:nsa.settsu@gmail.com">メールで問い合わせる</a>
-    <p class="mail">nsa.settsu@gmail.com</p>
+    <p>参加の申し込み、協業・連携のご相談、取材、出店・協賛は、こちらから。<br>受け取ったら、NSAからメールでご連絡します。</p>
+    <a data-track="contact_join" class="btn" href="companies/?kind=join#contact">参加を申し込む</a><a data-track="contact_talk" class="btn ghost" href="companies/?kind=talk#contact">まずは話を聞く</a>
+    <p class="mail">メールで直接：<a data-track="nsa_mail" href="mailto:nsa.settsu@gmail.com">nsa.settsu@gmail.com</a><br>お知らせ：<a data-track="contact_ig" href="https://www.instagram.com/nsa_from_settsu/" target="_blank" rel="noopener">NSAのInstagram</a></p>
     <p class="youth-l"><a data-track="hub_door_youth" href="students/">学生・若者の方は、<span style="white-space:nowrap">NEXT SETTSU YOUTH</span>のページへ <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
