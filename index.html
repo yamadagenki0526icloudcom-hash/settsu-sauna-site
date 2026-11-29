@@ -605,6 +605,52 @@
   /* お問い合わせ：学生・若者向けのリンク */
   .contact .youth-l{margin-top:40px;font-size:15px}
   .contact .youth-l a{color:#fff;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:2px}
+  /* カーソルを合わせたときの動き（マウスのある端末だけ） */
+  .btn{transition:background-color .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+  .btn span[aria-hidden]{display:inline-block;transition:transform .25s}
+  .vis li,.merit>div,.go>div,.prog figure{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .35s}
+  .vis .n,.merit .n{transition:color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .vis li,.merit>div{position:relative}
+  .vis li::after,.merit>div::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .vis li::after{top:-3px}
+  .merit>div::after{top:-1px}
+  .card{box-shadow:0 0 0 rgba(0,0,0,0);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,box-shadow .4s}
+  .card-plus{transition:transform .3s,background-color .3s,color .3s}
+  .flow li{transition:filter .3s}
+  .prog img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .prog figure{border-radius:14px}
+  .tl-list li::before{transition:transform .3s,box-shadow .3s}
+  .tl-d{transition:transform .3s}
+  .go-more a,.contact .youth-l a,.contact .mail a,.card-more a{transition:color .25s,border-color .25s}
+  .where iframe{transition:box-shadow .35s}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(7,86,166,.22)}
+    .btn:hover span[aria-hidden]{transform:translateX(4px)}
+    .btn.ghost:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .contact .btn:hover{background:#e6eef8;color:var(--blue-deep);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+    .contact .btn.ghost:hover{background:#fff;color:var(--blue);border-color:#fff}
+    .tl .btn:hover{background:#fff;color:var(--blue-deep);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+    .tl .btn.line:hover{background:#fff;color:var(--blue)}
+    .vis li:hover,.merit>div:hover{transform:translateY(-6px)}
+    .vis li:hover::after,.merit>div:hover::after{transform:scaleX(1)}
+    .vis li:hover .n,.merit>div:hover .n{color:var(--orange);transform:translateX(4px)}
+    .card:hover{box-shadow:0 22px 44px rgba(0,0,0,.22)}
+    .card:hover .card-plus{transform:scale(1.15);background:var(--orange);color:#fff}
+    .card.open:hover .card-plus{transform:rotate(45deg) scale(1.15)}
+    .flow li:hover{filter:brightness(1.15)}
+    .go>div:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.1)}
+    .prog figure:hover{transform:translateY(-4px)}
+    .prog figure:hover img{transform:scale(1.02);filter:brightness(1.06)}
+    .tl-list li:hover::before{transform:scale(1.3);box-shadow:0 0 0 8px rgba(255,255,255,.3)}
+    .tl-list li:hover .tl-d{transform:translateX(3px)}
+    .go-more a:hover{color:var(--orange)}
+    .contact .youth-l a:hover,.contact .mail a:hover{border-color:#fff;color:#dce8f6}
+    .card-more a:hover{color:#ffd9c2}
+    .where iframe:hover{box-shadow:0 16px 36px rgba(0,0,0,.12)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn,.btn span[aria-hidden],.vis li,.merit>div,.go>div,.prog figure,.prog img,.vis .n,.merit .n,.vis li::after,.merit>div::after,.tl-list li::before,.tl-d{transition:none}
+  }
   @media (max-width:1000px){
     .tl-list{grid-template-columns:1fr}
     .where-grid{grid-template-columns:1fr;gap:36px}
