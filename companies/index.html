@@ -613,7 +613,7 @@
       <label class="full">お問い合わせ内容<em>必須</em><textarea name="body" rows="6" required></textarea></label>
       <p class="inq-err" role="alert" hidden>必須の項目を入力してください。</p>
       <button class="btn" type="submit">内容を確認してメールを作成する</button>
-      <p class="inq-note">ボタンを押すと、入力した内容が入ったメールがお使いのメールソフトで開きます。そのまま送信してください。メールソフトが開かない場合は、<a data-track="biz_mail" href="mailto:hanakou8702@gmail.com">hanakou8702@gmail.com</a> へ直接お送りいただくか、<a data-track="contact_form" href="https://forms.gle/nmSeAUmiVn4vVdMM9" target="_blank" rel="noopener">Googleフォーム</a>をご利用ください。お預かりした情報の扱いは<a href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="inq-note">ボタンを押すと、入力した内容が入ったメールがお使いのメールソフトで開きます。そのまま送信してください。メールソフトが開かない場合は、<a data-track="biz_mail" href="mailto:nsa.settsu@gmail.com">nsa.settsu@gmail.com</a> へ直接お送りいただくか、<a data-track="contact_form" href="https://forms.gle/nmSeAUmiVn4vVdMM9" target="_blank" rel="noopener">Googleフォーム</a>をご利用ください。お預かりした情報の扱いは<a href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p>
     </form>
   </div>
 </section>
@@ -693,7 +693,7 @@
     const subject = `【NSAサイト】${v('kind')}（${v('company')}）`;
     const body = [`会社名・団体名：${v('company')}`, `部署：${v('dept') || '―'}`, `お名前：${v('name')}`, `メールアドレス：${v('email')}`, `電話番号：${v('tel') || '―'}`, `ご用件：${v('kind')}`, '', 'お問い合わせ内容：', v('body')].join('\n');
     if (window.nsaTrack) window.nsaTrack('biz_form_submit');
-    location.href = `mailto:hanakou8702@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:nsa.settsu@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();
 </script>
