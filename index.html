@@ -145,12 +145,13 @@ a{color:inherit}
 
 /* 斜めのボタン */
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:900;text-decoration:none;letter-spacing:.06em;
-  padding:14px 36px;transition:transform .2s,box-shadow .2s,background-color .2s}
+  padding:14px 36px;position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,color .3s}
 .btn>span{display:inline-block;transform:skewX(calc(var(--sk) * -1))}
 .btn.w{background:#fff;color:var(--blue)}
 .btn.o{background:var(--orange)}
 .btn.big{font-size:clamp(18px,2vw,24px);padding:20px 64px}
-@media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--deep)} .btn.w:hover{background:#e6eef8} .btn.o:hover{background:#d84a17} }
+
 
 /* 上に固定: ロゴの札と「参加する」 */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 24px;pointer-events:none}
@@ -210,7 +211,7 @@ a{color:inherit}
 .pj-soon strong{font-size:30px;letter-spacing:.1em}
 .pj p{font-size:14.5px;margin-top:10px}
 .pj .go{display:inline-block;margin-top:8px;font-weight:900;color:var(--blue);font-size:14px;border-bottom:2px solid currentColor}
-@media (hover:hover) and (pointer:fine){ .pj a:hover .pj-img img,.mosaic img:hover{transform:scale(1.06)} .pj a:hover .go{color:var(--orange)} }
+
 
 /* 場所 */
 .place{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:44px;align-items:start}
@@ -285,8 +286,35 @@ a{color:inherit}
 .ft small{display:block;margin-top:14px;font-size:13px;font-weight:700}
 .ft ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
 .ft ul a{font-weight:700;text-decoration:none}
-@media (hover:hover) and (pointer:fine){ .ft ul a:hover{text-decoration:underline} }
+
 .ft .cr{text-align:center;font-size:12px;margin-top:56px;font-weight:700}
+
+/* カーソルの演出 */
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.btn.w::before{background:var(--orange)}
+.pj a,.way,.plan,.step img,.num svg,.spots svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,filter .35s}
+.mosaic img{transition:filter .35s,outline-color .35s;outline:3px solid transparent;outline-offset:-3px}
+.pj .go{transition:color .25s,letter-spacing .25s}
+.qa summary{transition:background-color .25s,color .25s}
+.ft ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s}
+@media (hover:hover) and (pointer:fine){
+  .btn.near{box-shadow:0 0 0 6px rgba(7,86,166,.16)}
+  .btn.o.near{box-shadow:0 0 0 6px rgba(240,90,36,.22)}
+  .btn.w.near{box-shadow:0 0 0 6px rgba(255,255,255,.28)}
+  .btn:hover::before{transform:scaleX(1)}
+  .btn:hover{box-shadow:0 14px 28px rgba(5,47,92,.3);color:#fff}
+  .tag{transition:background-color .25s}.tag:hover{background:var(--navy)}
+  .mosaic img:hover{filter:brightness(1.08) saturate(1.1);outline-color:var(--orange)}
+  .num:hover svg{transform:translateY(-4px) scale(1.08)}
+  .pj a:hover{transform:translateY(-6px)}
+  .pj a:hover .pj-img img{transform:scale(1.06)}
+  .pj a:hover .go{color:var(--orange);letter-spacing:.06em}
+  .spots li:hover svg{transform:translateY(-3px)}
+  .step:hover img{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+  .way:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(5,47,92,.16)}
+  .qa summary:hover{background:#e3ecf6;color:var(--blue)}
+  .ft ul a:hover{background-size:100% 2px}
+}
 
 @media (max-width:960px){
   .about,.place{grid-template-columns:1fr}
@@ -526,6 +554,22 @@ a{color:inherit}
 (() => {
   window.nsaTrack = name => { if (typeof gtag === 'function') gtag('event', 'cta_click', { cta: name }); };
   document.querySelectorAll('[data-track]').forEach(el => el.addEventListener('click', () => window.nsaTrack(el.dataset.track)));
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !calm) {
+    const btns = [...document.querySelectorAll('.btn')], R = 80;
+    let x = -1e4, y = -1e4, busy = false;
+    const pull = () => {
+      busy = false;
+      btns.forEach(b => {
+        const r = b.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+        const near = Math.abs(dx) < r.width / 2 + R && Math.abs(dy) < r.height / 2 + R;
+        b.classList.toggle('near', near);
+        b.style.transform = near ? `translate(${(dx * .16).toFixed(1)}px,${(dy * .26).toFixed(1)}px)` : '';
+      });
+    };
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!busy) { busy = true; requestAnimationFrame(pull); } }, { passive: true });
+    document.addEventListener('pointerleave', () => { x = y = -1e4; pull(); });
+  }
   const moved = ['intro','why','timeline','enkai','numbers','place','projects','youth','biz','ways','faq'], id = location.hash.slice(1);
   if (moved.includes(id)) location.replace('story/' + location.hash);
 })();
