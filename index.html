@@ -82,6 +82,7 @@
     "publisher": { "@type": "Organization", "name": "NEXT SETTSU ALLIANCE", "url": "https://nsa-settsu.jp/" }
   }
   </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -131,194 +132,219 @@
 }
   </script>
 <style>
-:root{--blue:#0756A6;--blue-deep:#06478a;--orange:#F05A24;--ink:#111;--body:#3d4652;--mut:#6b7480;--line:#e3e7ec;--paper:#f4f6f8;
-  --sans:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif}
+:root{--blue:#0756A6;--deep:#06478a;--navy:#052f5c;--orange:#F05A24;--ink:#111;--body:#3d4652;--mut:#6b7480;--line:#e3e7ec;--paper:#f2f5f8;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;--sk:-9deg}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font-family:var(--sans);color:var(--body);background:#fff;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 48px);margin:0 auto}
+.h,.fv-c,.fv-k,.num p,.end p,.band,.pj h3,.way-h b{word-break:keep-all;overflow-wrap:anywhere}
 
-/* 上に固定: ロゴと「参加する」 */
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 24px;pointer-events:none}
+/* 斜めのボタン */
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:900;text-decoration:none;font-style:italic;letter-spacing:.06em;
+  padding:13px 34px;transform:skewX(var(--sk));box-shadow:5px 5px 0 var(--navy);transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn>span{display:inline-block;transform:skewX(calc(var(--sk) * -1))}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.o{background:var(--orange);box-shadow:5px 5px 0 #a8360f}
+.btn.big{font-size:clamp(18px,2vw,24px);padding:20px 64px}
+@media (hover:hover) and (pointer:fine){ .btn:hover{transform:skewX(var(--sk)) translate(3px,3px);box-shadow:2px 2px 0 var(--navy)} .btn.o:hover{box-shadow:2px 2px 0 #a8360f} }
+
+/* 上に固定: ロゴの札と「参加する」 */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 24px;pointer-events:none}
 .top a{pointer-events:auto}
-.top-logo{display:block;background:#fff;padding:8px 14px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.top-logo img{height:44px;width:auto}
-.join{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;
-  padding:12px 30px;border-radius:4px;box-shadow:4px 4px 0 var(--blue-deep);transition:transform .2s,box-shadow .2s,background-color .2s}
-.join.w{background:#fff;color:var(--blue);box-shadow:5px 5px 0 #052f5c}
-.join.big{font-size:20px;padding:18px 56px}
-@media (hover:hover) and (pointer:fine){
-  .join:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blue-deep)}
-  .join.w:hover{box-shadow:3px 3px 0 #052f5c}
-}
+.tag{display:block;background:var(--blue);padding:9px 18px;transform:skewX(var(--sk));box-shadow:4px 4px 0 var(--navy)}
+.tag img{height:38px;width:auto;filter:brightness(0) invert(1);transform:skewX(calc(var(--sk) * -1))}
 
 /* 表紙 */
-.fv{background:var(--blue);color:#fff;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 72px;position:relative}
-.h,.fv-c,.fv-k,.num p,.end p,.band{word-break:keep-all;overflow-wrap:anywhere}
-.fv-k{font-size:clamp(13px,1.4vw,16px);font-weight:700;letter-spacing:.12em}
-.fv-logo{width:min(560px,86vw);margin:28px auto 0;filter:brightness(0) invert(1)}
-.fv-c{font-size:clamp(30px,5vw,60px);font-weight:800;letter-spacing:.06em;line-height:1.35;margin-top:36px}
-.fv-s{font-size:clamp(14px,1.5vw,17px);margin-top:20px;opacity:.92}
-.fv-act{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.fv-act small{font-size:13px;opacity:.85}
+.fv{background:var(--blue);color:#fff;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 140px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%);position:relative}
+.fv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,rgba(255,255,255,.045) 0 2px,transparent 2px 22px);pointer-events:none}
+.fv>div{position:relative}
+.fv-k{font-size:clamp(13px,1.4vw,16px);font-weight:900;letter-spacing:.1em;font-style:italic}
+.fv-logo{width:min(600px,84vw);margin:26px auto 0;filter:brightness(0) invert(1)}
+.fv-c{font-size:clamp(34px,6vw,76px);font-weight:900;font-style:italic;letter-spacing:.04em;line-height:1.3;margin-top:30px;text-shadow:5px 5px 0 var(--navy)}
+.fv-s{font-size:clamp(14px,1.5vw,17px);font-weight:700;margin-top:18px}
+.fv-act{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fv-act small{font-size:13px;font-weight:700;font-style:italic}
 
 /* 見出しと帯 */
-.sec{padding:120px 0 0}
-.h{font-size:clamp(26px,3.4vw,40px);font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:.03em}
-.band{display:inline-block;background:var(--blue);color:#fff;font-size:clamp(13px,1.3vw,15px);font-weight:700;line-height:1.6;
-  padding:6px 16px;margin-top:12px}
-.lead{margin-top:28px;max-width:46em}
+.sec{padding:110px 0 0}
+.h{font-size:clamp(26px,3.6vw,44px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.35;letter-spacing:.02em}
+.h::before{content:"#";color:var(--blue);margin-right:4px}
+.band{display:inline-block;background:var(--blue);color:#fff;font-size:clamp(13px,1.3vw,15px);font-weight:900;font-style:italic;line-height:1.6;
+  padding:7px 22px;margin:14px 0 0 6px;transform:skewX(var(--sk))}
+.band>span{display:block;transform:skewX(calc(var(--sk) * -1))}
 
 /* NSAとは */
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:44px;align-items:center}
-.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mosaic img{aspect-ratio:1;object-fit:cover;width:100%}
-.about p+p{margin-top:16px}
-.about q{display:block;font-size:clamp(20px,2vw,24px);font-weight:800;color:var(--blue);quotes:"「" "」";margin:8px 0 4px}
-.fig{margin-top:56px}
-.fig img{width:100%;aspect-ratio:16/7;object-fit:cover}
-.fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.about{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;margin-top:44px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,120px);grid-template-areas:"a a b" "a a c" "d e f";gap:5px;transform:skewX(-3deg)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mosaic img:nth-child(1){grid-area:a}
+.about p+p{margin-top:14px}
+.about dl{margin-top:18px}
+.about dt{font-weight:900;color:var(--blue);font-style:italic}
+.about dd{margin-bottom:10px}
+.about q{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:900;font-style:italic;color:var(--ink);quotes:"「" "」";margin:20px 0 0}
+.about q+small{display:block;font-size:13px;color:var(--mut)}
 
 /* 数字 */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px;margin-top:56px;text-align:center}
-.num b{display:block;font-size:clamp(44px,5.4vw,72px);font-weight:800;color:var(--blue);line-height:1.1;letter-spacing:-.01em}
-.num b span{font-size:.4em;margin-left:4px}
-.num p{font-weight:700;color:var(--ink);margin-top:10px}
-.num small{display:block;font-size:13px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px;margin-top:52px}
+.num{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.num svg{width:72px;height:72px}
+.num b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:900;font-style:italic;color:var(--blue);line-height:1.05}
+.num b span{font-size:.42em;margin-left:3px;color:var(--ink)}
+.num p{font-weight:900;color:var(--ink);font-size:15px;line-height:1.5;margin-top:4px}
+.num small{display:block;font-size:12.5px;color:var(--mut);line-height:1.5}
 
 /* 4つのプロジェクト */
-.pj{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.pj{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
 .pj a{display:block;text-decoration:none;color:inherit}
-.pj-img{aspect-ratio:4/3;overflow:hidden;background:#dfe9f4}
+.pj-t{display:flex;align-items:center;gap:10px}
+.pj-t i{font-style:normal;font-size:58px;font-weight:900;color:var(--blue);line-height:1}
+.pj h3{font-size:20px;font-weight:900;font-style:italic;color:var(--ink);line-height:1.3}
+.pj h3 small{display:block;font-size:12.5px;color:var(--orange);font-style:normal}
+.pj-img{margin-top:12px;aspect-ratio:4/3;overflow:hidden;background:var(--paper);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
 .pj-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pj-soon{width:100%;height:100%;display:grid;place-content:center;text-align:center;color:var(--blue);font-weight:700;background:linear-gradient(160deg,#dfe9f4,#c4d6ea)}
-.pj-soon strong{font-size:26px;font-weight:300;letter-spacing:.1em}
-.pj h3{font-size:22px;color:var(--ink);margin-top:14px;line-height:1.4}
-.pj h3 small{display:block;font-size:13px;color:var(--blue);font-weight:700}
-.pj p{font-size:14.5px;margin-top:8px}
-.pj .go{display:inline-block;margin-top:10px;font-weight:700;color:var(--blue);font-size:14px}
-@media (hover:hover) and (pointer:fine){ .pj a:hover .pj-img img{transform:scale(1.05)} .pj a:hover .go{color:var(--orange)} }
+.pj-img img.fit{object-fit:contain;padding:8px}
+.pj-soon{width:100%;height:100%;display:grid;place-content:center;text-align:center;color:#fff;font-weight:900;font-style:italic;background:var(--blue)}
+.pj-soon strong{font-size:30px;letter-spacing:.1em}
+.pj p{font-size:14.5px;margin-top:10px}
+.pj .go{display:inline-block;margin-top:8px;font-weight:900;font-style:italic;color:var(--blue);font-size:14px;border-bottom:2px solid currentColor}
+@media (hover:hover) and (pointer:fine){ .pj a:hover .pj-img img,.mosaic img:hover{transform:scale(1.06)} .pj a:hover .go{color:var(--orange)} }
 
 /* 場所 */
-.place{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:44px;align-items:start}
-.place iframe{width:100%;aspect-ratio:4/3;border:0;display:block}
-.place dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
-.place dt{font-weight:700;color:var(--ink)}
-.spots{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.spots li{list-style:none;background:var(--paper);padding:12px 14px}
-.spots b{display:block;color:var(--ink)}
+.place{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:44px;align-items:start}
+.place iframe{width:100%;aspect-ratio:4/3;border:0;display:block;box-shadow:10px 10px 0 var(--blue)}
+.place dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-weight:700}
+.place dt{font-weight:900;color:var(--blue);font-style:italic}
+.spots{margin-top:26px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.spots li{display:grid;grid-template-columns:18px 1fr;gap:6px;line-height:1.5}
+.spots svg{width:18px;height:18px;margin-top:2px}
+.spots b{display:block;color:var(--ink);font-weight:900}
 .spots span{font-size:13px}
 
 /* できるまで */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:48px;counter-reset:s}
-.step{position:relative;padding:0 14px}
-.step+.step::before{content:"";position:absolute;left:-9px;top:calc(min(17vw,180px)/2 - 9px);border:9px solid transparent;border-left:12px solid var(--blue)}
-.step img,.step .ph{width:100%;aspect-ratio:4/3;object-fit:cover}
-.step .ph{display:grid;place-content:center;background:var(--paper);color:var(--mut);font-weight:700;border:2px dashed #c9d7e8}
-.step em{display:block;font-style:normal;font-weight:800;color:var(--blue);margin-top:12px;font-size:18px}
-.step b{display:block;color:var(--ink);line-height:1.5}
-.step.now em::after{content:"いまここ";margin-left:8px;font-size:12px;background:var(--orange);color:#fff;padding:2px 8px;border-radius:3px;vertical-align:2px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:48px}
+.step{position:relative}
+.step+.step::before{content:"";position:absolute;left:-24px;top:58px;border:10px solid transparent;border-left:14px solid var(--orange)}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.step img.fit{object-fit:contain}
+.step em{display:inline-block;font-style:italic;font-weight:900;color:#fff;background:var(--blue);padding:2px 12px;margin-top:12px;transform:skewX(var(--sk))}
+.step b{display:block;color:var(--ink);font-weight:900;line-height:1.5;margin-top:6px}
+.step small{display:block;font-size:12.5px;color:var(--mut)}
+.step.now em{background:var(--orange)}
+.step.now em::after{content:" いまここ";font-size:12px}
 
-/* 関わり方（企業） */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.way{border:2px solid var(--blue)}
-.way-h{background:var(--blue);color:#fff;text-align:center;padding:14px 10px}
-.way-h b{display:block;font-size:22px}
-.way-h span{font-size:13px}
-.way img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.way img.fit{object-fit:contain;background:var(--paper);padding:10px}
-.way-b{padding:18px 20px 22px}
-.way-b h3{font-size:17px;color:var(--ink)}
-.way-b p{font-size:14.5px;margin-top:6px}
+/* 企業ができること */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.way-h{color:#fff;text-align:center;padding:14px 10px;transform:skewX(var(--sk));background:var(--blue)}
+.way-h>div{transform:skewX(calc(var(--sk) * -1))}
+.way-h b{display:block;font-size:24px;font-weight:900;font-style:italic}
+.way-h span{font-size:13px;font-weight:700}
+.way.o .way-h{background:var(--orange)}
+.way.n .way-h{background:var(--navy)}
+.way h3{font-size:17px;font-weight:900;color:var(--blue);text-align:center;margin-top:18px}
+.way.o h3{color:var(--orange)}.way.n h3{color:var(--navy)}
+.way img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:10px}
+.way img.fit{object-fit:contain;background:var(--paper);padding:8px}
+.way p{font-size:14.5px;margin-top:10px}
 
-/* 参加のしかた */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
-.plan{background:var(--paper);padding:36px 32px;text-align:center;display:flex;flex-direction:column}
-.plan h3{font-size:24px;color:var(--blue)}
-.plan>p{margin-top:8px}
-.plan ul{text-align:left;margin:22px auto 0;padding-left:1.2em}
-.plan li{margin-top:4px}
-.plan .acts{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.plan .sub{display:inline-block;font-weight:700;color:var(--blue);padding:12px 4px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px;counter-reset:f}
-.flow li{list-style:none;background:var(--blue);color:#fff;font-weight:700;padding:14px 16px;font-size:14.5px;counter-increment:f}
-.flow li::before{content:"STEP " counter(f);display:block;font-size:12px;opacity:.8}
+/* 参加のしかた（青の面） */
+.blue{background:var(--blue);color:#fff;margin-top:120px;padding:100px 0 90px;clip-path:polygon(0 5vw,100% 0,100% 100%,0 100%)}
+.blue .h{color:#fff}.blue .h::before{color:var(--orange)}
+.blue .band{background:#fff;color:var(--blue)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.plan{background:#fff;color:var(--body);text-align:center;display:flex;flex-direction:column;border:6px solid #dbe6f2}
+.plan-h{background:#dbe6f2;padding:14px;font-size:22px;font-weight:900;font-style:italic;color:var(--blue)}
+.plan svg{width:96px;height:96px;margin:26px auto 0}
+.plan>p{font-weight:900;color:var(--ink);margin-top:12px;padding:0 20px}
+.plan ul{text-align:left;margin:16px auto 0;padding:0 28px 0 2.6em;font-size:14.5px}
+.plan .acts{margin-top:auto;padding:28px 16px 32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 22px}
+.plan .sub{font-weight:900;font-style:italic;color:var(--blue)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;counter-reset:f}
+.flow li{border:2px solid #fff;padding:12px 16px;font-weight:900;font-size:14.5px;counter-increment:f;transform:skewX(var(--sk))}
+.flow li>span{display:block;transform:skewX(calc(var(--sk) * -1))}
+.flow li>span::before{content:"STEP " counter(f);display:block;font-size:12px;color:#ffd2c2;font-style:italic}
+.blue .note{margin-top:18px;font-size:14px;font-weight:700}
 
 /* 始まり */
-.msg{display:grid;grid-template-columns:300px 1fr;gap:48px;margin-top:44px;align-items:center}
-.msg-ph{background:linear-gradient(180deg,#dfe9f4,#c4d6ea);height:420px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
-.msg-ph img{height:96%;width:auto;mix-blend-mode:normal}
+.msg{display:grid;grid-template-columns:320px 1fr;gap:48px;margin-top:44px;align-items:center}
+.msg-ph{background:var(--blue);height:430px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.msg-ph img{height:95%;width:auto}
 .msg p+p{margin-top:16px}
-.msg .sign{text-align:right;font-weight:700;color:var(--ink);margin-top:24px}
+.msg q{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:900;font-style:italic;color:var(--blue);quotes:"「" "」";margin-bottom:18px}
+.msg .sign{text-align:right;font-weight:900;font-style:italic;color:var(--ink);margin-top:24px}
 
 /* 質問 */
-.qa{margin-top:40px;border-top:1px solid var(--line)}
-.qa details{border-bottom:1px solid var(--line)}
-.qa summary{cursor:pointer;list-style:none;padding:18px 40px 18px 4px;font-weight:700;color:var(--ink);position:relative}
+.qa{margin-top:36px;max-width:860px}
+.qa details{background:var(--paper);margin-top:8px}
+.qa summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:900;color:var(--ink);position:relative}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";position:absolute;right:8px;top:12px;font-size:26px;color:var(--blue);transition:transform .25s}
-.qa details[open] summary::after{transform:rotate(45deg)}
-.qa details p{padding:0 4px 20px}
+.qa summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.qa details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.qa details p{padding:0 20px 18px}
 
 /* 締め */
-.end{text-align:center;padding:140px 0 120px}
-.end p{font-size:clamp(24px,3.2vw,38px);font-weight:800;color:var(--ink);line-height:1.5}
-.end .join{margin-top:40px}
+.end{text-align:center;padding:130px 0 120px}
+.end p{font-size:clamp(26px,3.6vw,44px);font-weight:900;font-style:italic;color:var(--ink);line-height:1.45}
+.end .btn{margin-top:44px}
 
 /* 足もと */
-.ft{background:var(--blue);color:#fff;padding:72px 0 40px}
-.ft-in{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.ft-logo{width:260px;filter:brightness(0) invert(1)}
-.ft small{display:block;margin-top:14px;font-size:13px;opacity:.9}
+.ft{background:var(--blue);color:#fff;padding:110px 0 40px;clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%)}
+.ft-in{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.ft-logo{width:300px;filter:brightness(0) invert(1)}
+.ft small{display:block;margin-top:14px;font-size:13px;font-weight:700}
 .ft ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.ft ul a{font-weight:700;text-decoration:none}
-@media (hover:hover) and (pointer:fine){ .ft ul a:hover{text-decoration:underline} }
-.ft .cr{text-align:center;font-size:12px;margin-top:48px;opacity:.85}
+.ft ul a{font-weight:900;font-style:italic;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){ .ft ul a:hover{color:#ffd2c2} }
+.ft .cr{text-align:center;font-size:12px;margin-top:56px;font-weight:700}
 
 @media (max-width:960px){
   .about,.place,.msg{grid-template-columns:1fr}
   .pj{grid-template-columns:1fr 1fr}
   .ways{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:28px}
-  .step{padding:0}
-  .step+.step::before{left:50%;top:-24px;transform:translateX(-50%);border:9px solid transparent;border-top:12px solid var(--blue)}
-  .step img,.step .ph{aspect-ratio:16/9}
-  .msg-ph{height:340px}
+  .steps{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .step+.step::before{display:none}
+  .nums{grid-template-columns:1fr 1fr}
+  .msg-ph{height:360px;max-width:320px}
 }
 @media (max-width:640px){
-  .sec{padding-top:88px}
+  .sec{padding-top:84px}
   .top{padding:10px 12px}
-  .top-logo img{height:32px}
-  .join{padding:10px 20px}
-  .join.big{font-size:17px;padding:16px 36px}
-  .nums{grid-template-columns:1fr 1fr;gap:36px 12px}
-  .pj{grid-template-columns:1fr}
+  .tag{padding:7px 12px}.tag img{height:28px}
+  .btn{padding:11px 22px}
+  .btn.big{font-size:18px;padding:16px 36px}
+  .mosaic{grid-template-rows:repeat(3,84px)}
+  .nums{grid-template-columns:1fr;gap:26px}
+  .num{grid-template-columns:56px 1fr}.num svg{width:56px;height:56px}
+  .pj{grid-template-columns:1fr;gap:40px}
+  .steps{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
-  .plan{padding:28px 20px}
   .flow{grid-template-columns:1fr 1fr}
   .spots{grid-template-columns:1fr}
   .ft-in{grid-template-columns:1fr}
+  .ft-logo{width:240px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="top-logo" href="./" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
-  <a class="join" data-track="kibo_join_fixed" href="companies/?kind=join#contact">参加する</a>
+  <a class="tag" href="./" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
+  <a class="btn o" data-track="kibo_join_fixed" href="companies/?kind=join#contact"><span>参加する</span></a>
 </header>
 
 <main>
 <section class="fv">
   <div>
     <p class="fv-k">大阪府摂津市の、<wbr>企業・学生・大学・地域の人の<wbr>連合体</p>
-    <img class="fv-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="560" height="218">
+    <img class="fv-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="600" height="234">
     <h1 class="fv-c">摂津に、<wbr>まだない<wbr>景色を。</h1>
-    <p class="fv-s">サウナのある居場所「避ス地」をつくり、お祭りを開き、地域でもしもに備える。</p>
+    <p class="fv-s">サウナのある居場所「避ス地」をつくり、<wbr>お祭りを開き、<wbr>地域でもしもに備える。</p>
     <div class="fv-act">
-      <a class="join w big" data-track="kibo_join_hero" href="companies/?kind=join#contact">参加する</a>
+      <a class="btn w big" data-track="kibo_join_hero" href="companies/?kind=join#contact"><span>参加する</span></a>
       <small>企業・団体の参加を受け付けています</small>
     </div>
   </div>
@@ -326,42 +352,42 @@ a{color:inherit}
 
 <section class="sec" id="nsa">
   <div class="wrap">
-    <h2 class="h">NSAとは</h2>
-    <p class="band">企業・学生・大学・地域の人が手を組んだ、大阪府摂津市の連合体です。2026年7月に始動しました。</p>
+    <h2 class="h">NSAとは？</h2>
+    <p class="band"><span>企業・学生・大学・地域の人が手を組んだ、<wbr>大阪府摂津市の連合体。<wbr>2026年7月に始動しました。</span></p>
     <div class="about">
       <div class="mosaic">
         <img src="assets/ir/y-enkai-crowd.webp" alt="縁会の会場のにぎわい" loading="lazy">
+        <img src="assets/ir/y-stage2.webp" alt="縁会のステージ" loading="lazy">
         <img src="assets/ir/y-curry.webp" alt="縁会のカレーの出店" loading="lazy">
-        <img src="assets/ir/g01.webp" alt="縁会のステージ" loading="lazy">
+        <img src="assets/ir/y-site-jul.webp" alt="重機で整地中の建設予定地" loading="lazy">
         <img src="assets/ir/y-toy2.webp" alt="木のおもちゃ" loading="lazy">
-        <img src="assets/ir/y-stall.webp" alt="縁会の出店" loading="lazy">
-        <img src="assets/ir/y-site-jul.webp" alt="整地中の建設予定地" loading="lazy">
+        <img src="assets/ir/biz-kc.webp" alt="縁会のキッチンカー" loading="lazy">
       </div>
       <div>
-        <p>摂津は、通り過ぎるだけの街と言われてきました。始まりは、地元の工務店の社長の一言です。</p>
+        <p>摂津は、通り過ぎるだけの街と言われてきました。</p>
+        <dl>
+          <dt>つくる</dt><dd>サウナのある居場所「避ス地」を、2027年7月の完成に向けてつくっています。</dd>
+          <dt>集まる</dt><dd>建設予定地でお祭り「縁会」を開き、会社・お店・学生・地域の人が集まりました。</dd>
+          <dt>備える</dt><dd>地域でもしもに備える、防災の催しを準備しています。</dd>
+        </dl>
         <q>何もないなら創ればいい</q>
-        <p>その言葉に、学生が、企業が、地域の人が集まってきて、一人の挑戦が、みんなの挑戦になりました。</p>
-        <p>いまは、サウナのある居場所「避ス地」をつくりながら、お祭り「縁会」を開き、地域の防災やサウナの発信にも取り組んでいます。</p>
+        <small>発起人である地元の工務店の社長の言葉から、NSAは始まりました。</small>
       </div>
     </div>
-    <figure class="fig">
-      <img src="assets/hero/fv-hisuchi-l.webp" alt="避ス地の完成イメージ" loading="lazy">
-      <figcaption>避ス地の完成イメージ（2027年7月 完成予定）。絵はイメージです。</figcaption>
-    </figure>
   </div>
 </section>
 
 <section class="sec" id="kazu">
   <div class="wrap">
     <h2 class="h">数字で見る、<wbr>いまのNSA</h2>
-    <p class="band">クラウドファンディングと縁会を経て、避ス地は2026年12月に着工します。</p>
+    <p class="band"><span>クラウドファンディングと縁会を経て、<wbr>避ス地は2026年12月に着工します。</span></p>
     <div class="nums">
-      <div class="num"><b>235<span>人</span></b><p>支援者</p><small>クラウドファンディング</small></div>
-      <div class="num"><b>1,074<span>万円</span></b><p>支援総額</p><small>目標1,000万円</small></div>
-      <div class="num"><b>107<span>%</span></b><p>目標の達成率</p><small>2026年10月15日 終了</small></div>
-      <div class="num"><b>38<span>日</span></b><p>縁会の準備期間</p><small>2026年10月12日 開催</small></div>
-      <div class="num"><b>24<span>区画</span></b><p>貸し店舗・事務所</p><small>避ス地</small></div>
-      <div class="num"><b>2027.07</b><p>避ス地の<wbr>完成予定</p></div>
+      <div class="num"><svg viewBox="0 0 64 64"><g fill="#0756A6"><circle cx="20" cy="18" r="7"/><circle cx="44" cy="18" r="7"/><path d="M8 50c0-9 5-16 12-16s12 7 12 16z"/><path d="M32 50c0-9 5-16 12-16s12 7 12 16z"/></g><circle cx="32" cy="24" r="8" fill="#F05A24"/><path d="M19 58c0-10 6-18 13-18s13 8 13 18z" fill="#F05A24"/></svg><div><b>235<span>人</span></b><p>クラウドファンディングの支援者</p></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0756A6" stroke-width="6"/><path d="M22 18l10 14 10-14M32 32v16M23 34h18M23 41h18" fill="none" stroke="#F05A24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1,074<span>万円</span></b><p>支援総額</p><small>目標1,000万円</small></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><g fill="#0756A6"><rect x="8" y="38" width="10" height="18"/><rect x="24" y="28" width="10" height="28"/><rect x="40" y="16" width="10" height="40"/></g><path d="M8 26L30 10l8 8 18-12" fill="none" stroke="#F05A24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>107<span>%</span></b><p>目標の達成率</p><small>2026年10月15日 終了</small></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4" fill="none" stroke="#0756A6" stroke-width="6"/><path d="M8 24h48" stroke="#0756A6" stroke-width="6"/><path d="M20 6v12M44 6v12" stroke="#0756A6" stroke-width="6" stroke-linecap="round"/><rect x="18" y="32" width="10" height="9" fill="#F05A24"/><rect x="36" y="32" width="10" height="9" fill="#0756A6"/><rect x="18" y="45" width="10" height="7" fill="#0756A6"/></svg><div><b>38<span>日</span></b><p>縁会の準備期間</p><small>2026年10月12日 開催</small></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><g fill="#0756A6"><rect x="6" y="10" width="7" height="7"/><rect x="15" y="10" width="7" height="7"/><rect x="24" y="10" width="7" height="7"/><rect x="33" y="10" width="7" height="7"/><rect x="42" y="10" width="7" height="7"/><rect x="51" y="10" width="7" height="7"/><rect x="6" y="19" width="7" height="7"/><rect x="15" y="19" width="7" height="7"/><rect x="24" y="19" width="7" height="7"/><rect x="33" y="19" width="7" height="7"/><rect x="42" y="19" width="7" height="7"/><rect x="51" y="19" width="7" height="7"/><rect x="6" y="28" width="7" height="7"/><rect x="15" y="28" width="7" height="7"/><rect x="24" y="28" width="7" height="7"/><rect x="33" y="28" width="7" height="7"/><rect x="42" y="28" width="7" height="7"/><rect x="51" y="28" width="7" height="7"/><rect x="6" y="37" width="7" height="7"/><rect x="15" y="37" width="7" height="7"/><rect x="24" y="37" width="7" height="7"/><rect x="33" y="37" width="7" height="7"/><rect x="42" y="37" width="7" height="7"/><rect x="51" y="37" width="7" height="7"/></g><rect x="51" y="37" width="7" height="7" fill="#F05A24"/></svg><div><b>24<span>区画</span></b><p>避ス地の貸し店舗・事務所</p></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><path d="M16 58V8M16 10h40M16 10l12 10M48 10v14" fill="none" stroke="#0756A6" stroke-width="5" stroke-linecap="round"/><rect x="40" y="26" width="16" height="12" fill="#F05A24"/><path d="M6 58h52" stroke="#0756A6" stroke-width="5" stroke-linecap="round"/><rect x="26" y="42" width="24" height="16" fill="#0756A6"/></svg><div><b>2027.07</b><p>避ス地の完成予定</p><small>2026年12月 着工予定</small></div></div>
     </div>
   </div>
 </section>
@@ -369,29 +395,29 @@ a{color:inherit}
 <section class="sec" id="pj">
   <div class="wrap">
     <h2 class="h">摂津で<wbr>動いている、<wbr>4つの<wbr>プロジェクト</h2>
-    <p class="band">居場所、お祭り、防災、サウナ。それぞれ詳しいページがあります。</p>
+    <p class="band"><span>居場所、お祭り、防災、サウナ。<wbr>それぞれ詳しいページがあります。</span></p>
     <div class="pj">
       <a data-track="kibo_pj_place" href="story/#place">
-        <div class="pj-img"><img src="assets/hero/fv-hisuchi.webp" alt="避ス地の完成イメージ" loading="lazy"></div>
-        <h3><small>人が集まり、つながる場所</small>避ス地</h3>
+        <div class="pj-t"><i>場</i><h3><small>人が集まり、つながる</small>避ス地</h3></div>
+        <div class="pj-img"><img src="assets/ir/y-site-may.webp" alt="避ス地の建設予定地" loading="lazy"></div>
         <p>屋外サウナ、カレー＆カフェ、イベント広場、コワーキング、貸し店舗24区画。2027年7月に完成予定です。</p>
         <span class="go">避ス地について →</span>
       </a>
       <a data-track="kibo_pj_enkai" href="story/#enkai">
+        <div class="pj-t"><i>縁</i><h3><small>人が仲を深める</small>縁会</h3></div>
         <div class="pj-img"><img src="assets/ir/enkai-crowd.webp" alt="縁会の会場" loading="lazy"></div>
-        <h3><small>人が仲を深める催し</small>縁会</h3>
         <p>2026年10月12日に建設予定地で開いたお祭り。38日の呼びかけで、農家さんや飲食店、キッチンカーが集まりました。</p>
         <span class="go">縁会について →</span>
       </a>
       <a data-track="kibo_pj_bousai" href="https://www.instagram.com/nsa_from_settsu/">
+        <div class="pj-t"><i>備</i><h3><small>地域で、もしもに備える</small>防災</h3></div>
         <div class="pj-img"><div class="pj-soon">2027年1月 予定<strong>準備中</strong></div></div>
-        <h3><small>地域で、もしもに備える</small>防災</h3>
         <p>防災BBQを準備しています。日時と申し込みは、決まりしだいこのページとInstagramでお知らせします。</p>
         <span class="go">Instagramを見る →</span>
       </a>
       <a data-track="kibo_pj_sauna" href="sauna/">
-        <div class="pj-img"><img src="assets/rental-sauna.webp" alt="軽トラに積んだ摂津サウナ" loading="lazy"></div>
-        <h3><small>摂津をサウナの街に</small>サウナブランディング</h3>
+        <div class="pj-t"><i>熱</i><h3><small>摂津をサウナの街に</small>サウナ</h3></div>
+        <div class="pj-img"><img class="fit" src="assets/hakocetera-unit.webp" alt="軽トラに積んだ摂津サウナ" loading="lazy"></div>
         <p>国産杉でつくった0.75坪のサウナ。軽トラに積んで運べます。販売と、お試しのレンタルをしています。</p>
         <span class="go">摂津サウナのページ →</span>
       </a>
@@ -402,19 +428,12 @@ a{color:inherit}
 <section class="sec" id="basho">
   <div class="wrap">
     <h2 class="h">避ス地をつくる場所</h2>
-    <p class="band">大阪府摂津市新在家2-1-19、花岡工務店の隣です。</p>
+    <p class="band"><span>大阪府摂津市新在家2-1-19、<wbr>花岡工務店の隣です。</span></p>
     <div class="place">
       <iframe title="避ス地の建設予定地の地図" src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%91%82%E6%B4%A5%E5%B8%82%E6%96%B0%E5%9C%A8%E5%AE%B62-1-19&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div>
         <dl><dt>住所</dt><dd>大阪府摂津市新在家2-1-19</dd><dt>着工</dt><dd>2026年12月の予定</dd><dt>完成</dt><dd>2027年7月の予定</dd></dl>
-        <ul class="spots">
-          <li><b>本格サウナ</b><span>屋外サウナ</span></li>
-          <li><b>カレー＆カフェ</b><span>花岡が29年通ったカレー</span></li>
-          <li><b>イベントスペース</b><span>中庭に電車車両、月1〜2回の企画</span></li>
-          <li><b>コワーキング</b><span>木の温もりで働く・学ぶ</span></li>
-          <li><b>木のおもちゃ広場</b><span>木育、家族の居場所</span></li>
-          <li><b>レンタルスペース</b><span>貸し店舗・事務所 全24区画</span></li>
-        </ul>
+        <ul class="spots"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>本格サウナ</b><span>屋外サウナ</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>カレー＆カフェ</b><span>花岡が29年通ったカレー</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>イベントスペース</b><span>中庭に電車車両、月1〜2回の企画</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>コワーキング</b><span>木の温もりで働く・学ぶ</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>木のおもちゃ広場</b><span>木育、家族の居場所</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="#F05A24"/></svg><div><b>レンタルスペース</b><span>貸し店舗・事務所 全24区画</span></div></li></ul>
       </div>
     </div>
   </div>
@@ -423,13 +442,13 @@ a{color:inherit}
 <section class="sec" id="dekiru">
   <div class="wrap">
     <h2 class="h">避ス地ができるまで</h2>
-    <p class="band">草の生えた空き地から、2027年7月の完成まで。</p>
+    <p class="band"><span>草の生えた空き地から、<wbr>2027年7月の完成まで。</span></p>
     <ol class="steps">
       <li class="step"><img src="assets/ir/y-site-may.webp" alt="草の生えた空き地" loading="lazy"><em>2026.05</em><b>草の生えた空き地</b></li>
       <li class="step"><img src="assets/ir/y-site-jul.webp" alt="重機で整地" loading="lazy"><em>2026.07</em><b>重機で整地</b></li>
       <li class="step"><img src="assets/ir/enkai-crowd2.webp" alt="縁会の会場" loading="lazy"><em>2026.10</em><b>お祭り「縁会」を開催</b></li>
-      <li class="step now"><div class="ph">着工</div><em>2026.12</em><b>避ス地 着工予定</b></li>
-      <li class="step"><img src="assets/hero/fv-hisuchi.webp" alt="避ス地の完成イメージ" loading="lazy"><em>2027.07</em><b>避ス地 完成予定</b></li>
+      <li class="step now"><img class="fit" src="assets/plan-site-850.webp" alt="避ス地の配置図" loading="lazy"><em>2026.12</em><b>着工予定</b><small>配置図</small></li>
+      <li class="step"><img class="fit" src="assets/plan-elev-850.webp" alt="避ス地の立面図" loading="lazy"><em>2027.07</em><b>完成予定</b><small>立面図</small></li>
     </ol>
   </div>
 </section>
@@ -437,57 +456,63 @@ a{color:inherit}
 <section class="sec" id="kigyo">
   <div class="wrap">
     <h2 class="h">企業・団体の<wbr>みなさまへ</h2>
-    <p class="band">NSAに参加すると、できること。どれか1つからでも、組み合わせても大丈夫です。</p>
+    <p class="band"><span>NSAに参加すると、できること。<wbr>どれか1つからでも、組み合わせても大丈夫です。</span></p>
     <div class="ways">
       <article class="way">
-        <div class="way-h"><b>地域・交流</b><span>地域との接点が生まれる</span></div>
+        <div class="way-h"><div><b>地域・交流</b><span>地域との接点が生まれる</span></div></div>
+        <h3>縁会などへの出店・協賛</h3>
         <img src="assets/ir/enkai-stall.webp" alt="縁会の出店" loading="lazy">
-        <div class="way-b"><h3>縁会などへの出店・協賛</h3><p>摂津の会社・お店・学生とつながり、企業同士の関係を育てます。縁会には農家さん、飲食店、キッチンカー、印刷屋さんが出店しました。</p></div>
+        <p>摂津の会社・お店・学生とつながり、企業同士の関係を育てます。縁会には農家さん、飲食店、キッチンカー、印刷屋さんが出店しました。</p>
       </article>
-      <article class="way">
-        <div class="way-h"><b>採用・学生接点</b><span>学生の本当の姿に出会える</span></div>
+      <article class="way o">
+        <div class="way-h"><div><b>採用・学生接点</b><span>学生の本当の姿に出会える</span></div></div>
+        <h3>職場体験・インターン</h3>
         <img class="fit" src="assets/students.webp" alt="学生メンバー募集のチラシ" loading="lazy">
-        <div class="way-b"><h3>職場体験・インターン</h3><p>説明会では見えない、動いているときの学生の姿に出会えます。職場体験やインターンにもつなげられます。</p></div>
+        <p>説明会では見えない、動いているときの学生の姿に出会えます。職場体験やインターンにもつなげられます。</p>
       </article>
-      <article class="way">
-        <div class="way-h"><b>共創・事業</b><span>学生と一緒に、小さく試せる</span></div>
+      <article class="way n">
+        <div class="way-h"><div><b>共創・事業</b><span>学生と一緒に、小さく試せる</span></div></div>
+        <h3>商品・イベント・発信</h3>
         <img class="fit" src="assets/kyou-sauna-iko.webp" alt="学生がつくる動画「今日サウナ行こ」" loading="lazy">
-        <div class="way-b"><h3>商品・イベント・発信</h3><p>商品の企画、イベント、取材と発信を、学生と一緒に小さく試します。</p></div>
+        <p>商品の企画、イベント、取材と発信を、学生と一緒に小さく試します。</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec" id="sanka">
+<section class="blue" id="sanka">
   <div class="wrap">
-    <h2 class="h">NSAへの参加のしかた</h2>
-    <p class="band">費用や条件は、取り組む内容に合わせてご相談します。</p>
+    <h2 class="h">NSAへの<wbr>参加のしかた</h2>
+    <p class="band"><span>費用や条件は、<wbr>取り組む内容に合わせてご相談します。</span></p>
     <div class="plans">
       <div class="plan">
-        <h3>企業・団体として参加</h3>
+        <div class="plan-h">企業・団体として参加</div>
+        <svg viewBox="0 0 64 64"><path d="M10 58V18l22-10 22 10v40z" fill="#0756A6"/><g fill="#fff"><rect x="18" y="24" width="8" height="8"/><rect x="38" y="24" width="8" height="8"/><rect x="18" y="38" width="8" height="8"/><rect x="38" y="38" width="8" height="8"/></g><rect x="28" y="46" width="8" height="12" fill="#F05A24"/></svg>
         <p>摂津の会社・お店から、全国の企業まで</p>
         <ul><li>縁会などの催しへの出店・協賛</li><li>学生との職場体験・インターン</li><li>商品・イベント・発信を学生と試す</li></ul>
-        <div class="acts"><a class="join" data-track="kibo_join_plan" href="companies/?kind=join#contact">参加を申し込む</a><a class="sub" data-track="kibo_talk_plan" href="companies/?kind=talk#contact">まずは話を聞く →</a></div>
+        <div class="acts"><a class="btn o" data-track="kibo_join_plan" href="companies/?kind=join#contact"><span>参加を申し込む</span></a><a class="sub" data-track="kibo_talk_plan" href="companies/?kind=talk#contact">まずは話を聞く →</a></div>
       </div>
       <div class="plan">
-        <h3>学生・若者として参加</h3>
+        <div class="plan-h">学生・若者として参加</div>
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="10" fill="#F05A24"/><path d="M14 58c0-14 8-26 18-26s18 12 18 26z" fill="#0756A6"/></svg>
         <p>NSAの学生・若者チーム NEXT SETTSU YOUTH</p>
         <ul><li>自分の企画を摂津で試す</li><li>職人さんや会社の社長と同じチームで動く</li><li>関西の外からでも、発信やWebの仕事で関われる</li></ul>
-        <div class="acts"><a class="join" data-track="kibo_youth_plan" href="students/">YOUTHのページへ</a></div>
+        <div class="acts"><a class="btn " data-track="kibo_youth_plan" href="students/"><span>YOUTHのページへ</span></a></div>
       </div>
     </div>
-    <ol class="flow"><li>フォームで申し込み・相談</li><li>NSAからメールでご連絡</li><li>オンラインか対面でお話し</li><li>一緒に小さく始める</li></ol>
+    <ol class="flow"><li><span>フォームで申し込み・相談</span></li><li><span>NSAからメールでご連絡</span></li><li><span>オンラインか対面でお話し</span></li><li><span>一緒に小さく始める</span></li></ol>
   </div>
 </section>
 
 <section class="sec" id="hajimari">
   <div class="wrap">
     <h2 class="h">始まりは、<wbr>ひとりの<wbr>社長の<wbr>一言でした</h2>
-    <p class="band">発起人　株式会社花岡工務店 代表</p>
+    <p class="band"><span>発起人　株式会社花岡工務店 代表</span></p>
     <div class="msg">
       <div class="msg-ph"><img src="assets/hanaoka.webp" alt="発起人の花岡工務店代表" loading="lazy"></div>
       <div>
-        <p>「何もないなら創ればいい」。その言葉に、学生が、企業が、地域の人が集まってきて、一人の挑戦が、みんなの挑戦になりました。</p>
+        <q>何もないなら創ればいい</q>
+        <p>その言葉に、学生が、企業が、地域の人が集まってきて、一人の挑戦が、みんなの挑戦になりました。</p>
         <p>人が集まるきっかけとして選んだのが、サウナです。汗を流して、息を整えて、知らない人とも自然と言葉を交わせる。そんな場所を、摂津につくります。</p>
       </div>
     </div>
@@ -510,7 +535,7 @@ a{color:inherit}
 <section class="end">
   <div class="wrap">
     <p>摂津に、<wbr>まだない<wbr>景色を。<br>一緒につくりませんか。</p>
-    <a class="join big" data-track="kibo_join_end" href="companies/?kind=join#contact">NSAに参加する</a>
+    <a class="btn o big" data-track="kibo_join_end" href="companies/?kind=join#contact"><span>NSAに参加する</span></a>
   </div>
 </section>
 </main>
@@ -519,17 +544,17 @@ a{color:inherit}
   <div class="wrap">
     <div class="ft-in">
       <div>
-        <img class="ft-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="260" height="101">
+        <img class="ft-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="300" height="117">
         <small>運営　株式会社花岡工務店<br>大阪府摂津市新在家2-1-19<br>nsa.settsu@gmail.com</small>
       </div>
       <ul>
-        <li><a href="#nsa">NSAとは</a></li><li><a href="about/">組織概要</a></li>
-        <li><a href="#kazu">数字で見る、いまのNSA</a></li><li><a href="story/">NSAのストーリー</a></li>
-        <li><a href="#pj">4つのプロジェクト</a></li><li><a href="companies/">企業の方へ</a></li>
-        <li><a href="#basho">避ス地をつくる場所</a></li><li><a href="students/">NEXT SETTSU YOUTH</a></li>
-        <li><a href="#dekiru">避ス地ができるまで</a></li><li><a href="activity/">活動報告</a></li>
-        <li><a href="#sanka">参加のしかた</a></li><li><a href="shop/">オンラインストア</a></li>
-        <li><a href="#qa">よくあるご質問</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">Instagram</a></li>
+        <li><a href="#nsa">#NSAとは？</a></li><li><a href="about/">#組織概要</a></li>
+        <li><a href="#kazu">#数字で見る、いまのNSA</a></li><li><a href="story/">#NSAのストーリー</a></li>
+        <li><a href="#pj">#4つのプロジェクト</a></li><li><a href="companies/">#企業の方へ</a></li>
+        <li><a href="#basho">#避ス地をつくる場所</a></li><li><a href="students/">#NEXT SETTSU YOUTH</a></li>
+        <li><a href="#dekiru">#避ス地ができるまで</a></li><li><a href="activity/">#活動報告</a></li>
+        <li><a href="#sanka">#参加のしかた</a></li><li><a href="shop/">#オンラインストア</a></li>
+        <li><a href="#qa">#よくあるご質問</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">#Instagram</a></li>
       </ul>
     </div>
     <p class="cr">© 2026 NEXT SETTSU ALLIANCE</p>
