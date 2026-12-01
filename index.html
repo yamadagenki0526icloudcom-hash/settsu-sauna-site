@@ -109,7 +109,7 @@
       "name": "企業はどう関われますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "縁会などの催しへの出店や協賛、学生との職場体験やインターン、商品やイベントを学生と一緒に試す共創などがあります。どれか1つからでも、組み合わせても大丈夫です。"
+        "text": "自社の技術・製品・空間を使って、学生と実証実験や事業づくりに取り組む「共創パートナー」としての参加を想定しています。まずはお問い合わせからご相談ください。"
       }
     },
     {
@@ -237,15 +237,18 @@ a{color:inherit}
 .step.now em::after{content:" いまここ";font-size:12px}
 
 /* 企業ができること */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
-.way-h{color:#fff;text-align:center;padding:14px 10px;transform:skewX(var(--sk));background:var(--blue)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:16px}
+.way-h{color:#fff;text-align:left;padding:22px 24px;min-height:140px;display:flex;align-items:center;transform:skewX(var(--sk));background:var(--blue)}
 .way-h>div{transform:skewX(calc(var(--sk) * -1))}
-.way-h b{display:block;font-size:24px;font-weight:900;}
+.way-h b{display:block;font-size:22px;font-weight:900;line-height:1.45;margin-top:4px}
 .way-h span{font-size:13px;font-weight:700}
 .way h3{font-size:17px;font-weight:900;color:var(--blue);text-align:center;margin-top:18px}
 .way img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:10px}
 .way img.fit{object-fit:contain;background:var(--paper);padding:8px}
-.way p{font-size:14.5px;margin-top:10px}
+.way p{font-size:15px;padding:16px 4px 0}
+.ways{grid-template-rows:auto auto}.way{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}
+.ways-k{font-weight:900;color:var(--ink);margin-top:40px}
+.lead{margin-top:24px;max-width:46em}
 
 /* 参加のしかた（青の面） */
 .blue{background:var(--blue);color:#fff;margin-top:120px;padding:96px 0 90px}
@@ -259,7 +262,7 @@ a{color:inherit}
 .plan ul{text-align:left;margin:16px auto 0;padding:0 28px 0 2.6em;font-size:14.5px}
 .plan .acts{margin-top:auto;padding:28px 16px 32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 22px}
 .plan .sub{font-weight:900;color:var(--blue)}
-.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;counter-reset:f}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px;counter-reset:f}
 .flow li{border:2px solid #fff;padding:12px 16px;font-weight:900;font-size:14.5px;counter-increment:f;transform:skewX(var(--sk))}
 .flow li>span{display:block;transform:skewX(calc(var(--sk) * -1))}
 .flow li>span::before{content:"STEP " counter(f);display:block;font-size:12px;color:#ffd2c2;}
@@ -461,26 +464,13 @@ a{color:inherit}
 <section class="sec" id="kigyo">
   <div class="wrap">
     <h2 class="h">企業・団体の<wbr>みなさまへ</h2>
-    <p class="band"><span>NSAに参加すると、できること。<wbr>どれか1つからでも、組み合わせても大丈夫です。</span></p>
+    <p class="band"><span>摂津にまだない景色を、<wbr>一緒につくる仲間を募集中</span></p>
+    <p class="lead">自社の技術や製品、場所を持ち寄って、学生と一緒に新しい商品やイベント、発信をつくる。NSAは、そんな「共創パートナー」として関わっていただける企業を探しています。</p>
+    <p class="ways-k">参加する企業にとって</p>
     <div class="ways">
-      <article class="way">
-        <div class="way-h"><div><b>地域・交流</b><span>地域との接点が生まれる</span></div></div>
-        <h3>縁会などへの出店・協賛</h3>
-        <img class="top-face" src="assets/ir/y-stall.webp" alt="縁会の出店で商品を説明する人" loading="lazy">
-        <p>摂津の会社・お店・学生とつながり、企業同士の関係を育てます。縁会には農家さん、飲食店、キッチンカー、印刷屋さんが出店しました。</p>
-      </article>
-      <article class="way">
-        <div class="way-h"><div><b>採用・学生接点</b><span>学生の本当の姿に出会える</span></div></div>
-        <h3>職場体験・インターン</h3>
-        <img class="fit" src="assets/students.webp" alt="学生メンバー募集のチラシ" loading="lazy">
-        <p>説明会では見えない、動いているときの学生の姿に出会えます。職場体験やインターンにもつなげられます。</p>
-      </article>
-      <article class="way">
-        <div class="way-h"><div><b>共創・事業</b><span>学生と一緒に、小さく試せる</span></div></div>
-        <h3>商品・イベント・発信</h3>
-        <img class="fit" src="assets/kyou-sauna-iko.webp" alt="学生がつくる動画「今日サウナ行こ」" loading="lazy">
-        <p>商品の企画、イベント、取材と発信を、学生と一緒に小さく試します。</p>
-      </article>
+      <article class="way"><div class="way-h"><div><span>存在価値</span><b>業界の垣根を越えて、<wbr>関係を育てる</b></div></div><p>摂津市の会社という小さな枠ではなく、業界の垣根を越えて、企業・学生・学校・地域の関係を育てます。</p></article>
+      <article class="way"><div class="way-h"><div><span>存在価値</span><b>地域活性化の<wbr>一員となる</b></div></div></article>
+      <article class="way"><div class="way-h"><div><span>共創</span><b>学生との共創</b></div></div><p>小さな試みではなく、学生との大きな可能性を広げます。</p></article>
     </div>
   </div>
 </section>
@@ -493,8 +483,8 @@ a{color:inherit}
       <div class="plan">
         <div class="plan-h">企業・団体として参加</div>
         <svg viewBox="0 0 64 64"><path d="M10 58V18l22-10 22 10v40z" fill="#0756A6"/><g fill="#fff"><rect x="18" y="24" width="8" height="8"/><rect x="38" y="24" width="8" height="8"/><rect x="18" y="38" width="8" height="8"/><rect x="38" y="38" width="8" height="8"/></g><rect x="28" y="46" width="8" height="12" fill="#8fb3df"/></svg>
-        <p>摂津の会社・お店から、全国の企業まで</p>
-        <ul><li>縁会などの催しへの出店・協賛</li><li>学生との職場体験・インターン</li><li>商品・イベント・発信を学生と試す</li></ul>
+        <p>「共創パートナー」として関わる企業・団体</p>
+        <ul><li>業界の垣根を越えて、関係を育てる</li><li>地域活性化の一員となる</li><li>学生との共創</li></ul>
         <div class="acts"><a class="btn o" data-track="kibo_join_plan" href="companies/?kind=join#contact"><span>参加を申し込む</span></a><a class="sub" data-track="kibo_talk_plan" href="companies/?kind=talk#contact">まずは話を聞く →</a></div>
       </div>
       <div class="plan">
@@ -505,7 +495,7 @@ a{color:inherit}
         <div class="acts"><a class="btn " data-track="kibo_youth_plan" href="students/"><span>YOUTHのページへ</span></a></div>
       </div>
     </div>
-    <ol class="flow"><li><span>フォームで申し込み・相談</span></li><li><span>NSAからメールでご連絡</span></li><li><span>オンラインか対面でお話し</span></li><li><span>一緒に小さく始める</span></li></ol>
+    <ol class="flow"><li><span>フォームかメールでご相談</span></li><li><span>オンラインか対面でお話し</span></li><li><span>一緒に始める</span></li></ol>
   </div>
 </section>
 
@@ -515,7 +505,7 @@ a{color:inherit}
     <div class="qa">
 <details><summary>NEXT SETTSU ALLIANCE とは何ですか？</summary><p>読みは「ネクストセッツアライアンス」、略してNSAです。企業・学生・大学・地域の人が手を組み、大阪府摂津市を盛り上げるために2026年7月に始動した連合体です。</p></details>
 <details><summary>避ス地はもう利用できますか？</summary><p>まだ開業していません。2026年12月に着工し、2027年7月に完成する予定です。</p></details>
-<details><summary>企業はどう関われますか？</summary><p>縁会などの催しへの出店や協賛、学生との職場体験やインターン、商品やイベントを学生と一緒に試す共創などがあります。どれか1つからでも、組み合わせても大丈夫です。</p></details>
+<details><summary>企業はどう関われますか？</summary><p>自社の技術・製品・空間を使って、学生と実証実験や事業づくりに取り組む「共創パートナー」としての参加を想定しています。まずはお問い合わせからご相談ください。</p></details>
 <details><summary>参加に費用はかかりますか？</summary><p>費用や条件は、取り組む内容に合わせてご相談します。まずはフォームからお問い合わせください。</p></details>
 <details><summary>学生や個人でも参加できますか？</summary><p>できます。学生・若者のチーム NEXT SETTSU YOUTH のページから登録できます。</p></details>
     </div>
