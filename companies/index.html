@@ -244,12 +244,14 @@
   body.menu-lock{overflow:hidden}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/nsa-kibo.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/nsa-kibo.css?v=2">
 </head>
 <body>
 
 <header class="k-top">
   <a class="k-tag" href="../" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="../assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
+  <nav class="k-nav" id="k-nav" aria-label="ページの一覧"><ul><li><a href="../about/">組織概要</a></li><li><a href="../story/">NSAのストーリー</a></li><li><a href="../companies/" aria-current="page">企業の方へ</a></li><li><a href="../students/">NEXT SETTSU YOUTH</a></li><li><a href="../sauna/">摂津サウナ</a></li><li><a href="../activity/">活動報告</a></li><li><a href="../shop/">ストア</a></li></ul></nav>
+  <button class="k-menu" type="button" aria-expanded="false" aria-controls="k-nav"><span class="k-menu-i" aria-hidden="true"></span><span class="k-menu-t">メニュー</span></button>
   <a class="k-join" data-track="k_join_fixed" href="../companies/?kind=join#contact">参加する</a>
 </header>
 
@@ -492,6 +494,6 @@
 })();
 </script>
 <script>(() => { const v = { join: "NSAへの参加の申し込み", talk: "まずは話を聞きたい（参加を考えている）" }[new URLSearchParams(location.search).get("kind")]; const s = document.querySelector('select[name="kind"]'); if (v && s) s.value = v; })();</script>
-<script src="../assets/nsa-kibo.js?v=1" defer></script>
+<script src="../assets/nsa-kibo.js?v=2" defer></script>
 </body>
 </html>
