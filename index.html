@@ -141,7 +141,7 @@ img{display:block;max-width:100%}
 img.top-face{object-position:center 18%}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 48px);margin:0 auto}
-.h,.fv-c,.fv-k,.num p,.end p,.band,.pj h3,.way-h b{word-break:keep-all;overflow-wrap:anywhere}
+.h,.fv-c,.fv-k,.num p,.end p,.band,.pj h3,.way b{word-break:keep-all;overflow-wrap:anywhere}
 
 /* 斜めのボタン */
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:900;text-decoration:none;letter-spacing:.06em;
@@ -237,16 +237,12 @@ a{color:inherit}
 .step.now em::after{content:" いまここ";font-size:12px}
 
 /* 企業ができること */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:16px}
-.way-h{color:#fff;text-align:left;padding:22px 24px;min-height:140px;display:flex;align-items:center;transform:skewX(var(--sk));background:var(--blue)}
-.way-h>div{transform:skewX(calc(var(--sk) * -1))}
-.way-h b{display:block;font-size:22px;font-weight:900;line-height:1.45;margin-top:4px}
-.way-h span{font-size:13px;font-weight:700}
-.way h3{font-size:17px;font-weight:900;color:var(--blue);text-align:center;margin-top:18px}
-.way img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:10px}
-.way img.fit{object-fit:contain;background:var(--paper);padding:8px}
-.way p{font-size:15px;padding:16px 4px 0}
-.ways{grid-template-rows:auto auto}.way{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blue);color:#fff;margin-top:16px}
+.way{padding:34px 32px 38px}
+.way+.way{border-left:1px solid rgba(255,255,255,.3)}
+.way span{display:block;font-size:13px;font-weight:700;color:#cfe0f3}
+.way b{display:block;font-size:22px;font-weight:900;line-height:1.45;margin-top:6px}
+.way p{font-size:14.5px;line-height:1.8;margin-top:14px;color:#e8f0f9}
 .ways-k{font-weight:900;color:var(--ink);margin-top:40px}
 .lead{margin-top:24px;max-width:46em}
 
@@ -295,7 +291,7 @@ a{color:inherit}
 /* カーソルの演出 */
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .btn.w::before{background:var(--orange)}
-.pj a,.way,.plan,.step img,.num svg,.spots svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,filter .35s}
+.pj a,.plan,.step img,.num svg,.spots svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,filter .35s}
 .mosaic img{transition:filter .35s,outline-color .35s;outline:3px solid transparent;outline-offset:-3px}
 .pj .go{transition:color .25s,letter-spacing .25s}
 .qa summary{transition:background-color .25s,color .25s}
@@ -314,7 +310,7 @@ a{color:inherit}
   .pj a:hover .go{color:var(--orange);letter-spacing:.06em}
   .spots li:hover svg{transform:translateY(-3px)}
   .step:hover img{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
-  .way:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(5,47,92,.16)}
+  .plan:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(5,47,92,.16)}
   .qa summary:hover{background:#e3ecf6;color:var(--blue)}
   .ft ul a:hover{background-size:100% 2px}
 }
@@ -323,6 +319,7 @@ a{color:inherit}
   .about,.place{grid-template-columns:1fr}
   .pj{grid-template-columns:1fr 1fr}
   .ways{grid-template-columns:1fr}
+  .way+.way{border-left:0;border-top:1px solid rgba(255,255,255,.3)}
   .steps{grid-template-columns:1fr 1fr;gap:36px 20px}
   .step+.step::before{display:none}
   .nums{grid-template-columns:1fr 1fr}
@@ -468,9 +465,9 @@ a{color:inherit}
     <p class="lead">自社の技術や製品、場所を持ち寄って、学生と一緒に新しい商品やイベント、発信をつくる。NSAは、そんな「共創パートナー」として関わっていただける企業を探しています。</p>
     <p class="ways-k">参加する企業にとって</p>
     <div class="ways">
-      <article class="way"><div class="way-h"><div><span>存在価値</span><b>業界の垣根を越えて、<wbr>関係を育てる</b></div></div><p>摂津市の会社という小さな枠ではなく、業界の垣根を越えて、企業・学生・学校・地域の関係を育てます。</p></article>
-      <article class="way"><div class="way-h"><div><span>存在価値</span><b>地域活性化の<wbr>一員となる</b></div></div></article>
-      <article class="way"><div class="way-h"><div><span>共創</span><b>学生との共創</b></div></div><p>小さな試みではなく、学生との大きな可能性を広げます。</p></article>
+      <article class="way"><span>存在価値</span><b>業界の垣根を越えて、<wbr>関係を育てる</b><p>摂津市の会社という小さな枠ではなく、業界の垣根を越えて、企業・学生・学校・地域の関係を育てます。</p></article>
+      <article class="way"><span>存在価値</span><b>地域活性化の<wbr>一員となる</b></article>
+      <article class="way"><span>共創</span><b>学生との共創</b><p>小さな試みではなく、学生との大きな可能性を広げます。</p></article>
     </div>
   </div>
 </section>
