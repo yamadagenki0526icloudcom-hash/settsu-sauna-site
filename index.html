@@ -367,11 +367,12 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="assets/nsa-kibo.css?v=1">
 </head>
 <body>
-<header class="top">
-  <a class="tag" href="./" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
-  <a class="btn o" data-track="kibo_join_fixed" href="companies/?kind=join#contact"><span>参加する</span></a>
+<header class="k-top">
+  <a class="k-tag" href="./" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
+  <a class="k-join" data-track="k_join_fixed" href="companies/?kind=join#contact">参加する</a>
 </header>
 
 <main>
@@ -562,24 +563,16 @@ a{color:inherit}
 </section>
 </main>
 
-<footer class="ft">
-  <div class="wrap">
-    <div class="ft-in">
+<footer class="k-ft">
+  <div class="k-wrap">
+    <div class="k-ft-in">
       <div>
-        <img class="ft-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="300" height="117">
+        <img class="k-ft-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="300" height="117">
         <small>運営　株式会社花岡工務店<br>大阪府摂津市新在家2-1-19<br>nsa.settsu@gmail.com</small>
       </div>
-      <ul>
-        <li><a href="#mezasu">NSAが目指すこと</a></li><li><a href="#nsa">NSAとは</a></li><li><a href="about/">組織概要</a></li>
-        <li><a href="#kazu">数字で見る、いまのNSA</a></li><li><a href="story/">NSAのストーリー</a></li>
-        <li><a href="#pj">4つのプロジェクト</a></li><li><a href="companies/">企業の方へ</a></li>
-        <li><a href="#basho">避ス地をつくる場所</a></li><li><a href="students/">NEXT SETTSU YOUTH</a></li>
-        <li><a href="#dekiru">避ス地ができるまで</a></li><li><a href="#zenkoku">摂津から、全国へ</a></li><li><a href="activity/">活動報告</a></li>
-        <li><a href="#sanka">参加のしかた</a></li><li><a href="shop/">オンラインストア</a></li>
-        <li><a href="#qa">よくあるご質問</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">Instagram</a></li>
-      </ul>
+      <ul><li><a href="./#mezasu">NSAが目指すこと</a></li><li><a href="about/">組織概要</a></li><li><a href="./#nsa">NSAとは</a></li><li><a href="story/">NSAのストーリー</a></li><li><a href="./#pj">4つのプロジェクト</a></li><li><a href="companies/">企業の方へ</a></li><li><a href="./#zenkoku">摂津から、全国へ</a></li><li><a href="students/">NEXT SETTSU YOUTH</a></li><li><a href="./#sanka">参加のしかた</a></li><li><a href="sauna/">摂津サウナ</a></li><li><a href="./#qa">よくあるご質問</a></li><li><a href="activity/">活動報告</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">Instagram</a></li><li><a href="shop/">オンラインストア</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="shop/tokusho.html">特定商取引法に基づく表記</a></li></ul>
     </div>
-    <p class="cr">© 2026 NEXT SETTSU ALLIANCE</p>
+    <p class="k-cr">© 2026 NEXT SETTSU ALLIANCE</p>
   </div>
 </footer>
 <script>
@@ -606,5 +599,6 @@ a{color:inherit}
   if (moved.includes(id)) location.replace('story/' + location.hash);
 })();
 </script>
+<script src="assets/nsa-kibo.js?v=1" defer></script>
 </body>
 </html>

@@ -406,45 +406,13 @@
   body.menu-lock{overflow:hidden}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/nsa-kibo.css?v=1">
 </head>
 <body>
 
-<header class="hd">
-  <a class="hd-logo" href="../"><img src="../assets/nsa-mark.svg" alt="">NEXT SETTSU YOUTH</a>
-  <button class="hd-burger" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span><span></span></button>
-  <nav class="gnav" id="gnav" aria-label="メインメニュー" data-lenis-prevent>
-    <ul class="gnav-list">
-      <li class="gnav-item">
-        <button class="gnav-btn" type="button" aria-expanded="false" aria-controls="gm-about">NSAとは<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button>
-        <div class="gnav-panel" id="gm-about"><div class="gnav-in">
-          <a class="gnav-top" data-track="nav_about" href="../about/">組織概要<span aria-hidden="true">→</span></a>
-          <ul class="gnav-links"><li><a data-track="nav_vision" href="../#vision">目指すこと</a></li><li><a data-track="nav_story" href="../story/">NSAのストーリー</a></li><li><a data-track="nav_faq" href="../story/#faq">よくあるご質問</a></li><li><a data-track="nav_numbers" href="../story/#numbers">応援の数字</a></li></ul>
-        </div></div>
-      </li>
-      <li class="gnav-item">
-        <button class="gnav-btn" type="button" aria-expanded="false" aria-controls="gm-place">事業と活動<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button>
-        <div class="gnav-panel" id="gm-place"><div class="gnav-in">
-          <a class="gnav-top" data-track="nav_projects" href="../#business">プロジェクト<span aria-hidden="true">→</span></a>
-          <ul class="gnav-links"><li><a data-track="nav_place" href="../story/#place">避ス地</a></li><li><a data-track="nav_enkai" href="../story/#enkai">縁会</a></li><li><a data-track="nav_sauna_page" href="../sauna/">摂津サウナ</a></li><li><a data-track="nav_shop_page" href="../shop/">オンラインストア</a></li><li><a data-track="nav_timeline" href="../story/#timeline">空き地の変化</a></li><li><a data-track="nav_activity_page" href="../activity/">活動報告</a></li></ul>
-        </div></div>
-      </li>
-      <li class="gnav-item">
-        <button class="gnav-btn" type="button" aria-expanded="false" aria-controls="gm-youth">NSA YOUTH<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button>
-        <div class="gnav-panel" id="gm-youth"><div class="gnav-in">
-          <a class="gnav-top" data-track="nav_youth" href="../students/">NSA YOUTHのページ<span aria-hidden="true">→</span></a>
-          <ul class="gnav-links"><li><a data-track="nav_y_intro" href="../students/#intro">ユースとは</a></li><li><a data-track="nav_y_gain" href="../students/#gain">できること</a></li><li><a data-track="nav_y_acts" href="../students/#acts">いまの活動</a></li><li><a data-track="nav_y_join" href="../students/#join">登録の流れ</a></li></ul>
-        </div></div>
-      </li>
-      <li class="gnav-item">
-        <button class="gnav-btn" type="button" aria-expanded="false" aria-controls="gm-biz">企業の方へ<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button>
-        <div class="gnav-panel" id="gm-biz"><div class="gnav-in">
-          <a class="gnav-top" data-track="nav_biz" href="../companies/">企業の方へのページ<span aria-hidden="true">→</span></a>
-          <ul class="gnav-links"><li><a data-track="nav_b_ways" href="../companies/#ways">関わり方</a></li><li><a data-track="nav_b_do" href="../companies/#do">できること</a></li><li><a data-track="nav_b_record" href="../companies/#record">実績</a></li><li><a data-track="nav_b_flow" href="../companies/#flow">相談の流れ</a></li><li><a data-track="nav_b_form" href="../companies/#contact">お問い合わせフォーム</a></li></ul>
-        </div></div>
-      </li>
-    </ul>
-    <a data-track="register_nav" class="cta" href="https://forms.gle/23RZyWc6v3PkBSY89" target="_blank" rel="noopener">メンバーに登録</a>
-  </nav>
+<header class="k-top">
+  <a class="k-tag" href="../" aria-label="NEXT SETTSU ALLIANCE ホーム"><img src="../assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="180" height="70"></a>
+  <a class="k-join" data-track="k_join_fixed" href="../companies/?kind=join#contact">参加する</a>
 </header>
 
 <section class="yhero" aria-label="NEXT SETTSU YOUTH">
@@ -544,13 +512,18 @@
   </div>
 </section>
 
-<footer class="ft"><div class="wrap">
-  <div class="ft-grid">
-    <div class="ft-org"><img src="../assets/nsa-logo.svg" alt="NEXT SETTSU ALLIANCE"><br>運営　株式会社花岡工務店（大阪府摂津市新在家2-1-19）</div>
-    <div class="ft-sns"><a href="../">NSAのトップへ</a><a href="../companies/">企業の方へ</a></div>
+<footer class="k-ft">
+  <div class="k-wrap">
+    <div class="k-ft-in">
+      <div>
+        <img class="k-ft-logo" src="../assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="300" height="117">
+        <small>運営　株式会社花岡工務店<br>大阪府摂津市新在家2-1-19<br>nsa.settsu@gmail.com</small>
+      </div>
+      <ul><li><a href="../#mezasu">NSAが目指すこと</a></li><li><a href="../about/">組織概要</a></li><li><a href="../#nsa">NSAとは</a></li><li><a href="../story/">NSAのストーリー</a></li><li><a href="../#pj">4つのプロジェクト</a></li><li><a href="../companies/">企業の方へ</a></li><li><a href="../#zenkoku">摂津から、全国へ</a></li><li><a href="../students/">NEXT SETTSU YOUTH</a></li><li><a href="../#sanka">参加のしかた</a></li><li><a href="../sauna/">摂津サウナ</a></li><li><a href="../#qa">よくあるご質問</a></li><li><a href="../activity/">活動報告</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">Instagram</a></li><li><a href="../shop/">オンラインストア</a></li><li><a href="../privacy.html">プライバシーポリシー</a></li><li><a href="../shop/tokusho.html">特定商取引法に基づく表記</a></li></ul>
+    </div>
+    <p class="k-cr">© 2026 NEXT SETTSU ALLIANCE</p>
   </div>
-  <p class="ft-c">© 2026 NEXT SETTSU ALLIANCE</p>
-</div></footer>
+</footer>
 
 <script>
 (() => {
@@ -627,5 +600,6 @@
   addEventListener('resize', () => { if (!mobile() && hd.classList.contains('menu-open')) setMenu(false); });
 })();
 </script>
+<script src="../assets/nsa-kibo.js?v=1" defer></script>
 </body>
 </html>

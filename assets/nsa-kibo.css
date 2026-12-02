@@ -1,0 +1,52 @@
+/* 全ページ共通の見た目（トップの試し版に合わせる）。生成: ~/Documents/摂津サウナ/scripts/build_sitewide.py */
+:root{--k-blue:#0756A6;--k-deep:#06478a;--k-navy:#052f5c;--k-orange:#F05A24;--k-ink:#111}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif!important}
+html{overflow-x:clip}
+body.k-flow{padding-top:84px}
+
+/* 見出しは太く、まっすぐ */
+.sec-h,.block-title,.hero-name,.storehead-title,.tk-title,.section-heading h2,main h1,main h2{font-family:inherit!important;font-weight:900!important;font-style:normal!important;letter-spacing:.02em}
+
+/* 数字も太く（トップの数字に合わせる） */
+.num-v{font-weight:900!important}
+.num{min-width:0}
+
+/* ボタンは角ばった形に */
+main .btn,main .button{border-radius:0!important;font-weight:900}
+
+/* 上に固定: ロゴの札と「参加する」 */
+.k-top{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 24px;pointer-events:none}
+.k-top a{pointer-events:auto}
+.k-tag{display:block;background:var(--k-blue);padding:9px 18px;transition:background-color .25s}
+.k-tag img{display:block;height:38px;width:auto;filter:brightness(0) invert(1)}
+.k-join{display:inline-block;position:relative;overflow:hidden;isolation:isolate;background:var(--k-orange);color:#fff!important;font-weight:900;font-size:16px;line-height:1.4;
+  text-decoration:none!important;letter-spacing:.06em;padding:14px 36px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.k-join::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--k-navy);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+
+/* 足もと */
+.k-ft{background:var(--k-blue);color:#fff;padding:80px 0 40px;font-size:15px;line-height:1.85}
+.k-wrap{width:min(1120px,100% - 48px);margin:0 auto}
+.k-ft-in{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.k-ft-logo{display:block;width:300px;max-width:100%;height:auto;filter:brightness(0) invert(1)}
+.k-ft small{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#fff}
+.k-ft ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:0;padding:0}
+.k-ft ul a{color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s}
+.k-cr{text-align:center;font-size:12px;margin-top:56px;font-weight:700;color:#fff}
+
+@media (hover:hover) and (pointer:fine){
+  .k-tag:hover{background:var(--k-navy)}
+  .k-join.near{box-shadow:0 0 0 6px rgba(240,90,36,.22)}
+  .k-join:hover::before{transform:scaleX(1)}
+  .k-join:hover{box-shadow:0 14px 28px rgba(5,47,92,.3)}
+  .k-ft ul a:hover{background-size:100% 2px}
+}
+@media (max-width:640px){
+  body.k-flow{padding-top:68px}
+  .num-v{font-size:clamp(28px,8.6vw,44px)!important}
+  .k-top{padding:10px 12px}
+  .k-tag{padding:7px 12px}.k-tag img{height:28px}
+  .k-join{padding:11px 22px;font-size:15px}
+  .k-ft-in{grid-template-columns:1fr}
+  .k-ft-logo{width:240px}
+}
+@media (prefers-reduced-motion:reduce){.k-join,.k-join::before,.k-tag,.k-ft ul a{transition:none}}
