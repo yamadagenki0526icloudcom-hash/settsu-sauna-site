@@ -141,7 +141,7 @@ img{display:block;max-width:100%}
 img.top-face{object-position:center 18%}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 48px);margin:0 auto}
-.h,.fv-c,.fv-c2,.fv-k,.num p,.end p,.band,.pj h3,.way b{word-break:keep-all;overflow-wrap:anywhere}
+.h,.fv-c,.fv-c2,.fv-n,.fv-k,.acts7 dt,.plan-h,.num p,.end p,.band,.pj h3,.way b{word-break:keep-all;overflow-wrap:anywhere}
 
 /* 斜めのボタン */
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:900;text-decoration:none;letter-spacing:.06em;
@@ -166,6 +166,8 @@ a{color:inherit}
 .fv-logo{width:min(600px,84vw);margin:26px auto 0;filter:brightness(0) invert(1)}
 .fv-c{font-size:clamp(34px,6vw,76px);font-weight:900;letter-spacing:.04em;line-height:1.3;margin-top:30px;text-shadow:none}
 .fv-c2{font-size:clamp(20px,2.8vw,36px);font-weight:900;letter-spacing:.04em;line-height:1.4;margin-top:14px}
+.fv-n{font-size:clamp(20px,2.6vw,32px);font-weight:900;letter-spacing:.06em;margin-top:18px}
+.fv-n small{display:block;font-size:.48em;letter-spacing:.12em;margin-bottom:2px}
 .fv-s{font-size:clamp(14px,1.5vw,17px);font-weight:700;margin-top:18px}
 .fv-act{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .fv-act small{font-size:13px;font-weight:700;}
@@ -184,13 +186,17 @@ a{color:inherit}
 .mosaic img:nth-child(1){grid-area:a}
 .about p+p{margin-top:14px}
 .about dl{margin-top:18px}
+.acts-k{font-weight:900;color:var(--ink);font-size:17px}
+.acts7{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:12px!important}
+.acts7 dd{margin:0!important}
+.acts-n{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
 .about dt{font-weight:900;color:var(--blue);}
 .about dd{margin-bottom:10px}
 .about q{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:900;color:var(--ink);quotes:"「" "」";margin:20px 0 0}
 .about q+small{display:block;font-size:13px;color:var(--mut)}
 
 /* 数字 */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 24px;margin-top:52px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px;margin-top:52px}
 .num{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
 .num svg{width:72px;height:72px}
 .num b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:900;color:var(--blue);line-height:1.05}
@@ -264,6 +270,10 @@ a{color:inherit}
 .facts img.fit{object-fit:contain;padding:4px}
 .facts b{word-break:keep-all;overflow-wrap:anywhere;display:block;color:var(--ink);font-weight:900;line-height:1.5}
 .facts p{font-size:14px;margin-top:4px}
+.can{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:10px}
+.can li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);line-height:1.6}
+.can li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;background:var(--blue)}
+.can-n{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
 .ways-k{font-weight:900;color:var(--ink);margin-top:40px}
 .lead{margin-top:24px;max-width:46em}
 
@@ -340,6 +350,7 @@ a{color:inherit}
   .about,.place{grid-template-columns:1fr}
   .pj{grid-template-columns:1fr 1fr}
   .ways{grid-template-columns:1fr}
+  .can{grid-template-columns:1fr}
   .vis,.zen,.facts{grid-template-columns:1fr}
   .zen{gap:36px}
   .zen li+li::before{left:50%;top:-30px;margin:0 0 0 -10px;border:10px solid transparent;border-top:14px solid var(--blue)}
@@ -384,7 +395,7 @@ a{color:inherit}
     <p class="fv-k">企業・学生・大学・地域の人の<wbr>連合体</p>
     <img class="fv-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="600" height="234">
     <h1 class="fv-c">摂津から、<wbr>日本を<wbr>もっとオモシロく。</h1>
-    <p class="fv-c2">摂津に、<wbr>まだない<wbr>景色を。</p>
+    <p class="fv-n"><small>目指すのは</small>企業1,000社 × 学生1,000人</p>
     <div class="fv-act">
       <a class="btn w big" data-track="kibo_join_hero" href="companies/?kind=join#contact"><span>参加する</span></a>
       <small>企業・団体の参加を受け付けています</small>
@@ -395,10 +406,11 @@ a{color:inherit}
 <section class="sec" id="mezasu">
   <div class="wrap">
     <h2 class="h">NSAが<wbr>目指すこと</h2>
+    <p class="band"><span>施設をつくることがゴールではない。<wbr>人をつなぎ、人を育て、<wbr>新しい事業と未来を生み出すことがゴール。</span></p>
     <ul class="vis">
-      <li><b>人が集まる居場所をつくる</b><p>サウナをきっかけに、日常から少し離れて人とつながれる居場所「避ス地」をつくります。</p></li>
-      <li><b>若者の「やってみたい」を<wbr>形にする</b><p>興味の近い仲間で小さく始め、企業や地域の人と一緒に企画を動かして、次の仲間を迎えます。</p></li>
-      <li class="em"><b>摂津から、<wbr>全国へつなぐ</b><p>摂津で生まれたつながりとやり方を、同じ課題を抱える全国の地域へ広げていきます。</p></li>
+      <li><b>人をつなぐ</b><p>企業1,000社、学生1,000人のネットワークをつくります。</p></li>
+      <li><b>人を育てる</b><p>地域の課題解決と、次世代の人材育成を同時に実現します。</p></li>
+      <li class="em"><b>新しい事業と<wbr>未来を生み出す</b><p>新規事業の創出、雇用の創出に取り組みます。</p></li>
     </ul>
   </div>
 </section>
@@ -406,7 +418,7 @@ a{color:inherit}
 <section class="sec" id="nsa">
   <div class="wrap">
     <h2 class="h">NSAとは</h2>
-    <p class="band"><span>企業・学生・大学・地域の人が手を組んだ、<wbr>大阪府摂津市の連合体。<wbr>2026年7月に始動しました。</span></p>
+    <p class="band"><span>摂津市を中心に、地域企業、大企業、大学、行政、<wbr>そして志を持った若者たちが集まる連合体。<wbr>2026年7月に始動しました。</span></p>
     <div class="about">
       <div class="mosaic">
         <img src="assets/ir/y-enkai-crowd.webp" alt="縁会の会場のにぎわい" loading="lazy">
@@ -417,11 +429,9 @@ a{color:inherit}
         <img src="assets/ir/biz-kc.webp" alt="縁会のキッチンカー" loading="lazy">
       </div>
       <div>
-        <dl>
-          <dt>つくる</dt><dd>サウナのある居場所「避ス地」を、2027年7月の完成に向けてつくっています。</dd>
-          <dt>集まる</dt><dd>建設予定地でお祭り「縁会」を開き、会社・お店・学生・地域の人が集まりました。</dd>
-          <dt>備える</dt><dd>地域でもしもに備える、防災の催しを準備しています。</dd>
-        </dl>
+        <p class="acts-k">学生たちが実践する活動</p>
+        <dl class="acts7"><dt>空き家再生</dt><dd>サウナ付き住宅など、空き家の新たな活用</dd><dt>WEB・DX支援</dt><dd>地域企業のホームページ制作・SNS・AI活用</dd><dt>イベント事業</dt><dd>防災・地域交流・食・音楽・サウナ</dd><dt>就労・職業紹介</dt><dd>許可を持つ事業者との連携による、企業と学生のマッチング</dd><dt>大企業との共創</dt><dd>社会問題の解決・商品開発・実証実験</dd><dt>起業支援</dt><dd>学生のアイデアを実際の事業につなげる</dd><dt>地域ブランディング</dt><dd>摂津市の魅力を全国に発信する</dd></dl>
+        <small class="acts-n">動いているものと、これから始めるものがあります。</small>
       </div>
     </div>
   </div>
@@ -431,6 +441,8 @@ a{color:inherit}
   <div class="wrap">
     <h2 class="h">数字で見る、<wbr>いまのNSA</h2>
     <div class="nums">
+      <div class="num"><svg viewBox="0 0 64 64"><path d="M10 58V18l22-10 22 10v40z" fill="#0756A6"/><g fill="#fff"><rect x="18" y="24" width="8" height="8"/><rect x="38" y="24" width="8" height="8"/><rect x="18" y="38" width="8" height="8"/><rect x="38" y="38" width="8" height="8"/></g><rect x="28" y="46" width="8" height="12" fill="#8fb3df"/></svg><div><b>1,000<span>社</span></b><p>加盟企業・団体の目標</p></div></div>
+      <div class="num"><svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="10" fill="#8fb3df"/><path d="M14 58c0-14 8-26 18-26s18 12 18 26z" fill="#0756A6"/></svg><div><b>1,000<span>人</span></b><p>ユース登録者の目標</p></div></div>
       <div class="num"><svg viewBox="0 0 64 64"><g fill="#0756A6"><circle cx="20" cy="18" r="7"/><circle cx="44" cy="18" r="7"/><path d="M8 50c0-9 5-16 12-16s12 7 12 16z"/><path d="M32 50c0-9 5-16 12-16s12 7 12 16z"/></g><circle cx="32" cy="24" r="8" fill="#8fb3df"/><path d="M19 58c0-10 6-18 13-18s13 8 13 18z" fill="#8fb3df"/></svg><div><b>235<span>人</span></b><p>クラウドファンディングの支援者</p></div></div>
       <div class="num"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0756A6" stroke-width="6"/><path d="M22 18l10 14 10-14M32 32v16M23 34h18M23 41h18" fill="none" stroke="#8fb3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1,074<span>万円</span></b><p>支援総額</p><small>目標1,000万円</small></div></div>
       <div class="num"><svg viewBox="0 0 64 64"><g fill="#0756A6"><rect x="6" y="10" width="7" height="7"/><rect x="15" y="10" width="7" height="7"/><rect x="24" y="10" width="7" height="7"/><rect x="33" y="10" width="7" height="7"/><rect x="42" y="10" width="7" height="7"/><rect x="51" y="10" width="7" height="7"/><rect x="6" y="19" width="7" height="7"/><rect x="15" y="19" width="7" height="7"/><rect x="24" y="19" width="7" height="7"/><rect x="33" y="19" width="7" height="7"/><rect x="42" y="19" width="7" height="7"/><rect x="51" y="19" width="7" height="7"/><rect x="6" y="28" width="7" height="7"/><rect x="15" y="28" width="7" height="7"/><rect x="24" y="28" width="7" height="7"/><rect x="33" y="28" width="7" height="7"/><rect x="42" y="28" width="7" height="7"/><rect x="51" y="28" width="7" height="7"/><rect x="6" y="37" width="7" height="7"/><rect x="15" y="37" width="7" height="7"/><rect x="24" y="37" width="7" height="7"/><rect x="33" y="37" width="7" height="7"/><rect x="42" y="37" width="7" height="7"/><rect x="51" y="37" width="7" height="7"/></g><rect x="51" y="37" width="7" height="7" fill="#8fb3df"/></svg><div><b>24<span>区画</span></b><p>避ス地の貸し店舗・事務所</p></div></div>
@@ -474,6 +486,7 @@ a{color:inherit}
 <section class="sec" id="basho">
   <div class="wrap">
     <h2 class="h">避ス地をつくる場所</h2>
+    <p class="lead">避ス地は、NSAの挑戦が始まる場所です。</p>
     <div class="place">
       <iframe title="避ス地の建設予定地の地図" src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%91%82%E6%B4%A5%E5%B8%82%E6%96%B0%E5%9C%A8%E5%AE%B62-1-19&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div>
@@ -501,9 +514,9 @@ a{color:inherit}
   <div class="wrap">
     <h2 class="h">摂津から、<wbr>全国へ</h2>
     <ol class="zen">
-      <li class="now"><em>いまここ</em><b>最初の拠点を、<wbr>摂津に</b><p>2026年12月に着工し、2027年7月に避ス地が完成します。企業・学生・地域の人で、人が集まる場所をつくっています。</p></li>
-      <li><b>やり方を、<wbr>ほかの地域へ</b><p>場所のつくり方、人の集め方、企業と学生の組み方。摂津で形になったやり方を、同じ課題を抱える地域に渡します。</p></li>
-      <li><b>全国の地方を、<wbr>もっとおもしろく</b><p>全国の地域とつながり、企業・学生・地域の人が手を組む形を広げて、地方から景色を変えていきます。</p></li>
+      <li class="now"><em>いまここ</em><b>活動の拠点を、<wbr>摂津につくる</b><p>2026年12月に着工し、2027年7月に避ス地が完成します。</p></li>
+      <li><b>地方創生の<wbr>成功モデルを<wbr>確立する</b><p>民間主導による、持続可能な地方創生の成功モデルを、摂津で確立します。</p></li>
+      <li><b>成功モデルを、<wbr>全国へ広げる</b><p>摂津でつくった成功モデルを、全国へ広げていきます。</p></li>
     </ol>
   </div>
 </section>
@@ -519,27 +532,44 @@ a{color:inherit}
       <article class="way"><span>存在価値</span><b>地域活性化の<wbr>一員となる</b><p>避ス地、縁会、防災BBQなど、摂津で動いているプロジェクトに、企業として加わります。</p></article>
       <article class="way"><span>共創</span><b>学生との共創</b><p>小さな試みではなく、学生との大きな可能性を広げます。</p></article>
     </div>
+    <p class="ways-k">加盟してできること</p>
+    <ul class="can"><li>意欲ある学生・若者との交流</li><li>人材紹介・採用支援サービスの利用機会</li><li>加盟企業同士のビジネスマッチング</li><li>学生によるWEB・SNS・事業支援への相談</li><li>大企業との共同プロジェクトへの参加</li><li>サウナ・コワーキング・会議室などの施設利用優待</li><li>イベントへの出店・参加優待</li><li>ホームページでの加盟企業紹介</li></ul>
+    <small class="can-n">優待の内容や利用条件は、これから決めます。</small>
   </div>
 </section>
 
 <section class="blue" id="sanka">
   <div class="wrap">
     <h2 class="h">NSAへの<wbr>参加のしかた</h2>
-    <p class="band"><span>費用や条件は、<wbr>取り組む内容に合わせてご相談します。</span></p>
+    <p class="band"><span>未来の参加者ではなく、<wbr>未来の創設者に。</span></p>
     <div class="plans">
       <div class="plan">
-        <div class="plan-h">企業・団体として参加</div>
+        <div class="plan-h">企業・団体</div>
         <svg viewBox="0 0 64 64"><path d="M10 58V18l22-10 22 10v40z" fill="#0756A6"/><g fill="#fff"><rect x="18" y="24" width="8" height="8"/><rect x="38" y="24" width="8" height="8"/><rect x="18" y="38" width="8" height="8"/><rect x="38" y="38" width="8" height="8"/></g><rect x="28" y="46" width="8" height="12" fill="#8fb3df"/></svg>
-        <p>「共創パートナー」として関わる企業・団体</p>
+        <p>アライアンスに加盟する</p>
         <ul><li>業界の垣根を越えて、関係を育てる</li><li>地域活性化の一員となる</li><li>学生との共創</li></ul>
-        <div class="acts"><a class="btn o" data-track="kibo_join_plan" href="companies/?kind=join#contact"><span>参加を申し込む</span></a><a class="sub" data-track="kibo_talk_plan" href="companies/?kind=talk#contact">まずは話を聞く →</a></div>
+        <div class="acts"><a class="btn o" data-track="kibo_join_plan" href="companies/?kind=join#contact"><span>加盟を申し込む</span></a><a class="sub" data-track="kibo_talk_plan" href="companies/?kind=talk#contact">まずは話を聞く →</a></div>
       </div>
       <div class="plan">
-        <div class="plan-h">学生・若者として参加</div>
+        <div class="plan-h">大学生・専門学生・若者</div>
         <svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="10" fill="#8fb3df"/><path d="M14 58c0-14 8-26 18-26s18 12 18 26z" fill="#0756A6"/></svg>
-        <p>NSAの学生・若者チーム NEXT SETTSU YOUTH</p>
-        <ul><li>自分の企画を摂津で試す</li><li>職人さんや会社の社長と同じチームで動く</li><li>関西の外からでも、発信やWebの仕事で関われる</li></ul>
-        <div class="acts"><a class="btn " data-track="kibo_youth_plan" href="students/"><span>YOUTHのページへ</span></a></div>
+        <p>ユースに参加する</p>
+        <ul><li>実践経験と人脈</li><li>学生時代の実績づくり</li><li>就職・起業につながる機会</li></ul>
+        <div class="acts"><a class="btn " data-track="kibo_youth_plan" href="students/"><span>ユースのページへ</span></a></div>
+      </div>
+      <div class="plan">
+        <div class="plan-h">大学・教育機関</div>
+        <svg viewBox="0 0 64 64"><path d="M32 8L4 22l28 14 28-14z" fill="#0756A6"/><path d="M14 30v14c0 6 8 10 18 10s18-4 18-10V30L32 39z" fill="#8fb3df"/><path d="M56 24v18" stroke="#0756A6" stroke-width="4" stroke-linecap="round"/></svg>
+        <p>連携・協力する</p>
+        <ul><li>実践型教育</li><li>地域連携</li><li>研究活動</li></ul>
+        <div class="acts"><a class="btn " data-track="kibo_univ_plan" href="companies/?kind=renkei#contact"><span>連携を相談する</span></a></div>
+      </div>
+      <div class="plan">
+        <div class="plan-h">地域住民・個人</div>
+        <svg viewBox="0 0 64 64"><path d="M6 30L32 8l26 22" fill="none" stroke="#0756A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 28v28h36V28L32 13z" fill="#0756A6"/><rect x="27" y="38" width="10" height="18" fill="#8fb3df"/></svg>
+        <p>プロジェクトを応援する</p>
+        <ul><li>暮らしの充実</li><li>交流</li><li>防災力の向上</li></ul>
+        <div class="acts"><a class="btn " data-track="kibo_local_plan" href="https://www.instagram.com/nsa_from_settsu/"><span>Instagramで応援する</span></a></div>
       </div>
     </div>
     <ol class="flow"><li><span>フォームかメールでご相談</span></li><li><span>オンラインか対面でお話し</span></li><li><span>一緒に始める</span></li></ol>
@@ -561,7 +591,7 @@ a{color:inherit}
 
 <section class="end">
   <div class="wrap">
-    <p>摂津に、<wbr>まだない<wbr>景色を。<br>一緒につくりませんか。</p>
+    <p>日本が注目する<wbr>地方創生プロジェクトを、<wbr>一緒につくりませんか？</p>
     <a class="btn o big" data-track="kibo_join_end" href="companies/?kind=join#contact"><span>NSAに参加する</span></a>
   </div>
 </section>

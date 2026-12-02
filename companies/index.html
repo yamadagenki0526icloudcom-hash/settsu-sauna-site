@@ -493,7 +493,7 @@
   addEventListener('resize', () => { if (!mobile() && hd.classList.contains('menu-open')) setMenu(false); });
 })();
 </script>
-<script>(() => { const v = { join: "NSAへの参加の申し込み", talk: "まずは話を聞きたい（参加を考えている）" }[new URLSearchParams(location.search).get("kind")]; const s = document.querySelector('select[name="kind"]'); if (v && s) s.value = v; })();</script>
+<script>(() => { const v = { join: "NSAへの参加の申し込み", talk: "まずは話を聞きたい（参加を考えている）", renkei: "協業・連携のご相談" }[new URLSearchParams(location.search).get("kind")]; const s = document.querySelector('select[name="kind"]'); if (v && s) s.value = v; })();</script>
 <script src="../assets/nsa-kibo.js?v=2" defer></script>
 </body>
 </html>
