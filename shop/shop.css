@@ -1,21 +1,16 @@
 /* ============================================================
-   避ス地商店 — EC たたき台（参考: shop.brunellocucinelli.com/en-gb/ai）
-   静謐なアイボリー × 明朝 × ヘアライン。LPとは空気を変える。
+   オンラインストア（一覧・Tシャツ・特定商取引法の表記）
+   2026-12 トップの試し版の見た目にそろえる。
+   色は白〜グレーと青、オレンジは購入・応援のいちばん大事なボタンだけ。
+   書体は Noto Sans JP、見出しは900、角はすべて四角。
    ============================================================ */
 :root{
-  /* hermes.com/jp/ja の実測値。地はオフホワイト3トーン、文字は純黒、アクセントなし */
-  --ivory:#FFFFFF;      /* ページの地 */
-  --tile:#F5F5F5;       /* 商品タイルの地 */
-  --band:#F0F0F0;       /* 帯・区切り */
-  --char:#000;
-  --mute:#6E6E6E;
-  --hair:rgba(0,0,0,.13);
-  --ink:#000;
-  /* 明朝とGaramondは使わない。トークンごとゴシックに寄せて全体へ効かせる */
-  --goth:"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Noto Sans JP",sans-serif;
-  --mincho:var(--goth);
-  --garam:var(--goth);
-  --pad:clamp(20px,5vw,72px);
+  --blue:#0756A6;--deep:#06478a;--navy:#052f5c;--orange:#F05A24;
+  --ink:#111;--body:#3d4652;--mut:#6b7480;--line:#e3e7ec;--paper:#f2f5f8;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+  /* tshirt-photos.css が参照する名前 */
+  --tile:var(--paper);--char:var(--ink);
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 /* Lenis稼働時に必要な上書き。CSSのsmoothスクロールと二重に効くと競合する */
@@ -25,14 +20,15 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 .lenis.lenis-smooth iframe{pointer-events:none}
 body{
-  font-family:var(--goth);font-weight:400;
-  background:var(--ivory);color:var(--char);
-  line-height:2;font-feature-settings:"palt";
+  font-family:var(--sans);font-weight:400;
+  background:#fff;color:var(--body);
+  line-height:1.85;-webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 img,svg{display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
+strong{color:var(--ink);font-weight:700}
 .sr-only{
   position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
   margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
@@ -40,428 +36,257 @@ button{font-family:inherit;cursor:pointer}
 }
 .skip-link{
   position:fixed;top:10px;left:10px;z-index:1000;
-  background:var(--ivory);color:var(--char);font-weight:700;
-  padding:10px 16px;border:2px solid var(--char);border-radius:2px;
-  transform:translateY(-160%);transition:transform .2s;
+  background:var(--blue);color:#fff;font-weight:900;
+  padding:10px 16px;
+  transform:translateY(-200%);transition:transform .2s;
 }
 .skip-link:focus{transform:translateY(0)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
-  outline:3px solid var(--band);outline-offset:4px;
+  outline:3px solid var(--blue);outline-offset:3px;
 }
+.nw{white-space:nowrap}
+.br-sp{display:none}
 
-/* ---------- top bar / nav ---------- */
+/* ---------- 準備中・在庫のお知らせの帯（tshirt / tokusho） ---------- */
 .topbar{
-  text-align:center;font-size:11px;letter-spacing:.02em;
-  padding:9px var(--pad);color:var(--ivory);background:var(--ink);
+  background:var(--blue);color:#fff;text-align:center;
+  font-size:13px;line-height:1.7;padding:12px 24px;
   display:flex;flex-direction:column;gap:2px;
 }
-.topbar strong{font-size:11.5px;color:#fff;letter-spacing:.02em}
-.topbar span{color:rgba(247,244,238,.78)}
-.snav{
-  position:sticky;top:0;z-index:50;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  padding:14px var(--pad);
-  background:rgba(247,244,238,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--hair);
-}
-.snav-back{font-size:12px;letter-spacing:.02em;color:var(--mute);transition:color .3s;display:inline-flex;align-items:center;min-height:44px}
-.snav-back:hover{color:var(--char)}
-.snav-logo{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.snav-logo img{height:104px;width:auto;display:block}
-.snav-cart{
-  justify-self:end;display:flex;align-items:center;gap:8px;
-  background:none;border:1px solid var(--hair);border-radius:999px;
-  padding:8px 18px;font-size:12px;letter-spacing:.02em;color:var(--char);
-  min-height:44px;
-  transition:border-color .3s,background .3s;
-}
-.snav-cart:hover{border-color:var(--char)}
-.snav-cart b{
-  font-family:var(--garam);font-size:13px;
-  width:22px;height:22px;border-radius:50%;
-  background:var(--ink);color:var(--ivory);
-  display:grid;place-items:center;font-weight:500;
-}
+.topbar strong{color:#fff;font-weight:900;font-size:14px;letter-spacing:.04em}
+.topbar span{color:#dbe6f2;font-weight:700}
 
-/* ---------- welcome ---------- */
-.welcome{
-  min-height:58svh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  padding:80px var(--pad) 140px;position:relative;
-}
-.welcome-en{
-  font-family:var(--garam);font-size:clamp(13px,1.6vw,17px);
-  letter-spacing:.04em;color:var(--mute);margin-bottom:34px;
-}
-.welcome-en i{color:var(--mute)}
-.welcome-title{
-  font-family:var(--mincho);font-weight:600;
-  font-size:clamp(34px,6vw,76px);letter-spacing:.02em;line-height:1.6;
-}
-.welcome-title em{font-style:normal;font-family:var(--garam);font-style:italic;color:var(--mute)}
-.welcome-sub{margin-top:36px;font-size:clamp(13px,1.4vw,15.5px);font-weight:300;letter-spacing:.02em;color:var(--mute)}
-.welcome-scroll{
-  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
-  font-family:var(--garam);font-style:italic;font-size:14px;letter-spacing:.04em;color:var(--mute);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-}
-.welcome-scroll span{width:1px;height:44px;background:var(--hair);position:relative;overflow:hidden}
-.welcome-scroll span::after{content:"";position:absolute;inset:0;background:var(--char);animation:cue 2s ease-in-out infinite}
-@keyframes cue{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
-
-/* ---------- ask ---------- */
-.ask{
-  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
-  padding:clamp(40px,7vh,64px) var(--pad);text-align:center;
-}
-.ask-q{
-  font-family:var(--mincho);font-weight:600;
-  font-size:clamp(20px,2.6vw,30px);letter-spacing:.04em;margin-bottom:28px;
-}
-.ask-q::after{content:"";display:block;width:44px;height:1px;background:var(--band);margin:22px auto 0}
-.ask-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.ask-chips button{
-  background:none;border:1px solid var(--hair);border-radius:999px;
-  padding:10px 22px;font-size:12.5px;letter-spacing:.02em;color:var(--mute);
-  min-height:44px;
-  transition:all .3s;
-}
-.ask-chips button:hover{border-color:var(--char);color:var(--char)}
-.ask-chips button.is-active{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
-
-/* ---------- products ---------- */
-.products{padding:clamp(50px,8vh,90px) var(--pad)}
-/* ============ ストアの見出し ============
-   hermes.com のカテゴリページに合わせ、画面いっぱいの導入は置かない。
-   パンくず(11px)・見出し(20px/300)・点数だけで、すぐ商品に入る。 */
-.storehead{padding:26px var(--pad) 0;max-width:1560px;margin:0 auto}
-.storehead-crumb{font-size:11px;color:var(--mute);letter-spacing:normal}
-.storehead-crumb a{color:inherit;text-decoration:none}
-.storehead-crumb a:hover{text-decoration:underline}
+/* ---------- ストアの見出し ---------- */
+.storehead,.products{width:min(1120px,100% - 48px);margin:0 auto}
+.storehead{padding-top:40px}
+.storehead-crumb,.pdp-crumb{font-size:13px;font-weight:700;color:var(--mut)}
+.storehead-crumb a,.pdp-crumb a{color:var(--blue)}
 .storehead-title{
-  margin-top:10px;font-family:var(--goth);font-size:20px;font-weight:300;
-  letter-spacing:normal;color:var(--char);
+  margin-top:14px;font-size:clamp(26px,3.6vw,44px);line-height:1.35;
+  color:var(--ink);word-break:auto-phrase;overflow-wrap:anywhere;
 }
-.storehead-title span{color:var(--mute);font-size:15px;margin-left:4px}
+.storehead-title span{color:var(--blue);font-size:.5em;margin-left:6px;vertical-align:middle}
 
-/* 列数は固定せず、点数に応じて並ぶ。gapは16px（hermesの実測値） */
-.products-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-  gap:44px 16px;
-}
-.card{transition:opacity .45s,transform .45s}
+/* ---------- 商品一覧 ---------- */
+.products{padding:44px 0 110px}
+.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 22px;align-items:start}
 .card.is-hidden{display:none}
 .card-media{
-  aspect-ratio:4/5;border-radius:2px;
-  display:grid;place-items:center;position:relative;
-  margin-bottom:16px;overflow:hidden;
-  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  background:var(--paper);border-radius:0;
 }
-a.card-media:hover{transform:translateY(-4px)}
-.card-media svg{width:52%;color:var(--char);opacity:.75;transition:transform .6s}
-.card-media:hover svg{transform:scale(1.06)}
 .card-media img{width:100%;height:100%;object-fit:contain;display:block}
-.pdp-gallery img{object-fit:cover}
-.tone-ivory{background:var(--tile)}
-.tone-clay{background:var(--band)}
-.tone-wood{background:var(--band)}
-.tone-ember{background:var(--band)}
-.tone-ink{background:var(--band)}
+.products .card-media{aspect-ratio:1/1;margin-bottom:16px}
+.products .card-wear{aspect-ratio:3/4}
+.products .card-photo img{object-fit:cover}
 .card-tag{
-  position:absolute;top:12px;left:12px;
-  font-size:10px;letter-spacing:.04em;font-weight:500;
-  background:var(--ivory);padding:4px 10px;border-radius:2px;color:var(--char);
+  position:absolute;top:0;left:0;
+  font-size:12px;font-weight:900;letter-spacing:.04em;line-height:1.6;
+  background:var(--blue);color:#fff;padding:4px 12px;
 }
-.card h3{
-  font-family:var(--mincho);font-weight:600;
-  font-size:15.5px;letter-spacing:.02em;line-height:1.7;
-}
-.card-meta{font-size:11.5px;font-weight:300;color:var(--mute);letter-spacing:normal;margin-top:4px;line-height:1.8}
-.card-price{font-family:var(--garam);font-size:16px;letter-spacing:.02em;margin-top:8px}
-.card-price small{font-family:var(--goth);font-size:10px;color:var(--mute);letter-spacing:.02em}
-.products-note{margin-top:44px;text-align:center;font-size:11px;color:var(--mute);letter-spacing:.02em}
+.card h3{font-size:20px;font-weight:900;color:var(--ink);line-height:1.4;word-break:auto-phrase;overflow-wrap:anywhere}
+.card-meta{font-size:14.5px;color:var(--body);line-height:1.75;margin-top:8px}
+.card-price{font-size:24px;font-weight:900;color:var(--ink);line-height:1.3;margin-top:10px}
+.card-price small{font-size:13px;font-weight:700;color:var(--mut);margin-left:6px}
 
-/* ---------- editorial ---------- */
-.edit{
-  display:grid;grid-template-columns:1.1fr 1fr;
-  border-top:1px solid var(--hair);
+/* ---------- 支援への導線（青の面） ---------- */
+.buy{background:var(--blue);color:#fff;padding:96px 24px 90px;text-align:center}
+.buy-eyebrow{font-size:clamp(13px,1.4vw,15px);font-weight:900;letter-spacing:.1em;color:#fff;margin-bottom:18px}
+.buy h2{font-size:clamp(26px,3.6vw,44px);line-height:1.45;color:#fff;word-break:auto-phrase}
+.buy-stats{
+  margin:40px auto 0;max-width:760px;display:grid;grid-template-columns:1.7fr 1fr 1fr;
+  border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);
 }
-.edit-media{display:grid;place-items:center;min-height:440px}
-.edit-media svg{width:56%;color:var(--char);opacity:.6}
-.edit-text{padding:clamp(50px,8vh,90px) var(--pad);align-self:center;max-width:620px}
-.edit-eyebrow{font-family:var(--garam);font-size:12px;letter-spacing:.04em;color:var(--mute);margin-bottom:20px}
-.edit-text h2{
-  font-family:var(--mincho);font-weight:600;
-  font-size:clamp(26px,3.4vw,42px);letter-spacing:.04em;line-height:1.8;margin-bottom:24px;
+.buy-stats>div{padding:22px 8px}
+.buy-stats>div+div{border-left:1px solid rgba(255,255,255,.35)}
+.buy-stats dt{font-size:13px;font-weight:700;letter-spacing:.08em;color:#cfe0f3}
+.buy-stats dd{margin-top:8px;font-size:clamp(28px,4.4vw,56px);font-weight:900;line-height:1.05;white-space:nowrap}
+.buy-stats dd small{margin-left:3px;font-size:.42em;font-weight:900}
+.buy-body{margin:30px auto 0;max-width:640px;font-size:15px;font-weight:700;line-height:2;color:#fff;word-break:auto-phrase}
+.buy-body span{display:block}
+.buy-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:36px;min-height:60px;padding:0 56px;
+  background:var(--orange);color:#fff;font-size:17px;font-weight:900;letter-spacing:.06em;
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:box-shadow .3s;
 }
-.edit-text p{font-size:14px;font-weight:300;color:#333;letter-spacing:normal}
-.edit-link{
-  display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-size:13px;letter-spacing:.02em;
-  border-bottom:1px solid var(--char);padding-bottom:3px;
-  transition:color .3s,border-color .3s;
-}
-.edit-link:hover{color:var(--char);border-color:var(--char)}
+.buy-note{margin-top:16px;font-size:13px;font-weight:700;color:#fff;line-height:1.8}
 
-/* ---------- footer ---------- */
-.sfooter{
-  border-top:1px solid var(--hair);
-  padding:54px var(--pad) 34px;text-align:center;
+/* ---------- 商品ページ ---------- */
+.pdp{
+  width:min(1120px,100% - 48px);margin:0 auto;
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,4vw,64px);
+  padding:40px 0 100px;
 }
-.sfooter-logo{
-  font-family:var(--mincho);font-weight:800;font-size:20px;letter-spacing:.04em;
-  display:flex;flex-direction:column;gap:8px;align-items:center;
+.pdp>*{min-width:0}
+.pdp-crumb{grid-column:1/-1}
+.pdp-gallery{display:grid;gap:12px}
+.pdp-gallery img{object-fit:cover}
+.pdp-gallery .card-media{aspect-ratio:1/1;margin:0}
+.pdp-spec{aspect-ratio:260/190}
+.pdp-spec img{object-fit:contain}
+/* 寸法図は白いプリントを黒いボディに見立てた図なので、地は暗いまま */
+.pdp-gallery .pdp-spec{background:#22222a}
+.pdp-info{position:sticky;top:100px;align-self:start}
+.pdp-info h1{font-size:clamp(28px,3.2vw,40px);line-height:1.35;color:var(--ink);word-break:auto-phrase;overflow-wrap:anywhere}
+.pdp-lead{margin-top:14px;font-size:15px;color:var(--body)}
+.pdp-price{margin-top:22px;font-size:34px;font-weight:900;color:var(--ink);line-height:1.2}
+.pdp-price small{font-size:13px;font-weight:700;color:var(--mut);margin-left:4px}
+.pdp-row{display:flex;gap:12px;margin-top:26px;align-items:flex-end}
+.pdp-field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:900;color:var(--ink)}
+.pdp-field-color{flex:1}
+.pdp-field-qty{width:88px}
+.pdp-row select,.pdp-row input{
+  font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);
+  background:#fff;border:2px solid var(--line);border-radius:0;padding:12px 14px;min-height:52px;
+  transition:border-color .25s;
 }
-.sfooter-logo span{font-family:var(--garam);font-size:10px;letter-spacing:.04em;color:var(--mute)}
-.sfooter-addr{margin-top:18px;font-size:11.5px;color:var(--mute);letter-spacing:.02em}
-.sfooter-links{margin-top:16px;font-size:11px}
-.sfooter-links a{color:var(--mute);border-bottom:1px solid var(--hair)}
-.sfooter-note{margin-top:26px;font-family:var(--garam);font-size:10.5px;letter-spacing:.04em;color:var(--mute)}
+.pdp-row select{width:100%}
+.pdp-row input{width:100%;text-align:center}
+.pdp-row select:disabled{background:var(--paper);color:var(--mut)}
+.pdp-add{
+  display:block;width:100%;margin-top:14px;min-height:64px;padding:18px;
+  background:var(--orange);color:#fff;border:0;border-radius:0;
+  font-size:17px;font-weight:900;letter-spacing:.06em;
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:box-shadow .3s;
+}
+.pdp-add:disabled{background:#c3cad3;color:#fff;cursor:not-allowed}
+.pdp-demo,.pdp-cf{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
+.pdp-cf a{color:var(--blue);border-bottom:2px solid currentColor}
+.pdp-calc{margin-top:8px;font-size:13px;color:var(--mut)}
 
-/* ---------- toast ---------- */
+/* 開け閉めできる説明（トップの「よくあるご質問」と同じ形） */
+.pdp-acc{margin-top:34px}
+.pdp-acc details{background:var(--paper);margin-top:8px}
+.pdp-acc summary{
+  cursor:pointer;list-style:none;position:relative;
+  padding:16px 48px 16px 20px;font-size:15px;font-weight:900;color:var(--ink);
+  transition:background-color .25s,color .25s;
+}
+.pdp-acc summary::-webkit-details-marker{display:none}
+.pdp-acc summary::after{
+  content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;
+  border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);
+  transform:translateY(-70%) rotate(45deg);transition:transform .25s;
+}
+.pdp-acc details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.pdp-acc p{padding:0 20px 18px;font-size:14.5px;color:var(--body)}
+.pdp-acc p a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pdp-reference{display:grid;gap:12px;margin:0;padding:0 20px 20px}
+.pdp-reference .card-media{margin:0;aspect-ratio:1/1;background:#fff}
+.pdp-reference .pdp-spec{aspect-ratio:260/190;background:#22222a}
+.pdp-reference img{object-fit:contain}
+
+/* 商品の話 */
+.pdp-story{
+  width:min(1120px,100% - 48px);margin:0 auto;
+  border-top:1px solid var(--line);padding:90px 0 0;
+}
+.pdp-story h2{font-size:clamp(26px,3.6vw,44px);line-height:1.35;color:var(--ink);word-break:auto-phrase;overflow-wrap:anywhere}
+.pdp-story p{max-width:46em;margin-top:20px;font-size:15.5px;color:var(--body)}
+.pdp-story p+p{margin-top:14px}
+
+/* 商品ページの3点 */
+.pdp-points{
+  width:min(1120px,100% - 48px);margin:0 auto;padding:48px 0 120px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+}
+.pdp-points>div{border-top:4px solid var(--blue);padding-top:20px}
+.pdp-points h3{font-size:21px;font-weight:900;color:var(--ink);line-height:1.45;margin:0 0 10px;word-break:auto-phrase;overflow-wrap:anywhere}
+.pdp-points p{font-size:15px;color:var(--body);margin:0}
+.pdp-points strong{color:var(--ink);font-weight:700}
+
+/* ---------- 特定商取引法に基づく表記 ---------- */
+.tk{width:min(860px,100% - 48px);margin:0 auto;padding:56px 0 110px}
+.tk-title{font-size:clamp(26px,3.6vw,44px);line-height:1.35;color:var(--ink);margin:0 0 14px;word-break:auto-phrase;overflow-wrap:anywhere}
+.tk-lead{font-size:15px;color:var(--body);margin:0 0 36px}
+.tk-list{margin:0;border-top:2px solid var(--ink)}
+.tk-list>div{display:grid;grid-template-columns:220px 1fr;gap:0 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tk-list dt{font-size:14.5px;font-weight:900;color:var(--blue);margin:0}
+.tk-list dd{margin:0;font-size:15px;color:var(--ink);line-height:1.85}
+.tk-list dd a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.tk-list dd p{margin:0 0 8px}
+.tk-list dd p:last-child{margin:0}
+.tk-list dd small{display:block;margin-top:6px;font-size:13px;color:var(--mut);line-height:1.8}
+.tk-pending{
+  display:inline-block;font-size:13px;font-weight:900;line-height:1.6;
+  padding:3px 12px;border:2px dashed var(--blue);color:var(--blue);background:#fff;
+}
+.tk-pending--own{border-style:solid;border-color:var(--line);color:var(--mut);background:var(--paper)}
+.tk-note{margin:36px 0 0;padding:20px 22px;font-size:14px;line-height:1.9;background:var(--paper);color:var(--body)}
+.tk-note a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+/* 本文は言葉の切れ目で折り返す */
+.card-meta,.pdp-lead,.pdp-acc p,.pdp-story p,.pdp-points p,.tk-lead,.tk-note,.pdp-demo{word-break:auto-phrase;overflow-wrap:anywhere}
+
+/* ---------- 知らせ（shop.js が出す場合に備える） ---------- */
 .toast{
   position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
-  background:var(--ink);color:var(--ivory);
-  font-size:12.5px;letter-spacing:.02em;
-  padding:13px 28px;border-radius:999px;
+  background:var(--navy);color:#fff;font-size:14px;font-weight:700;
+  padding:13px 28px;
   opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:90;
 }
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- PDP ---------- */
-.pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,4vw,70px);padding:clamp(40px,6vh,70px) var(--pad)}
-.pdp-crumb{grid-column:1/-1;font-size:11px;letter-spacing:.02em;color:var(--mute)}
-.pdp-crumb a:hover{color:var(--char)}
-.pdp-gallery{display:grid;gap:14px}
-/* 商品写真は1000x1000の正方形。枠を横長にすると上下が切れる */
-.pdp-gallery .card-media{aspect-ratio:1/1;margin:0;background:var(--tile)}
-/* プリント寸法図だけは横長のまま、切らずに収める */
-.pdp-gallery .pdp-spec{aspect-ratio:260/190}
-.pdp-gallery .pdp-spec img{object-fit:contain}
-/* 一覧: 商品タイルは正方形・枠なし・角丸なし。写真だけが主役になる */
-.products .card-media{
-  aspect-ratio:1/1;background:var(--tile);border-radius:0;
-  margin-bottom:14px;overflow:hidden;position:relative;
+/* ---------- カーソルの演出（トップと同じ） ---------- */
+.buy-cta::before,.pdp-add::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);
+  transform:scaleX(0);transform-origin:left center;transition:transform .45s var(--ease);
 }
-.products .card-photo img{width:100%;height:100%;object-fit:cover}
-.products .card-media svg{width:38%;opacity:.5}
-/* 商品名と価格は小さく左揃え。文字で主張しない */
-.products .card h3{font-size:13px;font-weight:400;letter-spacing:normal;line-height:1.6}
-.products .card h3 a{color:var(--char);text-decoration:none}
-.products .card h3 a:hover{text-decoration:underline}
-.products .card-meta{margin-top:5px;font-size:11.5px;color:var(--mute);letter-spacing:normal;line-height:1.7}
-.products .card-price{font-size:13px;font-weight:400;letter-spacing:normal;margin-top:7px}
-.products .card-price small{font-size:11px;color:var(--mute);margin-left:5px}
-.pdp-gallery .pdp-spec{background:#22222a}
-.pdp-info{position:sticky;top:110px;align-self:start}
-.pdp-info h1{font-family:var(--mincho);font-weight:600;font-size:clamp(24px,2.6vw,34px);letter-spacing:.02em;line-height:1.7}
-.pdp-lead{margin-top:12px;font-size:13px;font-weight:300;color:var(--mute);letter-spacing:normal}
-.pdp-price{font-family:var(--garam);font-size:26px;margin-top:22px}
-.pdp-price small{font-family:var(--goth);font-size:11px;color:var(--mute)}
-.pdp-row{display:flex;gap:12px;margin-top:26px;align-items:flex-end}
-.pdp-field{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--mute)}
-.pdp-field-color{flex:1}
-.pdp-field-qty{width:74px}
-.pdp-row select,.pdp-row input{
-  font-family:var(--goth);font-size:13px;letter-spacing:.02em;color:var(--char);
-  background:none;border:1px solid var(--hair);border-radius:2px;padding:12px 14px;
-}
-.pdp-row select{width:100%}
-.pdp-row input{width:100%;text-align:center}
-.pdp-add{
-  width:100%;margin-top:14px;
-  background:var(--ink);color:var(--ivory);border:none;border-radius:2px;
-  font-size:13.5px;letter-spacing:.04em;text-indent:.3em;padding:18px;
-  transition:opacity .3s;
-}
-.pdp-add:hover{opacity:.85}
-.pdp-demo{margin-top:10px;font-size:11px;color:var(--mute);letter-spacing:normal;text-align:center}
-.pdp-cf{margin-top:14px;font-size:11.5px;color:var(--mute);letter-spacing:normal;text-align:center}
-.pdp-cf a{border-bottom:1px solid var(--hair)}
-.pdp-acc{margin-top:34px;border-top:1px solid var(--hair)}
-.pdp-acc details{border-bottom:1px solid var(--hair)}
-.pdp-acc summary{
-  list-style:none;display:flex;justify-content:space-between;align-items:center;
-  padding:16px 2px;font-size:13px;letter-spacing:.02em;cursor:pointer;
-}
-.pdp-acc summary::after{content:"+";font-family:var(--garam);font-size:18px;color:var(--mute)}
-.pdp-acc details[open] summary::after{content:"−"}
-.pdp-acc p{padding:0 2px 18px;font-size:12.5px;font-weight:300;color:var(--mute);letter-spacing:normal}
-.pdp-story{
-  border-top:1px solid var(--hair);
-  padding:clamp(50px,8vh,80px) var(--pad);text-align:center;max-width:780px;margin:0 auto;
-}
-.pdp-story h2{font-family:var(--mincho);font-weight:600;font-size:clamp(20px,2.4vw,28px);letter-spacing:.04em;margin-bottom:20px}
-.pdp-story p{font-size:13.5px;font-weight:300;color:#333}
-
-/* ---------- 絞り込み結果 ---------- */
-.products-count{
-  font-family:var(--garam);font-size:12.5px;letter-spacing:.04em;color:var(--mute);
-  text-align:center;margin-bottom:clamp(26px,4vh,42px);
-}
-.products-count b{font-family:var(--goth);font-size:12px;color:var(--char);font-weight:500;letter-spacing:.02em}
-.products-empty{
-  grid-column:1/-1;text-align:center;padding:56px 0;
-  font-size:13px;font-weight:300;color:var(--mute);letter-spacing:.02em;line-height:2.1;
-}
-.products-empty span{display:block}
-.products-empty b{
-  display:block;font-family:var(--mincho);font-weight:600;font-size:17px;
-  color:var(--char);letter-spacing:.04em;margin-bottom:14px;
+.pdp-add:disabled::before{display:none}
+.products .card-media img{transition:transform .5s var(--ease)}
+.card h3 a{transition:color .25s}
+.pdp-wear-photo img{transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .buy-cta:hover::before,.pdp-add:not(:disabled):hover::before{transform:scaleX(1)}
+  .buy-cta:hover,.pdp-add:not(:disabled):hover{box-shadow:0 14px 28px rgba(5,47,92,.3)}
+  .products a.card-media:hover img{transform:scale(1.06)}
+  .card h3 a:hover{color:var(--blue)}
+  .card:has(a.card-media:hover) h3 a{color:var(--blue)}
+  .pdp-wear-photo:hover img{transform:scale(1.04)}
+  .pdp-acc summary:hover{background:#e3ecf6;color:var(--blue)}
+  .pdp-row select:not(:disabled):hover{border-color:var(--blue)}
+  .storehead-crumb a:hover,.pdp-crumb a:hover{text-decoration:underline}
 }
 
-/* ---------- 支援への導線（EC稼働前の唯一の入口） ---------- */
-.buy{
-  border-top:1px solid var(--hair);background:#F2EDE3;
-  padding:clamp(50px,8vh,84px) var(--pad);text-align:center;
+/* ---------- 画面の幅 ---------- */
+@media (max-width:960px){
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pdp-points{grid-template-columns:1fr;gap:28px;padding-bottom:96px}
 }
-.buy-eyebrow{font-family:var(--garam);font-size:12px;letter-spacing:.04em;color:var(--mute);margin-bottom:20px}
-.buy h2{font-family:var(--mincho);font-weight:600;font-size:clamp(21px,2.8vw,32px);letter-spacing:.04em;line-height:1.85}
-.buy-body{margin:22px auto 0;max-width:620px;font-size:13.5px;font-weight:300;color:#333;letter-spacing:normal}
-.buy-body span{display:block}
-.buy-cta{
-  display:inline-flex;align-items:center;justify-content:center;
-  margin-top:32px;min-height:56px;padding:0 clamp(26px,5vw,44px);
-  background:var(--ink);color:var(--ivory);border-radius:2px;
-  font-size:13.5px;letter-spacing:.04em;text-indent:.2em;
-  transition:opacity .3s,transform .3s;
-}
-.buy-cta:hover{opacity:.88;transform:translateY(-2px)}
-.buy-note{margin-top:16px;font-size:11px;color:var(--mute);letter-spacing:.02em;line-height:1.9}
-.br-sp{display:none}
-.nw{white-space:nowrap}
-.buy-note .sep{display:inline}
-
-/* ---------- PDP 合計金額 ---------- */
-.pdp-calc{margin-top:8px;font-size:11.5px;color:var(--mute);letter-spacing:.02em}
-
-/* ---------- responsive ---------- */
 @media (max-width:860px){
-  .edit{grid-template-columns:1fr}
-  .edit-media{min-height:300px}
   .pdp{grid-template-columns:1fr}
   .pdp-info{position:static}
   .pdp-gallery{
-    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
     overscroll-behavior-inline:contain;padding-bottom:8px;
   }
   .pdp-gallery .card-media{min-width:88%;scroll-snap-align:start}
-  /* flexだと高さが揃ってしまうため、寸法図の比率をここでも明示する */
   .pdp-gallery .pdp-spec{aspect-ratio:260/190;align-self:start}
-  .snav-back{font-size:11px}
-  .sp{display:block}
 }
-@media (max-width:600px){
-  .topbar{font-size:10px;letter-spacing:normal}
-  .snav{padding:12px 16px}
-  /* デスクトップの104pxのままだと、戻るリンクに押されて中央からずれ
-     右端まで迫るため、狭い画面では縮める */
-  .snav-logo img{height:56px}
-  .snav-back{font-size:10.5px;white-space:nowrap}
-      .snav-cart{white-space:nowrap;padding:6px 12px;font-size:11px;gap:6px;min-height:44px}
-  .snav-cart b{width:18px;height:18px;font-size:11px}
-  .welcome-en{letter-spacing:.04em;font-size:11px}
-  .welcome-title{letter-spacing:.02em}
-  .products-grid{gap:34px}
-  .pdp-row{gap:10px}
-  .products-count{letter-spacing:.04em}
-  .buy-cta{width:100%;letter-spacing:.02em;text-indent:.12em}
-  .br-sp{display:inline}
-  .buy-note .sep{display:none}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .welcome-scroll span::after{animation:none}
-  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-}
-
-/* ===== 特定商取引法に基づく表記 ===== */
-.tk{max-width:820px;margin:0 auto;padding:56px var(--pad) 72px}
-.tk-title{font-family:var(--mincho);font-weight:800;font-size:clamp(22px,4.4vw,30px);letter-spacing:.02em;margin:0 0 10px}
-.tk-lead{font-size:13.5px;line-height:1.9;color:var(--mute);margin:0 0 34px}
-.tk-list{margin:0;border-top:1px solid rgba(43,42,38,.16)}
-.tk-list>div{display:grid;grid-template-columns:200px 1fr;gap:0 24px;padding:16px 0;border-bottom:1px solid rgba(43,42,38,.16)}
-.tk-list dt{font-size:13px;letter-spacing:normal;font-weight:500;color:var(--mute);margin:0}
-.tk-list dd{margin:0;font-size:14px;line-height:1.9}
-.tk-list dd p{margin:0 0 8px}
-.tk-list dd p:last-child{margin:0}
-.tk-list dd small{display:block;margin-top:6px;font-size:12px;color:var(--mute);line-height:1.8}
-.tk-pending{
-  display:inline-block;font-size:11.5px;letter-spacing:.02em;
-  padding:3px 9px;border:1px dashed var(--hair);color:var(--mute);
-  border-radius:2px;background:rgba(217,164,4,.07)
-}
-.tk-note{
-  margin:34px 0 0;padding:18px 20px;font-size:12.5px;line-height:1.9;
-  border:1px solid rgba(43,42,38,.16);background:rgba(43,42,38,.03);color:var(--mute)
-}
-@media (max-width:600px){
-  .tk{padding:36px var(--pad) 56px}
-  .tk-list>div{grid-template-columns:1fr;gap:6px}
-  .tk-list dt{font-size:12px}
-}
-.tk-pending--own{border-style:solid;border-color:rgba(43,42,38,.28);color:var(--mute);background:rgba(43,42,38,.04)}
-
-/* 商品ページの3点訴求（tshirt.html） */
-.pdp-points{
-  max-width:1080px;margin:0 auto;padding:0 var(--pad) 96px;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
-}
-.pdp-points>div{border-top:1px solid rgba(43,42,38,.16);padding-top:22px}
-.pdp-points h3{
-  font-family:var(--mincho);font-weight:800;font-size:19px;
-  letter-spacing:normal;margin:0 0 12px;
-}
-.pdp-points p{font-size:14px;line-height:2;color:var(--mute);margin:0}
-.pdp-points strong{color:var(--char);font-weight:500}
-@media (max-width:900px){
-  .pdp-points{grid-template-columns:1fr;gap:28px;padding-bottom:72px}
-}
-
-/* クラファン終了後の支援の節（2026-10-16 げんきさん「商店ページも揃えて」）。トップの支援の節と同じ青地・3つの数字にそろえる */
-.buy{background:#0756A6;border-top:0;color:#fff}
-.buy-eyebrow{color:#fff;opacity:.8}
-.buy h2{color:#fff;word-break:auto-phrase}
-.buy-stats{
-  margin:34px auto 0;max-width:720px;display:grid;grid-template-columns:1.7fr 1fr 1fr;
-  border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);
-}
-.buy-stats>div{padding:20px 8px}
-.buy-stats>div+div{border-left:1px solid rgba(255,255,255,.35)}
-.buy-stats dt{font-size:11px;letter-spacing:.1em;opacity:.85}
-.buy-stats dd{margin-top:8px;font-size:clamp(24px,4vw,42px);font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap}
-.buy-stats dd small{margin-left:3px;font-size:.38em;font-weight:700}
-.buy-body{color:#fff;font-weight:400;line-height:2;word-break:auto-phrase}
-.buy-cta{background:#fff;color:#0756A6;font-weight:700;transition:background .3s,color .3s}
-.buy-cta:hover{background:#F05A24;color:#fff;opacity:1}
-.buy-note{color:rgba(255,255,255,.75)}
-@media (max-width:600px){
+@media (max-width:640px){
+  .storehead{padding-top:28px}
+  .products{padding:32px 0 84px}
+  .products-grid{grid-template-columns:1fr;gap:44px}
+  .buy{padding:80px 20px 76px}
+  .buy-eyebrow{font-size:12px;letter-spacing:.04em}
   .buy-stats{grid-template-columns:1fr 1fr}
   .buy-stats>div:first-child{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.35)}
   .buy-stats>div:nth-child(2){border-left:0}
   .buy-stats dd{font-size:30px}
   .buy-stats>div:first-child dd{font-size:38px}
   .buy-body{text-align:left}
+  .buy-cta{width:100%;padding:0 22px}
+  .br-sp{display:inline}
+  .pdp{padding:28px 0 80px}
+  .pdp-price{font-size:30px}
+  .pdp-story{padding-top:72px}
+  .tk{padding:36px 0 84px}
+  .tk-list>div{grid-template-columns:1fr;gap:4px}
 }
 
-/* 2026-11 サイト共通のヘッダーに合わせる。地の色は無彩色、文字は13px以上 */
-.site-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #eaeaea}
-.site-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1240px,calc(100% - 48px));height:76px;margin:0 auto;position:relative}
-.site-logo{display:block;flex:none}
-.site-logo img{display:block;width:auto;height:56px}
-.site-header .site-nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
-.site-header .site-nav a{position:relative;color:#111;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none}
-.site-header .site-nav a:not(.nav-contact)::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:#0756A6;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
-.site-header .site-nav a:not(.nav-contact):hover::after,.site-header .site-nav a[aria-current="page"]::after{transform:scaleX(1)}
-.site-header .site-nav .nav-contact{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#0756A6;color:#fff}
-.storehead-crumb,.sfooter-links,.sfooter-note,.sfooter-addr,.buy-note,.card-meta,.card-price small{font-size:13px}
-.storehead-crumb,.sfooter-links a,.sfooter-note,.sfooter-addr,.card-meta,.card-price small{color:#444}
-.buy-note{color:#fff}
-@media (max-width:960px){
-  .site-header{position:static}
-  .site-header-inner{flex-wrap:wrap;height:auto;padding:8px 0 10px;gap:6px 16px;width:calc(100% - 32px)}
-  .site-logo img{height:46px}
-  .site-header .site-nav{flex:1 1 100%;flex-wrap:wrap;gap:0 12px;order:3}
-  .site-header .site-nav a{font-size:13px;padding:8px 0;font-feature-settings:"palt"}
-  .site-header .site-nav a:not(.nav-contact)::after{bottom:2px}
-  .site-header .site-nav .nav-contact{position:absolute;top:4px;right:0;min-height:40px;padding:0 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }

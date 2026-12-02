@@ -1,7 +1,6 @@
 /* 全ページ共通の見た目（トップの試し版に合わせる）。生成: ~/Documents/摂津サウナ/scripts/build_sitewide.py */
 :root{--k-blue:#0756A6;--k-deep:#06478a;--k-navy:#052f5c;--k-orange:#F05A24;--k-ink:#111}
 body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif!important}
-html{overflow-x:clip}
 body.k-flow{padding-top:84px}
 
 /* 見出しは太く、まっすぐ */
@@ -30,7 +29,7 @@ main .btn,main .button{border-radius:0!important;font-weight:900}
 .k-ft-logo{display:block;width:300px;max-width:100%;height:auto;filter:brightness(0) invert(1)}
 .k-ft small{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#fff}
 .k-ft ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:0;padding:0}
-.k-ft ul a{color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s}
+.k-ft ul a{word-break:keep-all;overflow-wrap:anywhere;color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s}
 .k-cr{text-align:center;font-size:12px;margin-top:56px;font-weight:700;color:#fff}
 
 @media (hover:hover) and (pointer:fine){
@@ -48,5 +47,6 @@ main .btn,main .button{border-radius:0!important;font-weight:900}
   .k-join{padding:11px 22px;font-size:15px}
   .k-ft-in{grid-template-columns:1fr}
   .k-ft-logo{width:240px}
+  .k-ft ul{gap:6px 16px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.k-join,.k-join::before,.k-tag,.k-ft ul a{transition:none}}

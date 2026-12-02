@@ -38,13 +38,13 @@
   <!-- FAQの構造化データ。本文のdl要素と文言を一致させること（食い違うとGoogleに無視される） -->
   <style>
   :root{
-    --blue:#0756A6; --blue-deep:#06478a; --ink:#111; --body:#3d4652; --mut:#6b7480;
-    --line:#e3e7ec; --orange:#F05A24; --paper:#f4f6f8;
-    --sans:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    --blue:#0756A6; --blue-deep:#06478a; --navy:#052f5c; --ink:#111; --body:#3d4652; --mut:#6b7480;
+    --line:#e3e7ec; --orange:#F05A24; --paper:#f2f5f8;
+    --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:clip}
   img{display:block;max-width:100%}
   h1,h2,h3,p,dt,dd,summary,b,span,li,.card-more{word-break:auto-phrase;text-wrap:pretty}
   h1,h2,h3,.card-h{text-wrap:balance}
@@ -75,9 +75,9 @@
   .intro-bg{position:absolute;inset:0;background:url(../assets/ir/enkai-crowd2.webp) center/cover no-repeat}
   .intro-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,120,190,.86),rgba(7,86,166,.94))}
   .intro-text{position:relative;z-index:2;max-width:780px;margin:0 auto;text-align:center}
-  .intro h2{font-size:clamp(24px,3vw,38px);line-height:1.5;letter-spacing:.06em}
+  .intro h2{font-size:clamp(24px,3.2vw,40px);font-weight:900;line-height:1.45;letter-spacing:.04em}
   .intro p{font-size:clamp(15px,1.25vw,17px);line-height:2.15;letter-spacing:.06em;margin:28px auto 0;max-width:30em;text-wrap:balance}
-  .float{position:absolute;z-index:1;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.22);opacity:0;transition:opacity 1.1s ease;will-change:transform}
+  .float{position:absolute;z-index:1;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.22);opacity:0;transition:opacity 1.1s ease;will-change:transform}
   .float.in{opacity:.95}
   .float img{width:100%;height:100%;object-fit:cover}
   .f1{width:240px;height:170px;left:2.5%;top:16%}
@@ -87,83 +87,79 @@
   .f5{display:none}
 
   /* section heading */
-  .sec{padding:120px 20px}
-  .wrap{max-width:1180px;margin:0 auto}
-  .sec-h{font-size:clamp(26px,3.2vw,42px);font-weight:700;color:var(--blue);letter-spacing:.04em;line-height:1.4}
-  .sec-lead{color:var(--body);margin-top:14px;font-size:15px}
+  .sec{padding:110px 0}
+  .wrap{width:min(1120px,100% - 48px);margin:0 auto}
+  .sec-h{font-size:clamp(26px,3.6vw,44px);font-weight:900;color:var(--ink);letter-spacing:.02em;line-height:1.35}
+  .sec-lead{display:inline-block;background:var(--blue);color:#fff;font-size:clamp(13px,1.3vw,15px);font-weight:900;line-height:1.6;padding:7px 22px;margin:14px 0 0 6px;word-break:keep-all;overflow-wrap:anywhere}
 
   /* cards */
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
-  .card{position:relative;aspect-ratio:7/10;border-radius:20px;overflow:hidden;color:#fff;cursor:pointer;transform:translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+  .card{position:relative;aspect-ratio:7/10;overflow:hidden;color:#fff;cursor:pointer;transform:translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
   .card.in{transform:none;opacity:1}
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-  .card:hover img{transform:scale(1.05)}
   .card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,86,166,.82) 0%,rgba(7,86,166,.35) 34%,rgba(7,86,166,0) 60%)}
   .card-t{position:absolute;z-index:2;left:22px;right:22px;top:22px}
   .card-k{font-size:12px;letter-spacing:.14em;font-weight:600;opacity:.9}
-  .card-h{font-size:clamp(16px,1.35vw,19px);font-weight:700;line-height:1.55;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
+  .card-h{font-size:clamp(17px,1.45vw,20px);font-weight:900;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
   .sec-h,.intro h2{word-break:keep-all;overflow-wrap:anywhere}
   .num-v{white-space:nowrap}
-  .card-plus{position:absolute;z-index:3;right:16px;bottom:16px;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .3s}
+  .card-plus{position:absolute;z-index:3;right:16px;bottom:16px;width:38px;height:38px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:900;line-height:1;transition:transform .3s}
   .card-more{position:absolute;inset:0;z-index:2;background:rgba(7,86,166,.94);padding:26px 22px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.9;opacity:0;transition:opacity .35s}
   .card.open .card-more{opacity:1}
   .card-t{transition:opacity .3s}
   .card.open .card-t{opacity:0}
   .card.open .card-plus{transform:rotate(45deg)}
-  .card-more b{font-size:17px;margin-bottom:10px;display:block}
+  .card-more b{font-size:17px;font-weight:900;margin-bottom:10px;display:block}
+  .card img.face{object-position:center 30%}
   .note{font-size:12px;color:var(--mut);text-align:right;margin-top:14px}
 
   /* numbers band */
-  .nums{background:var(--blue);color:#fff;padding:110px 20px 120px;position:relative;overflow:hidden}
-  .nums .sec-h{color:#fff}
-  .num-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;row-gap:56px}
-  .num{text-align:center;padding:0 16px;border-left:1px solid rgba(255,255,255,.4)}
-  .num:nth-child(3n+1){border-left:none}
-  .num-k{font-size:13px;font-weight:600;letter-spacing:.08em}
-  .num-v{font-weight:300;font-size:clamp(54px,6.4vw,96px);line-height:1.1;margin-top:10px;letter-spacing:-.01em;font-feature-settings:"tnum"}
-  .num-v small{font-size:.32em;font-weight:500;margin-left:4px}
-  .num-s{font-size:12px;opacity:.85;margin-top:6px}
+  .nums{background:#fff;color:var(--body);padding:110px 0;position:relative;overflow:hidden}
+  .num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px;margin-top:52px}
+  .num{min-width:0}
+  .num-k{font-size:15px;font-weight:900;color:var(--ink);line-height:1.5}
+  .num-v{font-weight:900;color:var(--blue);font-size:clamp(40px,4.6vw,62px);line-height:1.05;margin-top:6px;letter-spacing:0;font-feature-settings:"tnum"}
+  .num-v small{font-size:.42em;font-weight:900;margin-left:3px;color:var(--ink)}
+  .num-v small.m{font-size:1em;margin-left:0;color:inherit}
+  .num-s{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:4px}
   .nums-photo{position:absolute;right:-40px;top:-60px;width:360px;height:250px;border-radius:18px;overflow:hidden;opacity:.18}
 
   .ft{padding:40px 20px;text-align:center;font-size:12px;color:var(--mut)}
 
 
   /* why */
-  .why{position:relative;padding:130px 20px 150px;background:#fff;overflow:hidden}
+  .why{position:relative;padding:110px 0;background:#fff;overflow:hidden}
   .why-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
   .why-photo{position:relative}
-  .why-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
-  .why-photo .sub{position:absolute;right:-28px;bottom:-48px;width:46%;aspect-ratio:1/1;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.18);object-fit:cover}
-  .why-k{font-size:clamp(15px,1.3vw,18px);font-weight:700;color:var(--blue);letter-spacing:.1em}
-  .why-pro{font-size:clamp(16px,1.5vw,19px);font-weight:700;color:var(--ink);margin-top:14px;line-height:1.7}
+  .why-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .why-photo .sub{position:absolute;right:-28px;bottom:-48px;width:46%;aspect-ratio:1/1;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.18);object-fit:cover;object-position:center 15%}
+  .why-k{font-size:clamp(14px,1.2vw,16px);font-weight:900;color:var(--blue);letter-spacing:.06em}
+  .why-pro{font-size:clamp(16px,1.5vw,19px);font-weight:900;color:var(--ink);margin-top:14px;line-height:1.7}
   .faq details p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-  .why h2{font-size:clamp(26px,3vw,40px);line-height:1.5;margin-top:12px;word-break:keep-all;overflow-wrap:anywhere}
+  .why h2{font-size:clamp(26px,3.6vw,44px);font-weight:900;color:var(--ink);line-height:1.35;letter-spacing:.02em;margin-top:12px;word-break:keep-all;overflow-wrap:anywhere}
   .why p{color:var(--body);margin-top:22px;font-size:16px;line-height:2.05}
-  .why .def{margin-top:30px;padding:22px 24px;background:var(--paper);border-radius:14px;font-size:15px;line-height:1.95;color:var(--body)}
-  .why .def b{color:var(--blue);display:block;font-size:16px;margin-bottom:4px}
+  .why .def{margin-top:30px;padding:22px 24px;background:var(--paper);font-size:15px;line-height:1.95;color:var(--body)}
+  .why .def b{color:var(--blue);display:block;font-size:16px;font-weight:900;margin-bottom:4px}
 
   /* place (hisuchi facilities) */
-  .place{background:var(--paper);padding:120px 20px 0;position:relative}
+  .place{background:var(--paper);padding:110px 0 0;position:relative}
   .fac{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-  .fac div{background:#fff;border-radius:16px;padding:26px 24px 24px}
-  .fac div::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--blue);margin-bottom:14px}
-  .fac b{display:block;font-size:18px;letter-spacing:.04em}
+  .fac div{background:#fff;padding:24px 24px 22px}
+  .fac b{display:block;font-size:18px;font-weight:900;color:var(--ink);letter-spacing:.02em}
   .fac span{display:block;color:var(--body);font-size:14px;margin-top:6px;line-height:1.8}
-  .fac div:nth-child(1)::before{background:var(--orange)}
   .place-figs{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:56px;position:relative;z-index:2;transform:translateY(80px)}
-  .place-figs figure{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.16)}
-  .place-figs img{width:100%;height:340px;object-fit:cover}
+  .place-figs figure{overflow:hidden;background:#fff}
+  .place-figs img{width:100%;height:340px;object-fit:contain;padding:12px;background:#fff}
   .place-figs figcaption{font-size:12px;color:var(--mut);padding:10px 16px}
   .place + .nums{padding-top:190px}
 
   /* enkai gallery */
-  .enkai{padding:130px 0 120px;overflow:hidden}
-  .enkai .wrap{padding:0 20px}
-  .enkai-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  .enkai{padding:110px 0;overflow:hidden}
+  .enkai-head{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:end}
   .enkai-head p{color:var(--body);font-size:16px;line-height:2}
   .enkai-txt p+p{margin-top:14px}
   .strip{margin-top:52px;display:flex;gap:16px;width:max-content;animation:marq 70s linear infinite}
-  .strip img{height:300px;width:auto;border-radius:14px;object-fit:cover}
+  .strip img{height:300px;width:auto;object-fit:cover}
   @keyframes marq{to{transform:translateX(-50%)}}
   .enkai .note{max-width:1180px;margin:14px auto 0;padding:0 20px}
   /* section silhouettes */
@@ -267,45 +263,45 @@
   }
 
   /* timeline */
-  .tl{background:var(--blue);color:#fff;padding:120px 20px}
+  .tl{background:var(--blue);color:#fff;padding:110px 0}
   .tl .sec-h{color:#fff}
   .tl-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:60px;position:relative}
   .tl-list::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.3)}
   .tl-fill{position:absolute;left:0;right:0;top:9px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
   .tl.in .tl-fill{transform:scaleX(.6)}
   .tl-list li{position:relative;padding-top:38px;padding-right:18px}
-  .tl-list li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+  .tl-list li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
   .tl-list li.next::before{background:var(--blue);border:2px solid #fff}
-  .tl-d{font-size:clamp(22px,2.2vw,30px);font-weight:300;letter-spacing:.02em}
+  .tl-d{font-size:clamp(22px,2.2vw,30px);font-weight:900;letter-spacing:.02em;line-height:1.3}
   .tl-t{font-size:14px;line-height:1.8;margin-top:8px;opacity:.95}
 
   /* youth */
-  .youth{padding:130px 20px}
+  .youth{padding:110px 0}
   .youth-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
   .youth-photo{position:sticky;top:100px}
-  .youth-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
-  .gain{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
-  .gain li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:12px}
-  .gain .n{font-size:28px;font-weight:300;color:var(--blue);line-height:1.1}
-  .gain b{font-size:18px;display:block;line-height:1.5}
+  .youth-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+  .gain{list-style:none;margin-top:36px;display:grid;gap:8px}
+  .gain li{background:var(--paper);padding:20px 24px}
+  .gain b{font-size:18px;font-weight:900;color:var(--ink);display:block;line-height:1.5}
   .gain span{color:var(--body);font-size:15px;display:block;margin-top:6px;line-height:1.9}
-  .btn{display:inline-block;margin-top:34px;background:var(--blue);color:#fff;padding:15px 30px;border-radius:999px;font-weight:700;letter-spacing:.06em}
-  .btn:hover{background:var(--blue-deep)}
-  .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn{display:inline-block;margin-top:34px;background:var(--blue);color:#fff;padding:14px 36px;font-weight:900;letter-spacing:.06em;position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .3s,color .3s}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .btn.o{background:var(--orange)}
+  .btn.ghost{background:#fff;color:var(--blue)}
+  .btn.ghost::before{background:var(--orange)}
 
   /* ways */
-  .ways{background:var(--paper);padding:120px 20px}
+  .ways{background:var(--paper);padding:110px 0}
   .way-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
-  .way{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-  .way:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-  .way img{width:100%;height:220px;object-fit:cover;object-position:50% 30%}
+  .way{background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .way img{width:100%;height:220px;object-fit:cover;object-position:50% 20%;transition:transform .5s}
   .way-b{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
-  .way-k{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.14em}
-  .way h3{font-size:20px;margin-top:6px;line-height:1.5}
+  .way-k{font-size:12.5px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+  .way h3{font-size:20px;font-weight:900;color:var(--ink);margin-top:6px;line-height:1.45}
   .way p{color:var(--body);font-size:14px;margin-top:10px;line-height:1.9;flex:1}
   .way .way-k{flex:none;margin-top:0}
-  .way img.way-icon{object-fit:contain;background:#F4F3F1;padding:8px 0}
-  .way-go{margin-top:18px;font-weight:700;color:var(--blue);font-size:14px}
+  .way img.way-icon{object-fit:contain;background:#f3f4f1;padding:8px 0}
+  .way-go{margin-top:18px;align-self:flex-start;font-weight:900;color:var(--blue);font-size:14px;border-bottom:2px solid currentColor;transition:color .25s,letter-spacing .25s}
   .ex{margin-top:56px;background:#fff;border-radius:20px;padding:34px 36px;display:grid;grid-template-columns:240px 1fr;gap:32px}
   .ex h3{font-size:18px;color:var(--blue);line-height:1.6}
   .ex dl{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px}
@@ -313,24 +309,23 @@
   .ex dd{color:var(--body);font-size:14px;line-height:1.8;margin-top:2px}
 
   /* faq */
-  .faq{padding:120px 20px}
-  .faq-list{margin-top:40px;border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;cursor:pointer;padding:24px 48px 24px 0;font-weight:700;font-size:17px;position:relative}
+  .faq{padding:110px 0}
+  .faq-list{margin-top:36px;max-width:860px}
+  .faq details{background:var(--paper);margin-top:8px}
+  .faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 20px;font-weight:900;font-size:16px;color:var(--ink);position:relative;transition:background-color .25s,color .25s}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:26px;color:var(--blue);font-weight:300;transition:transform .3s}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq details p{color:var(--body);padding:0 0 26px;font-size:15px;line-height:2}
+  .faq summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .faq details p{color:var(--body);padding:0 20px 18px;font-size:15px;line-height:1.95}
 
   /* contact */
-  .contact{position:relative;color:#fff;padding:130px 20px;text-align:center;overflow:hidden}
+  .contact{position:relative;color:#fff;padding:110px 0;text-align:center;overflow:hidden}
   .contact-bg{position:absolute;inset:0;background:url(../assets/ir/y-crowd2.webp) center/cover}
   .contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,86,166,.9),rgba(6,71,138,.95))}
   .contact .wrap{position:relative}
-  .contact h2{font-size:clamp(26px,3vw,40px);line-height:1.5}
+  .contact h2{font-size:clamp(26px,3.6vw,44px);font-weight:900;line-height:1.4;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
   .contact p{margin-top:16px;font-size:16px}
-  .contact .btn{background:#fff;color:var(--blue);margin:36px 8px 0}
-  .contact .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  .contact .btn{margin:36px 8px 0}
   .contact .mail{margin-top:26px;font-size:14px;opacity:.9}
 
   .ft{padding:56px 20px 40px;font-size:13px;color:var(--body);text-align:left}
@@ -340,10 +335,10 @@
   .ft-c{margin-top:30px;color:var(--mut);font-size:12px}
 
   /* business */
-  .biz{padding:130px 20px;background:#fff;position:relative;overflow:hidden}
+  .biz{padding:110px 0;background:#fff;position:relative;overflow:hidden}
   .biz-top{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
   .biz-top-solo{grid-template-columns:minmax(0,720px)}
-  .biz-lead{color:var(--body);font-size:16px;line-height:2.05;margin-top:22px}
+  .biz-lead{color:var(--body);font-size:16px;line-height:2;margin-top:24px}
   .biz-photo{position:relative}
   .biz-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
   .biz-photo .sub{position:absolute;left:-30px;bottom:-44px;width:44%;aspect-ratio:3/4;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.18);object-fit:cover}
@@ -351,22 +346,20 @@
   .logo-scatter{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 14px;align-content:center}
   .logo-scatter span{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border:1px dashed #c9ced6;border-radius:14px;color:var(--mut);font-size:13px;background:#fff}
   .logo-scatter span:nth-child(odd){transform:translateY(10px)}
-  .biz-k{font-size:clamp(20px,2.1vw,28px);letter-spacing:.08em}
-  .merit-who{margin-top:110px;font-size:clamp(15px,1.3vw,18px);font-weight:700;color:var(--blue);letter-spacing:.1em}
-  .merit-who + .merit{margin-top:18px}
-  .merit{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:110px}
-  .merit div{border-top:1px solid var(--line);padding-top:24px}
-  .merit .n{font-size:48px;font-weight:300;color:var(--blue);line-height:1}
-  .merit .k{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut);margin-top:14px}
-  .merit b{display:block;font-size:20px;margin-top:6px;line-height:1.5}
-  .merit p{color:var(--body);font-size:15px;line-height:1.95;margin-top:8px}
+  .biz-k{font-size:clamp(18px,1.8vw,22px);color:var(--ink);letter-spacing:.04em}
+  .merit-who{margin-top:96px;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:.04em}
+  .merit-who + .merit{margin-top:16px}
+  .merit{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blue);color:#fff;margin-top:110px}
+  .merit div{padding:34px 32px 38px}
+  .merit div+div{border-left:1px solid rgba(255,255,255,.3)}
+  .merit .k{font-size:13px;font-weight:700;color:#cfe0f3}
+  .merit b{display:block;font-size:22px;font-weight:900;margin-top:6px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .merit p{color:#e8f0f9;font-size:14.5px;line-height:1.8;margin-top:14px}
   .biz .ex{background:var(--paper);margin-top:64px}
-  .flow{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:f}
-  .flow li{list-style:none;position:relative;background:var(--blue);color:#fff;padding:26px 28px 26px 34px;font-weight:700;font-size:17px;line-height:1.6;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
-  .flow li:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:14px 0 0 14px}
-  .flow li:nth-child(2){background:#0b63b8}
-  .flow li:nth-child(3){background:#1170c8}
-  .flow li span{display:block;font-size:12px;letter-spacing:.14em;opacity:.85;font-weight:600}
+  .flow{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:f}
+  .flow li{list-style:none;position:relative;background:var(--paper);color:var(--ink);padding:22px 24px;font-weight:900;font-size:17px;line-height:1.6}
+  .flow li+li::before{content:"";position:absolute;left:-30px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:14px solid var(--blue)}
+  .flow li span{display:block;font-size:12px;letter-spacing:.08em;color:var(--blue);font-weight:900}
   .biz-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
   .biz-foot p{color:var(--body);font-size:14px}
   .biz-foot .btn{margin-top:0}
@@ -375,8 +368,9 @@
     .biz-top{grid-template-columns:1fr;gap:40px}
     .biz-photo .sub{left:-8px}
     .merit{grid-template-columns:1fr;margin-top:80px}
-    .flow{grid-template-columns:1fr;gap:8px}
-    .flow li,.flow li:first-child{clip-path:none;border-radius:12px}
+    .merit div+div{border-left:0;border-top:1px solid rgba(255,255,255,.3)}
+    .flow{grid-template-columns:1fr;gap:36px}
+    .flow li+li::before{left:50%;top:-30px;margin:0 0 0 -10px;border:10px solid transparent;border-top:14px solid var(--blue)}
     .why-grid,.youth-grid,.enkai-head{grid-template-columns:1fr;gap:40px}
     .why-photo .sub{right:-8px}
     .fac{grid-template-columns:repeat(2,1fr)}
@@ -400,24 +394,36 @@
     .intro-text{order:0;width:100%;margin-bottom:26px}
     .float,.f1,.f2,.f3,.f4,.f5{position:relative;inset:auto;order:1;display:block;width:calc(50% - 5px);height:auto;aspect-ratio:4/3;opacity:1}
     .f5{display:none}
-    .sec{padding:90px 16px}
+    .sec{padding:84px 0}
+    .btn{padding:12px 22px}
     .cards{grid-template-columns:1fr;gap:18px}
     .card{aspect-ratio:4/3}
-    .num-grid{grid-template-columns:1fr 1fr;row-gap:40px}
+    .num-grid{grid-template-columns:1fr 1fr;gap:28px 12px}
     .way-grid,.ex dl{grid-template-columns:1fr}
-    .fac{grid-template-columns:1fr 1fr;gap:12px}
+    .fac{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .fac div{padding:18px 16px}
     .fac b{font-size:16px}
     .place-figs img{height:220px}
     .strip img{height:200px}
-    .why,.enkai,.youth,.faq,.contact,.ways,.tl,.biz{padding-top:90px;padding-bottom:90px}
-    .num{border-left:none}
-    .num-v{font-size:clamp(38px,11vw,56px)}
+    .why,.enkai,.youth,.faq,.contact,.ways,.tl,.biz,.nums,.place{padding-top:84px;padding-bottom:84px}
+    .num-v{font-size:clamp(34px,9vw,44px)}
     .float{transform:none!important}
+  }
+  @media (max-width:400px){.fac{grid-template-columns:1fr}}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover::before{transform:scaleX(1)}
+    .btn:hover{color:#fff;box-shadow:0 14px 28px rgba(5,47,92,.3)}
+    .card:hover{translate:0 -6px;box-shadow:0 18px 36px rgba(5,47,92,.22);transition-delay:0s!important}
+    .card:hover img{transform:scale(1.05)}
+    .way:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(5,47,92,.16)}
+    .way:hover img{transform:scale(1.05)}
+    .way:hover .way-go{color:var(--orange);letter-spacing:.06em}
+    .faq summary:hover{background:#e3ecf6;color:var(--blue)}
   }
   @media (prefers-reduced-motion:reduce){
     .hero-bg,.hero-kicker,.hero-name{animation:none;opacity:1;transform:none}
     .card{opacity:1;transform:none}
+    .btn,.btn::before,.card,.card img,.way,.way img,.way-go,.faq summary,.faq summary::after{transition:none}
     .float{opacity:.95}
     .strip{animation:none;overflow-x:auto;width:auto}
   }
@@ -425,7 +431,7 @@
 <style>
   .prog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
   .prog figure{margin:0}
-  .prog img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+  .prog img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .prog figcaption{font-size:14px;margin-top:10px;opacity:.95}
   @media (max-width:900px){.hero-bg{background-image:url(../assets/ir/y-site-may-1100.webp)!important}}
   @media (max-width:600px){.prog{grid-template-columns:1fr}}
@@ -435,7 +441,7 @@
   .hero2-stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
   .hero2-layer{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
   .hero2-layer.now{background-image:url(../assets/ir/y-site-may.webp);background-position:center 45%;transform:scale(calc(1.06 - var(--p,0) * .06))}
-  .hero2-layer.next{background-image:url(../assets/hisuchi-shu.webp);background-position:center 45%;clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0);transform:scale(calc(1.08 - var(--p,0) * .08))}
+  .hero2-layer.next{background-image:url(../assets/ir/enkai-crowd2.webp);background-position:center 55%;clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0);transform:scale(calc(1.08 - var(--p,0) * .08))}
   .hero2-shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 50%,rgba(4,40,90,.4),rgba(4,40,90,0) 75%),linear-gradient(180deg,rgba(4,40,90,.15) 0%,rgba(4,40,90,.06) 45%,rgba(0,0,0,.42) 100%)}
   .hero2 .hero-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
   .hero2-line{margin-top:22px;font-size:clamp(15px,1.6vw,21px);font-weight:700;letter-spacing:.1em;text-shadow:0 2px 14px rgba(0,0,0,.5);opacity:var(--p2,0);transform:translateY(calc((1 - var(--p2,0)) * 14px))}
@@ -443,23 +449,23 @@
   .hero2 .hero-cap span{display:block;transition:opacity .3s}
   .hero2 .c-next{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:var(--p3,0)}
   .hero2 .c-now{opacity:calc(1 - var(--p3,0))}
-  @media (max-width:900px){.hero2-layer.now{background-image:url(../assets/ir/y-site-may-1100.webp)}.hero2-layer.next{background-image:url(../assets/hisuchi-shu-1100.webp)}}
+  @media (max-width:900px){.hero2-layer.now{background-image:url(../assets/ir/y-site-may-1100.webp)}.hero2-layer.next{background-image:url(../assets/ir/enkai-crowd2.webp)}}
   @media (max-width:600px){.hero2 .hero-cap{left:16px}}
   @media (prefers-reduced-motion:reduce){.hero2{height:auto}.hero2-stage{position:relative}.hero2-layer.next{clip-path:none}.hero2-line,.hero2 .c-next{opacity:1}.hero2 .c-now{opacity:0}}
 </style>
 <style>
-  .vision{padding:120px 20px}
-  .vis{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  .vis li{border-top:3px solid var(--blue);padding-top:22px}
-  .vis li:first-child{border-top-color:var(--orange)}
-  .vis .n{font-size:44px;font-weight:300;color:var(--blue);line-height:1}
-  .vis b{display:block;font-size:20px;margin-top:12px;line-height:1.5}
-  .vis p{color:var(--body);font-size:15px;line-height:1.95;margin-top:8px}
+  .vision{padding:110px 0}
+  .vis{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+  .vis li{border-top:4px solid var(--line);padding-top:20px}
+  .vis li.em{border-top-color:var(--blue)}
+  .vis b{display:block;font-size:21px;font-weight:900;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .vis li.em b{color:var(--blue)}
+  .vis p{color:var(--body);font-size:15px;line-height:1.9;margin-top:10px}
   .place{padding-bottom:110px}
   .place-figs{transform:none}
   .place + .nums{padding-top:110px}
   @media (max-width:1000px){.vis{grid-template-columns:1fr;gap:28px}}
-  @media (max-width:600px){.vision{padding:90px 16px}}
+  @media (max-width:600px){.vision{padding:84px 0}}
 </style>
 <style id="gnav-css">html{scroll-padding-top:72px}
 .hd .gnav{display:flex;align-items:center;gap:8px;height:100%}
@@ -514,14 +520,14 @@
 <section class="hero2" id="top" aria-label="NEXT SETTSU ALLIANCE">
   <div class="hero2-stage">
     <div class="hero2-layer now" role="img" aria-label="草の生えた避ス地の建設予定地。奥に新幹線の高架（2026年5月）"></div>
-    <div class="hero2-layer next" role="img" aria-label="避ス地の完成イメージ。屋上の芝生や中庭に人が集まる"></div>
+    <div class="hero2-layer next" role="img" aria-label="建設予定地で開いた縁会の会場。キッチンカーやテントが並び、人でにぎわう（2026年10月）"></div>
     <div class="hero2-shade" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="hero-kicker">摂津に、まだない景色を。</p>
       <h1 class="hero-name">NEXT SETTSU<br>ALLIANCE</h1>
       <p class="hero2-line">2027年7月、ここに避ス地ができます</p>
     </div>
-    <p class="hero-cap"><span class="c-now">いま　避ス地の建設予定地（2026年5月）</span><span class="c-next">避ス地の完成イメージ（2027年7月完成予定）</span></p>
+    <p class="hero-cap"><span class="c-now">いま　避ス地の建設予定地（2026年5月）</span><span class="c-next">建設予定地で開いた縁会（2026年10月）</span></p>
   </div>
 </section>
 
@@ -542,11 +548,11 @@
   <div class="wrap">
     <p class="why-k">NSAが目指すこと</p>
     <h2 class="sec-h" style="margin-top:12px">摂津に<wbr>まだない景色を<br>みんなで<wbr>つくる</h2>
-    <ol class="vis">
-      <li><span class="n">01</span><b>人が集まる居場所をつくる</b><p>サウナをきっかけに、日常から少し離れて人とつながれる居場所「避ス地」を、新幹線の車両基地のそばにつくります。</p></li>
-      <li><span class="n">02</span><b>若者の「やってみたい」を形にする</b><p>興味の近い仲間で小さく始め、企業や地域の人と一緒に企画を動かして、次の仲間を迎えます。</p></li>
-      <li><span class="n">03</span><b>摂津から、全国へつなぐ</b><p>摂津で生まれたつながりとやり方を、同じ課題を抱える全国の地域へ広げていきます。</p></li>
-    </ol>
+    <ul class="vis">
+      <li><b>人が集まる居場所をつくる</b><p>サウナをきっかけに、日常から少し離れて人とつながれる居場所「避ス地」を、新幹線の車両基地のそばにつくります。</p></li>
+      <li><b>若者の「やってみたい」を<wbr>形にする</b><p>興味の近い仲間で小さく始め、企業や地域の人と一緒に企画を動かして、次の仲間を迎えます。</p></li>
+      <li class="em"><b>摂津から、<wbr>全国へつなぐ</b><p>摂津で生まれたつながりとやり方を、同じ課題を抱える全国の地域へ広げていきます。</p></li>
+    </ul>
   </div>
 </section>
 
@@ -613,8 +619,8 @@
       <div class="num"><p class="num-k">支援総額</p><p class="num-v"><span data-count="1074">1,074</span><small>万円</small></p><p class="num-s">目標1,000万円</p></div>
       <div class="num"><p class="num-k">目標の達成率</p><p class="num-v"><span data-count="107">107</span><small>%</small></p><p class="num-s">2026年10月15日 終了</p></div>
       <div class="num"><p class="num-k">縁会の準備期間</p><p class="num-v"><span data-count="38">38</span><small>日</small></p><p class="num-s">2026年10月12日 開催</p></div>
-      <div class="num"><p class="num-k">避ス地の着工</p><p class="num-v">2026<small>.12</small></p><p class="num-s">予定</p></div>
-      <div class="num"><p class="num-k">避ス地の完成</p><p class="num-v">2027<small>.07</small></p><p class="num-s">予定</p></div>
+      <div class="num"><p class="num-k">避ス地の着工</p><p class="num-v">2026<small class="m">.12</small></p><p class="num-s">予定</p></div>
+      <div class="num"><p class="num-k">避ス地の完成</p><p class="num-v">2027<small class="m">.07</small></p><p class="num-s">予定</p></div>
     </div>
   </div>
 </section>
@@ -633,8 +639,8 @@
       <div><b>レンタルスペース</b><span>貸し店舗・事務所 全24区画</span></div>
     </div>
     <div class="place-figs">
-      <figure><img src="../assets/plan-site-850.webp" alt="避ス地の配置図"><figcaption>配置図　A〜D棟と中央のイベント広場</figcaption></figure>
-      <figure><img src="../assets/hisuchi-roof-700.webp" alt="屋上で新幹線の車両基地を眺めてくつろぐ2人のイラスト"><figcaption>屋上から車両基地を眺める（イメージ）</figcaption></figure>
+      <figure><img src="../assets/plan-site-850.webp" alt="避ス地の配置図" loading="lazy"><figcaption>配置図　A〜D棟と中央のイベント広場</figcaption></figure>
+      <figure><img src="../assets/plan-elev-850.webp" alt="避ス地の立面図" loading="lazy"><figcaption>立面図　避ス地の建物を横から見た図</figcaption></figure>
     </div>
   </div>
 </section>
@@ -644,31 +650,31 @@
     <h2 class="sec-h">縁が<wbr>つながる<wbr>ことを<wbr>入口に、<br>4つの<wbr>事業を<wbr>動かす</h2>
     <div class="cards">
       <article class="card">
-        <img src="../assets/hisuchi-shu-1100.webp" alt="避ス地のイメージの絵">
-        <div class="card-t"><p class="card-k">01</p><h3 class="card-h">人が集まり<wbr>繋がるための<br>避ス地</h3></div>
+        <img src="../assets/ir/y-site-may-1100.webp" alt="避ス地の建設予定地。奥に新幹線の高架（2026年5月）">
+        <div class="card-t"><h3 class="card-h">人が集まり<wbr>繋がるための<br>避ス地</h3></div>
         <div class="card-more"><b>避ス地 未知の駅 摂津サウナ</b>屋外サウナで汗を流し、カレーを食べて、中庭の電車車両の横でイベントを楽しむ。コワーキングと貸し店舗24区画もある、まちの居場所です。2026年12月に着工し、2027年7月に完成する予定です。</div>
         <span class="card-plus" aria-hidden="true">+</span>
       </article>
       <article class="card">
         <img src="../assets/ir/y-enkai-crowd.webp" alt="キッチンカーやテントが並び、人でにぎわう縁会の会場">
-        <div class="card-t"><p class="card-k">02</p><h3 class="card-h">人がより<wbr>仲を深めるための<br>縁会</h3></div>
+        <div class="card-t"><h3 class="card-h">人がより<wbr>仲を深めるための<br>縁会</h3></div>
         <div class="card-more"><b>縁会 Vol.0（2026年10月12日）</b>思い付いたのは、本番のわずか38日前。そんな無謀な呼びかけに、農家さんも、大道芸人も、ドローンのプロも乗ってくれました。朝まで「本当に人は来るのか」と不安だった会場は、始まって5分でにぎわいました。</div>
         <span class="card-plus" aria-hidden="true">+</span>
       </article>
       <article class="card">
         <img src="../assets/hakocetera-inside.webp" alt="国産杉のサウナの室内とストーブ">
-        <div class="card-t"><p class="card-k">03</p><h3 class="card-h">摂津が<wbr>サウナの街と<wbr>言われる<br>サウナブランディング</h3></div>
+        <div class="card-t"><h3 class="card-h">摂津が<wbr>サウナの街と<wbr>言われる<br>サウナブランディング</h3></div>
         <div class="card-more"><b>摂津サウナ</b>国産杉でつくった、0.75坪のサウナです。軽トラに積んで川や湖のほとりへ運べば、そこがととのう場所になります。販売と、お試しのレンタルをしています。</div>
         <span class="card-plus" aria-hidden="true">+</span>
       </article>
       <article class="card">
-        <img src="../assets/tshirt-wear-03-960.webp" alt="NSAのTシャツを着た学生2人">
-        <div class="card-t"><p class="card-k">04</p><h3 class="card-h">学生が<wbr>主体となって<br>ユースの活動</h3></div>
+        <img class="face" src="../assets/tshirt-wear-03-960.webp" alt="NSAのTシャツを着た学生2人">
+        <div class="card-t"><h3 class="card-h">学生が<wbr>主体となって<br>ユースの活動</h3></div>
         <div class="card-more"><b>ネクスト摂津ユース</b>Tシャツは、企画からモデル撮影、予約販売まで学生だけで回しています。動画「今日サウナ行こ」では、街の人に聞いたおすすめのサウナへ、その場で一緒に行きます。</div>
         <span class="card-plus" aria-hidden="true">+</span>
       </article>
     </div>
-    <p class="note">※避ス地の絵はイメージです。</p>
+    <p class="note">※避ス地の写真は建設予定地（2026年5月）です。</p>
   </div>
 </section>
 
@@ -679,11 +685,11 @@
       <p class="why-k">ネクスト摂津ユース</p>
       <h2 class="sec-h" style="margin-top:12px">使う側じゃなく、<br>つくる側に<wbr>まわろう</h2>
       <ol class="gain">
-        <li><span class="n">01</span><div><b>自分の企画が、本当に形になる</b><span>Tシャツは、企画からモデル撮影、予約販売まで学生で回しています。動画やWebサイトも、学生が作って公開しています。</span></div></li>
-        <li><span class="n">02</span><div><b>関わった場所が、本当に建つ</b><span>新幹線が見えるサウナ「避ス地」は、2027年7月に完成予定。できあがった施設を使う側ではなく、つくる側から関われます。</span></div></li>
-        <li><span class="n">03</span><div><b>ふだん会えない大人と、同じチームになれる</b><span>職人さん、まちの会社の社長、新規事業や広告の専門家と、見学ではなく同じチームとして一緒に考え、動きます。</span></div></li>
-        <li><span class="n">04</span><div><b>就活や起業で話せる実績が残る</b><span>関わった活動は、肩書きより「これ、自分がやりました」と言える経験になります。</span></div></li>
-        <li><span class="n">05</span><div><b>遠くに住んでいても関われる</b><span>発信やWebの仕事なら、関西の外からでも参加できます。</span></div></li>
+        <li><div><b>自分の企画が、本当に形になる</b><span>Tシャツは、企画からモデル撮影、予約販売まで学生で回しています。動画やWebサイトも、学生が作って公開しています。</span></div></li>
+        <li><div><b>関わった場所が、本当に建つ</b><span>新幹線が見えるサウナ「避ス地」は、2027年7月に完成予定。できあがった施設を使う側ではなく、つくる側から関われます。</span></div></li>
+        <li><div><b>ふだん会えない大人と、同じチームになれる</b><span>職人さん、まちの会社の社長、新規事業や広告の専門家と、見学ではなく同じチームとして一緒に考え、動きます。</span></div></li>
+        <li><div><b>就活や起業で話せる実績が残る</b><span>関わった活動は、肩書きより「これ、自分がやりました」と言える経験になります。</span></div></li>
+        <li><div><b>遠くに住んでいても関われる</b><span>発信やWebの仕事なら、関西の外からでも参加できます。</span></div></li>
       </ol>
       <a data-track="to_students" class="btn" href="../students/">ユースのページを見る</a>
     </div>
@@ -704,9 +710,9 @@
 
     <p class="merit-who">参加する企業にとって</p>
     <div class="merit">
-      <div><p class="n">01</p><p class="k">存在価値</p><b>業界の垣根を越えて、関係を育てる</b><p>摂津市の会社という小さな枠ではなく、業界の垣根を越えて、企業・学生・学校・地域の関係を育てます。</p></div>
-      <div><p class="n">02</p><p class="k">存在価値</p><b>地域活性化の一員となる</b></div>
-      <div><p class="n">03</p><p class="k">共創</p><b>学生との共創</b><p>小さな試みではなく、学生との大きな可能性を広げます。</p></div>
+      <div><p class="k">存在価値</p><b>業界の垣根を越えて、<wbr>関係を育てる</b><p>摂津市の会社という小さな枠ではなく、業界の垣根を越えて、企業・学生・学校・地域の関係を育てます。</p></div>
+      <div><p class="k">存在価値</p><b>地域活性化の<wbr>一員となる</b></div>
+      <div><p class="k">共創</p><b>学生との共創</b><p>小さな試みではなく、学生との大きな可能性を広げます。</p></div>
     </div>
 
 
@@ -717,14 +723,14 @@
     </ol>
     <div class="biz-foot">
       <p>費用や条件は、取り組む内容に合わせてご相談します。</p>
-      <a data-track="to_companies" class="btn ghost" href="../companies/">企業の方へのページを見る</a>
+      <a data-track="to_companies" class="btn" href="../companies/">企業の方へのページを見る</a>
     </div>
   </div>
 </section>
 
 <section class="ways" id="ways">
   <div class="wrap">
-    <h2 class="sec-h">ネクストセッツアライアンスで<br>摂津に<wbr>まだない景色が<wbr>生まれている</h2>
+    <h2 class="sec-h">ネクストセッツ<wbr>アライアンスで<br>摂津に<wbr>まだない景色が<wbr>生まれている</h2>
     <div class="way-grid">
       <a data-track="case_enkai" class="way" href="#enkai"><img src="../assets/ir/g05.webp" alt="縁会に出店したキッチンカー"><div class="way-b"><p class="way-k">事例　地域の会社・お店</p><h3>縁会に、たくさんの仲間が出店</h3><p>2026年10月12日、建設予定地で開いた縁会に、農家さん、飲食店、キッチンカー、印刷屋さんなどが出店しました。</p><span class="way-go">縁会を見る →</span></div></a>
       <a data-track="case_tshirt" class="way" href="../shop/"><img src="../assets/ir/ts-amazing.webp" alt="NSAのTシャツを着た学生2人"><div class="way-b"><p class="way-k">事例　学生</p><h3>学生がTシャツを企画・販売</h3><p>Tシャツは、企画からモデル撮影、予約販売まで学生だけで回しています。</p><span class="way-go">ストアへ →</span></div></a>
@@ -753,7 +759,7 @@
   <div class="wrap">
     <h2>摂津に、まだない景色を。<br>一緒につくりませんか</h2>
     <p>プロジェクトへのご質問・参画のご相談は、フォームかメールでお気軽にどうぞ。</p>
-    <a class="btn" href="https://forms.gle/nmSeAUmiVn4vVdMM9" target="_blank" rel="noopener">フォームで問い合わせる</a><a data-track="nsa_mail" class="btn ghost" href="mailto:nsa.settsu@gmail.com">メールで問い合わせる</a>
+    <a class="btn o" href="https://forms.gle/nmSeAUmiVn4vVdMM9" target="_blank" rel="noopener">フォームで問い合わせる</a><a data-track="nsa_mail" class="btn ghost" href="mailto:nsa.settsu@gmail.com">メールで問い合わせる</a>
     <p class="mail">nsa.settsu@gmail.com</p>
   </div>
 </section>

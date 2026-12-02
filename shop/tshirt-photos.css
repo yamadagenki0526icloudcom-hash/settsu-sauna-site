@@ -5,7 +5,7 @@
 .pdp-product-shot{position:relative;background:var(--tile)}
 .pdp-wear-photo:first-child{grid-column:1/-1}
 .pdp-wear-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
-.pdp-wear-photo:focus-visible,.pdp-wear:focus-visible{outline:2px solid var(--char);outline-offset:4px}
+.pdp-wear-photo:focus-visible,.pdp-wear:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .pdp-reference{display:grid;gap:12px;margin:16px 0}
 .pdp-reference .card-media{margin:0;aspect-ratio:1/1}
 .pdp-reference .pdp-spec{aspect-ratio:260/190;background:#22222a}

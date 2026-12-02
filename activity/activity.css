@@ -1,7 +1,8 @@
 /* 活動報告ページ専用。LPのトークン（--gold/--soft-gold/--line）と
    モーションの言語（湯気のように下から立ち上がる／power3.out）をそのまま引き継ぐ。 */
 
-.log-wrap { position: relative; --axis: 106px; }
+/* 2026-12 トップの試し版に合わせる: 日付は青の太字、節目は青い四角、線は #e3e7ec */
+.log-wrap { position: relative; --axis: 150px; max-width: 900px; margin-top: 44px; }
 
 /* 時間の軸。下地の細線と、スクロールで伸びる青の線を重ねる */
 .log-wrap::before {
@@ -10,16 +11,16 @@
   left: var(--axis);
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: var(--line);
+  width: 2px;
+  background: #e3e7ec;
 }
 .log-axis {
   position: absolute;
   left: var(--axis);
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: var(--gold);
+  width: 2px;
+  background: #0756A6;
   transform-origin: top;
 }
 
@@ -28,64 +29,62 @@
 .log > li {
   position: relative;
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 28px;
+  grid-template-columns: 124px 1fr;
+  gap: 52px;
   padding: 26px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #e3e7ec;
 }
-.log > li:last-child { border-bottom: 1px solid var(--line); }
+.log > li:last-child { border-bottom: 1px solid #e3e7ec; }
 
-/* 軸の上に打つ節目の点 */
+/* 軸の上に打つ点。節目は青で塗る */
 .log > li::before {
   content: "";
   position: absolute;
-  left: calc(var(--axis) - 3px);
-  top: 32px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  left: calc(var(--axis) - 4px);
+  top: 34px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 2px solid #b9c6d4;
   box-sizing: border-box;
 }
 .log > li.milestone::before {
-  width: 9px;
-  height: 9px;
-  left: calc(var(--axis) - 4px);
-  top: 31px;
-  background: var(--soft-gold);
-  border-color: var(--soft-gold);
+  width: 14px;
+  height: 14px;
+  left: calc(var(--axis) - 6px);
+  top: 32px;
+  background: #0756A6;
+  border-color: #0756A6;
 }
 
 .log time {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
+  color: #0756A6;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.6;
+  letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
-  padding-top: 2px;
 }
 
 .log h3 {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.7;
-  letter-spacing: .04em;
+  font-size: 18px;
+  font-weight: 900;
+  color: #111;
+  line-height: 1.6;
+  letter-spacing: .02em;
 }
 .log p {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 2;
-  letter-spacing: .03em;
+  margin-top: 6px;
+  color: #3d4652;
+  font-size: 15px;
+  line-height: 1.85;
 }
 
 .log-note {
-  margin-top: 40px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 2;
-  text-align: center;
+  margin-top: 32px;
+  color: #6b7480;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 /* ---- モーション。js-motion が付いているときだけ初期状態を伏せる ---- */
@@ -104,17 +103,18 @@ html.js-motion .log > li.milestone::before { transition-duration: .7s; transitio
   html.js-motion .log > li::before { opacity: 1; transform: none; transition: none; }
 }
 
+/* 狭い画面: 軸を左端に寄せ、日付を見出しの上に置いて本文の幅を広く取る */
 @media (max-width: 600px) {
-  .log-wrap { --axis: 75px; }
-  .log > li { grid-template-columns: 68px 1fr; gap: 14px; padding: 20px 0; }
-  .log > li::before { top: 26px; }
-  .log > li.milestone::before { top: 25px; }
-  .log time { font-size: 10px; }
-  .log h3 { font-size: 13px; }
-  .log p { font-size: 11.5px; }
+  .log-wrap { --axis: 6px; margin-top: 36px; }
+  .log > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 20px 0 20px 30px; }
+  .log > li::before { top: 28px; }
+  .log > li.milestone::before { top: 26px; }
+  .log time { font-size: 13px; }
+  .log h3 { font-size: 16px; }
+  .log p { font-size: 14px; }
 }
 
 /* 活動から商品・SNSへ直接進めるリンク。 */
-.log-links a{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+.log-links a{color:#0756A6;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .log-links a:hover{text-decoration-thickness:2px}
-.log-links a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.log-links a:focus-visible{outline:2px solid #0756A6;outline-offset:4px}

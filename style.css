@@ -1402,3 +1402,132 @@ html.js-motion.intro-on .intro { position: fixed; inset: 0; z-index: 200; displa
   .logo-about { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
 }
 @media (min-width: 361px) and (max-width: 760px) { .facts dd { font-size: 28px; } }
+
+/* ==========================================================================
+   2026-12 トップの試し版（index.html）に、ページの中の見た目をそろえる。
+   このファイルを読むのは 組織概要・活動報告・摂津サウナ・プライバシーポリシー の4ページだけ（2026-12-02 grepで確認）。
+   色: 青 #0756A6／濃い青 #06478a／紺 #052f5c／オレンジ #F05A24（いちばん大事な申し込みだけ）
+   文字の黒 #111／本文 #3d4652／薄いグレーの面 #f2f5f8／線 #e3e7ec。角はすべて角ばった形。
+   ========================================================================== */
+:root {
+  --gold: #0756a6; --soft-gold: #f05a24; --ink: #111; --muted: #6b7480; --line: #e3e7ec;
+  --wide: min(1120px, calc(100% - 48px));
+  --column: min(1120px, calc(100% - 48px));
+}
+body.k-flow { color: #3d4652; font-size: 15px; line-height: 1.85; }
+.wrap { width: min(1120px, calc(100% - 48px)); }
+
+/* 見出し: 左ぞろえ、太さ900、黒。上の線とオレンジの飾りはやめる */
+.section-heading { margin-bottom: 0; padding-top: 0; border-top: 0; text-align: left; }
+.section-heading::before, .js-motion .section-heading::before { content: none; display: none; }
+.section-heading h1,
+.section-heading h2,
+.block-title {
+  color: #111; font-size: clamp(26px, 3.6vw, 44px); font-weight: 900; line-height: 1.35; letter-spacing: .02em;
+  word-break: auto-phrase; text-wrap: wrap;
+}
+.page-head h1, #log-title, #privacy-title {
+  color: #111; font-size: clamp(26px, 4.8vw, 56px); font-weight: 900; line-height: 1.3; letter-spacing: .02em;
+  word-break: auto-phrase;
+}
+.section-heading p { margin-top: 10px; color: #3d4652; font-size: 15px; line-height: 1.7; letter-spacing: .02em; }
+/* 見出しの下の帯。情報を持つ一文だけに使う */
+.section-heading p.k-band {
+  display: inline-block; margin: 14px 0 0 6px; padding: 7px 22px;
+  background: #0756A6; color: #fff; font-size: clamp(13px, 1.3vw, 15px); font-weight: 900; line-height: 1.6;
+}
+
+/* 節の余白と幅 */
+.section { padding: 110px 0 0; }
+main > .section:last-child { padding-bottom: 120px; }
+.section-inner-narrow, .section-inner-wide { width: min(1120px, calc(100% - 48px)); }
+.section-inner > .section-heading + p { margin-top: 32px; }
+.section-inner > p { max-width: 46em; }
+.section-inner > p + p { margin-top: 14px; }
+.section-doc { padding-top: 72px; }
+
+/* ボタン: 青の塗り・白の太字・角ばった形。マウスのある端末だけ左から紺が満ちる */
+.outline-button,
+.solid-button {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; min-width: 0; min-height: 0; margin: 44px 0 0; padding: 14px 36px;
+  border: 0; border-radius: 0; background: #0756A6; color: #fff;
+  font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: .06em; text-align: center;
+  opacity: 1; transform: none;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+.outline-button::before,
+.solid-button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: #052f5c;
+  transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.outline-button:hover, .solid-button:hover { background: #0756A6; color: #fff; border-color: transparent; opacity: 1; transform: none; }
+.sauna-contact .solid-button, .sauna-contact .solid-button:hover { background: #F05A24; }
+.text-link { margin-top: 28px; color: #0756A6; font-weight: 900; border-bottom: 2px solid currentColor; transition: color .25s, letter-spacing .25s; }
+@media (hover: hover) and (pointer: fine) {
+  .outline-button:hover::before, .solid-button:hover::before { transform: scaleX(1); }
+  .outline-button:hover, .solid-button:hover { box-shadow: 0 14px 28px rgba(5,47,92,.3); }
+  .text-link:hover { color: #F05A24; letter-spacing: .06em; }
+}
+
+/* 組織概要（/about/）: 見出し→中身の順に縦へ積む。表は見出しの列を青の太字、区切りは #e3e7ec */
+.page-head { padding: 56px 0 0; }
+.page-head-side { max-width: 46em; margin-top: 20px; }
+.page-head-side p { color: #3d4652; font-size: 16px; line-height: 1.85; }
+.block { padding: 110px 0; }
+.block-flush { padding-top: 64px; }
+.block-tint { background: #f2f5f8; }
+.block-grid { display: block; }
+.block-title { margin-bottom: 36px; }
+.block-lead { max-width: 40em; margin-bottom: 0; color: #111; font-size: clamp(20px, 2.2vw, 26px); font-weight: 900; line-height: 1.6; }
+.rows { border-top: 1px solid #e3e7ec; }
+.rows > div { grid-template-columns: minmax(0, 12em) minmax(0, 1fr); padding: 18px 0; border-bottom: 1px solid #e3e7ec; }
+.rows dt { color: #0756A6; font-weight: 900; }
+.rows dd { color: #3d4652; }
+.rows a { color: #0756A6; font-weight: 700; }
+.logo-about { grid-template-columns: 160px minmax(0, 1fr); gap: 40px; max-width: 860px; }
+.logo-about b { color: #111; font-weight: 900; }
+.logo-about .logo-colors { margin-top: 16px; }
+.logo-about .sw { border-radius: 0; }
+.logo-about .sw-blue { background: #0756A6; }
+.logo-about .sw-orange { background: #F05A24; }
+
+/* プライバシーポリシー（本文は変えない。見た目だけ） */
+.doc-body { max-width: 46em; margin-top: 36px; color: #3d4652; font-size: 15px; line-height: 2; }
+.doc-body h3 { margin: 44px 0 10px; padding-top: 0; border-top: 0; color: #111; font-size: 19px; font-weight: 900; letter-spacing: .02em; }
+.doc-body h3:first-of-type { margin-top: 40px; }
+.doc-body a { color: #0756A6; font-weight: 700; border-bottom: 1px solid currentColor; }
+.doc-date { color: #6b7480; font-size: 14px; }
+
+/* 摂津サウナ（/sauna/）: 文字の並びを左ぞろえに */
+.sauna-contact .section-inner,
+.section-custom .section-inner,
+.section-ohako .section-inner { text-align: left; }
+.section-ohako { background: none; }
+.section-contact .contact-note { margin-top: 16px; color: #6b7480; font-size: 14px; line-height: 1.8; }
+.contact-note a, .contact-info a { color: #0756A6; font-weight: 700; border-bottom: 1px solid currentColor; }
+
+@media (max-width: 960px) {
+  .wrap { width: min(1120px, calc(100% - 48px)); }
+}
+@media (max-width: 760px) {
+  :root { --wide: min(1120px, calc(100% - 48px)); --column: min(1120px, calc(100% - 48px)); }
+  .section { padding: 84px 0 0; }
+  main > .section:last-child { padding-bottom: 96px; }
+  .section-doc { padding-top: 56px; }
+  .block { padding: 84px 0; }
+  .block-flush { padding-top: 48px; }
+  .page-head { padding-top: 40px; }
+  .block-title { margin-bottom: 28px; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+  .logo-about { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
+  .section-about p, .center-copy { text-align: left; }
+  .section-faq .section-heading p, .section-faq .section-inner > p { text-align: left; }
+}
+@media (max-width: 640px) {
+  .outline-button, .solid-button { padding: 11px 22px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outline-button, .solid-button, .outline-button::before, .solid-button::before, .text-link { transition: none; }
+}
