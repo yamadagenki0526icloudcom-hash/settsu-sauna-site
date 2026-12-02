@@ -243,6 +243,26 @@ a{color:inherit}
 .way span{display:block;font-size:13px;font-weight:700;color:#cfe0f3}
 .way b{display:block;font-size:22px;font-weight:900;line-height:1.45;margin-top:6px}
 .way p{font-size:14.5px;line-height:1.8;margin-top:14px;color:#e8f0f9}
+.vis{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.vis li{border-top:4px solid var(--line);padding-top:20px}
+.vis li.em{border-top-color:var(--blue)}
+.vis b{display:block;font-size:21px;font-weight:900;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.vis li.em b{color:var(--blue)}
+.vis p{font-size:15px;margin-top:10px}
+.zen{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.zen li{position:relative;background:var(--paper);padding:28px 26px 30px}
+.zen li+li::before{content:"";position:absolute;left:-30px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:14px solid var(--blue)}
+.zen li.now{background:var(--blue);color:#fff}
+.zen em{display:inline-block;font-style:normal;font-size:12px;font-weight:900;background:var(--orange);color:#fff;padding:2px 10px;margin-bottom:8px}
+.zen b{display:block;font-size:22px;font-weight:900;color:var(--ink)}
+.zen li.now b{color:#fff}
+.zen p{font-size:14.5px;margin-top:8px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
+.facts li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.facts img{width:96px;height:96px;object-fit:cover;background:var(--paper)}
+.facts img.fit{object-fit:contain;padding:4px}
+.facts b{word-break:keep-all;overflow-wrap:anywhere;display:block;color:var(--ink);font-weight:900;line-height:1.5}
+.facts p{font-size:14px;margin-top:4px}
 .ways-k{font-weight:900;color:var(--ink);margin-top:40px}
 .lead{margin-top:24px;max-width:46em}
 
@@ -319,6 +339,9 @@ a{color:inherit}
   .about,.place{grid-template-columns:1fr}
   .pj{grid-template-columns:1fr 1fr}
   .ways{grid-template-columns:1fr}
+  .vis,.zen,.facts{grid-template-columns:1fr}
+  .zen{gap:36px}
+  .zen li+li::before{left:50%;top:-30px;margin:0 0 0 -10px;border:10px solid transparent;border-top:14px solid var(--blue)}
   .way+.way{border-left:0;border-top:1px solid rgba(255,255,255,.3)}
   .steps{grid-template-columns:1fr 1fr;gap:36px 20px}
   .step+.step::before{display:none}
@@ -354,13 +377,24 @@ a{color:inherit}
 <main>
 <section class="fv">
   <div>
-    <p class="fv-k">大阪府摂津市の、<wbr>企業・学生・大学・地域の人の<wbr>連合体</p>
+    <p class="fv-k">摂津から全国へ。<wbr>企業・学生・大学・地域の人の<wbr>連合体</p>
     <img class="fv-logo" src="assets/nsa-lockup.svg" alt="NEXT SETTSU ALLIANCE" width="600" height="234">
     <h1 class="fv-c">摂津に、<wbr>まだない<wbr>景色を。</h1>
     <div class="fv-act">
       <a class="btn w big" data-track="kibo_join_hero" href="companies/?kind=join#contact"><span>参加する</span></a>
       <small>企業・団体の参加を受け付けています</small>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="mezasu">
+  <div class="wrap">
+    <h2 class="h">NSAが<wbr>目指すこと</h2>
+    <ul class="vis">
+      <li><b>人が集まる居場所をつくる</b><p>サウナをきっかけに、日常から少し離れて人とつながれる居場所「避ス地」をつくります。</p></li>
+      <li><b>若者の「やってみたい」を<wbr>形にする</b><p>興味の近い仲間で小さく始め、企業や地域の人と一緒に企画を動かして、次の仲間を迎えます。</p></li>
+      <li class="em"><b>摂津から、<wbr>全国へつなぐ</b><p>摂津で生まれたつながりとやり方を、全国のサウナ施設や、同じ課題を抱える地域へ広げていきます。</p></li>
+    </ul>
   </div>
 </section>
 
@@ -458,6 +492,23 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="sec" id="zenkoku">
+  <div class="wrap">
+    <h2 class="h">摂津から、<wbr>全国へ</h2>
+    <ol class="zen">
+      <li class="now"><em>いまここ</em><b>摂津でつくる</b><p>避ス地をつくり、縁会を開き、企業・学生・地域の人がつながる形を、摂津で試しています。</p></li>
+      <li><b>やり方をまとめる</b><p>摂津で生まれたつながりとやり方を、ほかの地域でも使える形にまとめます。</p></li>
+      <li><b>全国へ広げる</b><p>全国のサウナ施設や、同じ課題を抱える地域へ広げていきます。</p></li>
+    </ol>
+    <p class="ways-k">全国につながる動き</p>
+    <ul class="facts">
+      <li><img class="fit" src="assets/students.webp" alt="摂津サウナ全国学生連盟をつくるという学生の資料" loading="lazy"><div><b>学生が<wbr>「摂津サウナ全国学生連盟」を<wbr>つくろうとしています</b><p>NSAの学生・若者チーム NEXT SETTSU YOUTH の動きです。</p></div></li>
+      <li><img class="fit" src="assets/kyou-sauna-iko.webp" alt="学生がつくる動画「今日サウナ行こ」" loading="lazy"><div><b>関西の外からも<wbr>関われます</b><p>発信やWebの仕事なら、住んでいる場所に関係なく参加できます。</p></div></li>
+      <li><img class="fit" src="assets/hakocetera-unit.webp" alt="軽トラに積んだ摂津サウナ" loading="lazy"><div><b>サウナは<wbr>軽トラに積んで<wbr>運べます</b><p>国産杉でつくった0.75坪のサウナを、販売とお試しのレンタルで届けています。</p></div></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec" id="kigyo">
   <div class="wrap">
     <h2 class="h">企業・団体の<wbr>みなさまへ</h2>
@@ -525,11 +576,11 @@ a{color:inherit}
         <small>運営　株式会社花岡工務店<br>大阪府摂津市新在家2-1-19<br>nsa.settsu@gmail.com</small>
       </div>
       <ul>
-        <li><a href="#nsa">NSAとは</a></li><li><a href="about/">組織概要</a></li>
+        <li><a href="#mezasu">NSAが目指すこと</a></li><li><a href="#nsa">NSAとは</a></li><li><a href="about/">組織概要</a></li>
         <li><a href="#kazu">数字で見る、いまのNSA</a></li><li><a href="story/">NSAのストーリー</a></li>
         <li><a href="#pj">4つのプロジェクト</a></li><li><a href="companies/">企業の方へ</a></li>
         <li><a href="#basho">避ス地をつくる場所</a></li><li><a href="students/">NEXT SETTSU YOUTH</a></li>
-        <li><a href="#dekiru">避ス地ができるまで</a></li><li><a href="activity/">活動報告</a></li>
+        <li><a href="#dekiru">避ス地ができるまで</a></li><li><a href="#zenkoku">摂津から、全国へ</a></li><li><a href="activity/">活動報告</a></li>
         <li><a href="#sanka">参加のしかた</a></li><li><a href="shop/">オンラインストア</a></li>
         <li><a href="#qa">よくあるご質問</a></li><li><a href="https://www.instagram.com/nsa_from_settsu/">Instagram</a></li>
       </ul>
