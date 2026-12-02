@@ -8,7 +8,7 @@
     top.querySelectorAll('.k-nav a').forEach(a => a.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); menu.focus(); } });
     document.addEventListener('click', e => { if (!top.contains(e.target)) set(false); });
-    addEventListener('resize', () => { if (innerWidth > 1120) set(false); });
+    addEventListener('resize', () => { if (innerWidth > 860) set(false); });
   }
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!fine || calm) return;
